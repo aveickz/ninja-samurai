@@ -150,6 +150,11 @@ consequences as further ops.
    the aura's bearer for aura damage, the defender for a Defense card that
    wounds the attacker (Hidden Dagger, Ricochet). Never put the active player
    in `by` just because it is their turn.
+   Killer's Mark transfers 2 VP instead of 1 when an enemy Ninja in the
+   Assassin stance kills its holder with a direct attack. The bookkeeper
+   transfers them automatically (up to the victim's remaining VP); do not
+   add `vp` ops for this bonus. Group attacks, thrusts, traps and other
+   damage do not qualify. Use `source: "attack"` for direct attack damage.
 10. **Group cards and batches**: resolve each step in order, using the players'
     `respond` reactions (`choice`, `cards`). If a player's answer does not
     satisfy a mandatory effect, apply the least harmful legal fulfilment for
