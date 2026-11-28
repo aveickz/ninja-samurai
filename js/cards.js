@@ -2330,10 +2330,10 @@ const CARDS = [
     qty: 1,
     group: "action",
     icons: [],
-    tags: [],
+    tags: ["toPrint"],
     desc: "Сыграйте эту карту, чтобы вызвать действия, совершаемые персонажем любого игрока {после смерти}, как будто он ваш союзник.",
     enDesc: "Play this card to trigger the abilities any player's Character performs {after death}, as if they were your ally.",
-    img: "cards/card_soul_mirror.png"
+    img: "cards/card_1123_zerkalo_dushi.png"
   },
   {
     id: 1124,
