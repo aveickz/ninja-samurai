@@ -737,9 +737,34 @@ def handle_death(ctx, seat, source=None, by=None):
     p = find_player(state, seat)
     if not p["alive"]:
         return
+    killer = None
+    if by is not None and source != "poison":
+        candidate = find_player(state, by)
+        if candidate["alive"] and candidate["faction"] != p["faction"]:
+            killer = candidate
+
+    pending = state.get("pending")
+    direct_attack = source == "attack" and (
+        pending is None or (
+            pending.get("kind") == "attack"
+            and pending["actor"] == by
+            and pending["step"]["target"] == seat
+        )
+    )
+    vp_lost = 1
+    if (
+        killer is not None
+        and killer["faction"] == "ninja"
+        and player_stance_id(state, by) == cr.ASSASSIN_STANCE_ID
+        and cr.KILLERS_MARK_EFFECT_ID in player_effect_ids(ctx.cdb, state, seat)
+        and direct_attack
+    ):
+        # Read the Mark before death discards it; transfer only existing VP.
+        vp_lost = min(2, p["vp"])
+
     p["alive"] = False
     p["died_turn"] = state["turn"]
-    p["vp"] -= 1
+    p["vp"] -= vp_lost
     poison_death = source == "poison"
     p["poison_death"] = poison_death
     p["needs_recovery"] = not poison_death
@@ -762,12 +787,9 @@ def handle_death(ctx, seat, source=None, by=None):
         move_uid(state, uid, "discard")
     p["effects"] = []
 
-    killer_gain = False
-    if by is not None and not poison_death:
-        killer = find_player(state, by)
-        if killer["alive"] and killer["faction"] != p["faction"]:
-            killer["vp"] += 1
-            killer_gain = True
+    killer_gain = killer is not None
+    if killer_gain:
+        killer["vp"] += vp_lost
 
     char = cards_db().get(p["character"])
     ctx.log(
@@ -775,6 +797,7 @@ def handle_death(ctx, seat, source=None, by=None):
         actor=by, target=seat,
         data={
             "source": source, "by": by, "vp_to_killer": killer_gain,
+            "vp_lost": vp_lost, "vp_transferred": vp_lost if killer_gain else 0,
             "death_text": char["text"],
         },
     )

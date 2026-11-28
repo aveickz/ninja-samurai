@@ -966,9 +966,9 @@ const CARDS = [
     qty: 2,
     group: "trap",
     icons: [],
-    tags: [],
-    desc: "При срабатывании любой {союзник} может сыграть вместо неё свою ловушку с руки или со стола как вмешательство.",
-    enDesc: "When it is triggered, any {ally} may play their own Trap in its place as an Intervention — from hand or from the table.",
+    tags: ["toPrint"],
+    desc: "При срабатывании любой {союзник} может сыграть вместо неё свою ловушку с руки или со стола как вмешательство. Другой Колокольчик подставить нельзя.",
+    enDesc: "When it is triggered, any {ally} may play their own Trap in its place as an Intervention — from hand or from the table. Another Bell cannot replace it.",
     img: "cards/card_1050_tripwire.png"
   },
 
@@ -1807,10 +1807,10 @@ const CARDS = [
     types: ["effect"],
     qty: 4,
     group: "effect",
-    icons: [],
-    tags: [],
-    desc: "Все атаки по вам наносят на одну рану больше, и атакующий берёт 1 карту из колоды.[NL]{Убивший вас игрок} берёт две карты из колоды.",
-    enDesc: "Every attack against you deals 1 extra wound, and the attacker draws a card.[NL]{The player who kills you} draws two cards.",
+    icons: ["rolectx"],
+    tags: ["toPrint"],
+    desc: "Все атаки по вам наносят на одну рану больше, и атакующий берёт 1 карту из колоды.[NL]{Убивший вас игрок} берёт две карты из колоды.[NL]Вражеский {ниндзя} в стойке {ассасина}, убивший вас прямой атакой, забирает у вас 2 победных очка вместо 1.",
+    enDesc: "Every attack against you deals 1 extra wound, and the attacker draws a card.[NL]{The player who kills you} draws two cards.[NL]An enemy {Ninja} in the {Assassin} stance who kills you with a direct attack takes 2 victory points from you instead of 1.",
     img: "cards/card_90_metka_ubiytsy.png"
   },
   {
@@ -2266,8 +2266,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["draft", "toPrint"],
-    desc: "Потратьте одну свою попытку атаки: выбранный {союзник} немедленно проводит атаку оружием со своей руки — вне своего хода. TODO: перерисовать арт — нынешний временный.",
-    enDesc: "Spend one of your attack attempts: a chosen {ally} immediately makes a weapon attack from their own hand, outside their turn. TODO: redraw the art — the current one is temporary.",
+    desc: "Потратьте одну свою попытку атаки: выбранный {союзник} немедленно проводит атаку оружием со своей руки — вне своего хода.",
+    enDesc: "Spend one of your attack attempts: a chosen {ally} immediately makes a weapon attack from their own hand, outside their turn.",
     img: "cards/card_1128_sashizu.png"
   },
   {

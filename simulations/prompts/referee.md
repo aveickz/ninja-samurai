@@ -133,6 +133,8 @@ consequences as further ops.
    defender chose `trigger`; if the card under the figurine is not a Trap the
    defender dies at once (`kill`, `by` = attacker) and the attack still
    resolves. A trap resolves even if the attack was lethal.
+   A Bell may be replaced by an ally's Trap from hand or from the table,
+   but the replacement must not be another Bell. Bell chains are forbidden.
 6. **Interventions** in the transaction are simultaneous. Honour `when`
    conditions. The **key player** (the defender, or whoever's life is at stake)
    gets the most favourable order and reading of all contradictions. Use the

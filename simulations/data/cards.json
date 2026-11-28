@@ -1489,8 +1489,10 @@
     "qty": 2,
     "icons": [],
     "icons_or": null,
-    "tags": [],
-    "text": "When it is triggered, any {ally} may play their own Trap in its place as an Intervention — from hand or from the table.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "When it is triggered, any {ally} may play their own Trap in its place as an Intervention — from hand or from the table. Another Bell cannot replace it.",
     "hp": null,
     "subtitle": null
   },
@@ -2636,10 +2638,14 @@
     ],
     "group": "effect",
     "qty": 4,
-    "icons": [],
+    "icons": [
+      "rolectx"
+    ],
     "icons_or": null,
-    "tags": [],
-    "text": "Every attack against you deals 1 extra wound, and the attacker draws a card.\n{The player who kills you} draws two cards.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Every attack against you deals 1 extra wound, and the attacker draws a card.\n{The player who kills you} draws two cards.\nAn enemy {Ninja} in the {Assassin} stance who kills you with a direct attack takes 2 victory points from you instead of 1.",
     "hp": null,
     "subtitle": null
   },
@@ -3259,7 +3265,7 @@
       "draft",
       "toPrint"
     ],
-    "text": "Spend one of your attack attempts: a chosen {ally} immediately makes a weapon attack from their own hand, outside their turn. TODO: redraw the art — the current one is temporary.",
+    "text": "Spend one of your attack attempts: a chosen {ally} immediately makes a weapon attack from their own hand, outside their turn.",
     "hp": null,
     "subtitle": null
   },
@@ -3959,7 +3965,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Attacks against your team are 1 harder.",
     "hp": null,
     "subtitle": null

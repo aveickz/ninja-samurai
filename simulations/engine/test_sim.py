@@ -349,6 +349,85 @@ class SimTestCase(unittest.TestCase):
         self.assertFalse(p1["needs_recovery"])
         self.assertEqual(p0["vp"], sim.STARTING_VP)  # poison never awards a point
 
+    def test_ninja_assassin_direct_kill_of_marked_enemy_transfers_two_vp(self):
+        gid = self.new_game(seed=200)
+        state = self.load(gid)
+        self.avoid_reactive_characters(state)
+        state["active"] = 1
+        state["players"][0]["hp"] = 1
+        stance = self.give(state, 1, cr.ASSASSIN_STANCE_ID)
+        sim.move_uid(state, stance, "stance", seat=1)
+        mark = self.give(state, 0, KILLERS_MARK)
+        sim.move_uid(state, mark, "effects", seat=0)
+        weapon = self.give(state, 1, KATANA)
+        self.strip_reactivity(state, [0, 2, 3])
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 1, {"steps": [{"do": "attack", "card": weapon, "target": 0}]})
+        sim.apply_resolve(ctx, [{"op": "damage", "seat": 0, "n": 5, "source": "attack", "by": 1}])
+        self.assertEqual(state["players"][0]["vp"], sim.STARTING_VP - 2)
+        self.assertEqual(state["players"][1]["vp"], sim.STARTING_VP + 2)
+        self.assertIn(mark, state["discard"])
+        death = next(event for event in ctx.events if event["kind"] == "death")
+        self.assertEqual(death["data"]["vp_transferred"], 2)
+
+    def test_marked_kill_bonus_does_not_apply_without_all_conditions(self):
+        cases = [
+            {"case": "samurai", "killer": 0, "target": 1},
+            {"case": "no_assassin", "stance": False},
+            {"case": "unmarked", "mark": False},
+            {"case": "thrust", "source": "thrust"},
+            {"case": "trap", "source": "trap"},
+            {"case": "other_damage", "source": "other"},
+            {"case": "poison", "source": "poison", "gain": 0},
+            {"case": "ally", "target": 3, "gain": 0},
+        ]
+        for index, case in enumerate(cases):
+            with self.subTest(case=case["case"]):
+                state = self.load(self.new_game(seed=210 + index))
+                killer = case.get("killer", 1)
+                target = case.get("target", 0)
+                state["players"][target]["hp"] = 1
+                if case.get("stance", True):
+                    uid = self.give(state, killer, cr.ASSASSIN_STANCE_ID)
+                    sim.move_uid(state, uid, "stance", seat=killer)
+                if case.get("mark", True):
+                    uid = self.give(state, target, KILLERS_MARK)
+                    sim.move_uid(state, uid, "effects", seat=target)
+                ctx = self.ctx(state)
+                sim.apply_op(ctx, {"op": "damage", "seat": target, "n": 5,
+                                   "source": case.get("source", "attack"), "by": killer})
+                self.assertEqual(state["players"][target]["vp"], sim.STARTING_VP - 1)
+                self.assertEqual(state["players"][killer]["vp"], sim.STARTING_VP + case.get("gain", 1))
+
+    def test_group_attack_does_not_award_the_marked_kill_bonus(self):
+        state = self.load(self.new_game(seed=220))
+        state["active"] = 1
+        state["players"][0]["hp"] = 1
+        stance = self.give(state, 1, cr.ASSASSIN_STANCE_ID)
+        sim.move_uid(state, stance, "stance", seat=1)
+        mark = self.give(state, 0, KILLERS_MARK)
+        sim.move_uid(state, mark, "effects", seat=0)
+        storm = self.give(state, 1, 87)
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 1, {"steps": [{"do": "play", "card": storm}]})
+        sim.apply_op(ctx, {"op": "damage", "seat": 0, "n": 5, "source": "attack", "by": 1})
+        self.assertEqual(state["players"][0]["vp"], sim.STARTING_VP - 1)
+        self.assertEqual(state["players"][1]["vp"], sim.STARTING_VP + 1)
+
+    def test_marked_kill_transfers_only_the_victims_remaining_vp(self):
+        state = self.load(self.new_game(seed=221))
+        state["players"][0]["hp"] = 1
+        state["players"][0]["vp"] = 1
+        stance = self.give(state, 1, cr.ASSASSIN_STANCE_ID)
+        sim.move_uid(state, stance, "stance", seat=1)
+        mark = self.give(state, 0, KILLERS_MARK)
+        sim.move_uid(state, mark, "effects", seat=0)
+        ctx = self.ctx(state)
+        sim.apply_op(ctx, {"op": "damage", "seat": 0, "n": 5, "source": "attack", "by": 1})
+        self.assertEqual(state["players"][0]["vp"], 0)
+        self.assertEqual(state["players"][1]["vp"], sim.STARTING_VP + 1)
+        self.assertEqual(state["status"], "over")
+
     # -- poison tick / revival --------------------------------------------
 
     def test_poison_tick_at_end_of_turn(self):
