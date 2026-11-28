@@ -2907,7 +2907,7 @@
       "draft",
       "toPrint"
     ],
-    "text": "For a {Samurai}, attacks against you are 2 harder.\nA {Ninja} cannot wear it. TODO: decide — the ninja cannot wear it at all, or only gets +1.",
+    "text": "Attacks against you are two harder.\n{Ninja} cannot use this armor.",
     "hp": null,
     "subtitle": null
   },

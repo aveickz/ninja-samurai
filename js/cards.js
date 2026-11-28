@@ -2004,8 +2004,8 @@ const CARDS = [
     group: "effect",
     icons: ["rolectx"],
     tags: ["draft", "toPrint"],
-    desc: "{Самураю} сложность атак по вам увеличивается на 2.[NL]{Ниндзя} доспехом пользоваться не умеет. TODO: решить — ниндзя вовсе не может носить или получает лишь +1.",
-    enDesc: "For a {Samurai}, attacks against you are 2 harder.[NL]A {Ninja} cannot wear it. TODO: decide — the ninja cannot wear it at all, or only gets +1.",
+    desc: "Сложность атак по вам увеличивается на два.[NL]{Ниндзя} не умеют пользоваться этим доспехом.",
+    enDesc: "Attacks against you are two harder.[NL]{Ninja} cannot use this armor.",
     img: "cards/card_armor.png"
   },
   {
