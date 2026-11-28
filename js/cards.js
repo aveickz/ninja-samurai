@@ -2320,7 +2320,7 @@ const CARDS = [
     tags: ["toPrint"],
     desc: "В открытую передайте эту карту живому врагу — от {Самурая} к {Ниндзя} или обратно, внутри команды никогда; взамен он обязан дать вам одну карту по своему желанию в закрытую. В сброс эта карта не идёт.",
     enDesc: "Pass this card face up to a living enemy — from a {Samurai} to a {Ninja} or back, never within a team; in exchange they must give you one card of their choice, face down. This card never goes to the discard pile.",
-    img: "cards/card_hot_potato.png"
+    img: "cards/card_31121_goryachaya_kartoshka.png"
   },
   {
     id: 101122,
