@@ -3623,7 +3623,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play in response to a Defense card and discard it without effect. The target can no longer defend themselves against this attack. Their allies may defend them as usual.\nYou may pair this card with a {Kanabo} from your hand to deal 2 wounds to the target as a thrust. -OR- Remove the {Shield} Effect from a chosen player.",
+    "text": "In response to a Defense card, discard it without effect. The target can no longer defend against this attack, but allies may defend them.\nPaired with a {Kanabo} from your hand — deal 2 wounds to the target as a thrust. -OR- Remove {Shield} from any player.",
     "hp": null,
     "subtitle": null
   },

@@ -2527,8 +2527,8 @@ const CARDS = [
     group: "intervention",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сыграйте в ответ на карту защиты и сбросьте её без эффекта. Цель больше не может сама защищаться от этой атаки. Союзники цели могут защищать её по обычным правилам.[NL]Можете сыграть в паре с {Канабо} с руки, чтобы нанести цели 2 раны выпадом. -ИЛИ- Снимите эффект {Щит} с выбранного игрока.",
-    enDesc: "Play in response to a Defense card and discard it without effect. The target can no longer defend themselves against this attack. Their allies may defend them as usual.[NL]You may pair this card with a {Kanabo} from your hand to deal 2 wounds to the target as a thrust. -OR- Remove the {Shield} Effect from a chosen player.",
+    desc: "В ответ на карту защиты сбросьте её без эффекта. Цель больше не может защищаться от этой атаки, но союзники могут её защитить.[NL]В паре с {Канабо} с руки — 2 раны цели выпадом. -ИЛИ- Снимите {Щит} с любого игрока.",
+    enDesc: "In response to a Defense card, discard it without effect. The target can no longer defend against this attack, but allies may defend them.[NL]Paired with a {Kanabo} from your hand — deal 2 wounds to the target as a thrust. -OR- Remove {Shield} from any player.",
     img: "cards/card_1031_shchitolom.png"
   },
   {
