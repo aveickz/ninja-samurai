@@ -135,6 +135,20 @@ consequences as further ops.
    resolves. A trap resolves even if the attack was lethal.
    A Bell may be replaced by an ally's Trap from hand or from the table,
    but the replacement must not be another Bell. Bell chains are forbidden.
+   **Shield** blocks ranged attacks, including undefendable attacks, Poison and
+   other attack effects. Melee attacks, thrusts and independent Poison work as
+   usual. Shieldbreaker may remove the Shield Effect with a `move` to `discard`
+   before attack damage; check whether Shield is still present at that point.
+   Its Kanabo-paired thrust belongs to the Defense-removal branch, not the
+   alternative Shield-removal branch. An ordinary melee Kanabo attack removes
+   Shield when declared; the bookkeeper already executes that removal. The
+   attack still resolves normally, with defense and Traps. Throwing Kanabo is
+   ranged and cannot remove Shield through its immunity. A Shieldbreaker
+   `play` step with `choice: "remove_shield"` is also executed by the bookkeeper;
+   do not apply its removal or costs a second time.
+   For attacks in group cards or mixed batches, label attack `damage` and
+   `poison` ops with `ranged: true` or `false`. Attack Poison uses `source: "attack"`;
+   independent Poison uses `source: "other"` so Shield does not block it.
 6. **Interventions** in the transaction are simultaneous. Honour `when`
    conditions. The **key player** (the defender, or whoever's life is at stake)
    gets the most favourable order and reading of all contradictions. Use the

@@ -39,6 +39,8 @@ KILLERS_MARK = 91  # effect
 STITCHES = 107     # action
 SEPPUKU = 108      # action
 WAKIZASHI = 8      # weapon, may modify a Katana attack only
+SHIELD = cr.SHIELD_EFFECT_ID
+SHIELDBREAKER = cr.SHIELDBREAKER_INTERVENTION_ID
 
 
 class SimTestCase(unittest.TestCase):
@@ -427,6 +429,175 @@ class SimTestCase(unittest.TestCase):
         self.assertEqual(state["players"][0]["vp"], 0)
         self.assertEqual(state["players"][1]["vp"], sim.STARTING_VP + 1)
         self.assertEqual(state["status"], "over")
+
+    # -- Shield -----------------------------------------------------------
+
+    def test_shield_blocks_ranged_attacks_including_poison_and_throw(self):
+        cases = [(SHURIKEN, "main", None), (39, "main", None),
+                 (KANABO, "main", cr.THROW_MODIFIER_ID), (35, "or", None)]
+        for index, (weapon_id, mode, modifier_id) in enumerate(cases):
+            with self.subTest(weapon=weapon_id, mode=mode):
+                state = self.load(self.new_game(seed=300 + index, include_drafts=True))
+                self.avoid_reactive_characters(state)
+                shield = self.give(state, 1, SHIELD)
+                sim.move_uid(state, shield, "effects", seat=1)
+                state["players"][1]["hp"] = 1
+                weapon = self.give(state, 0, weapon_id)
+                step = {"do": "attack", "card": weapon, "mode": mode, "target": 1}
+                if modifier_id:
+                    step["modifier"] = self.give(state, 0, modifier_id)
+                self.strip_reactivity(state, [1, 2, 3])
+                ctx = self.ctx(state)
+                sim.start_plan(ctx, 0, {"steps": [step, {"do": "replan"}]})
+                pending = sim.build_pending_view(CDB, state)
+                self.assertTrue(pending["attack"]["thrown"])
+                self.assertTrue(pending["attack"]["blocked_by_shield"])
+                self.assertEqual(pending["what_happens_if_undefended"]["damage"], 0)
+                self.assertFalse(pending["what_happens_if_undefended"]["lethal"])
+                sim.apply_resolve(ctx, [
+                    {"op": "damage", "seat": 1, "n": 5, "source": "attack", "by": 0},
+                    {"op": "poison", "seat": 1, "value": True, "source": "attack"},
+                ])
+                self.assertEqual(state["players"][1]["hp"], 1)
+                self.assertTrue(state["players"][1]["alive"])
+                self.assertFalse(state["players"][1]["poisoned"])
+                self.assertIn(shield, state["players"][1]["effects"])
+                self.assertEqual(state["players"][0]["attacks_used"], 1)
+
+    def test_shield_allows_melee_thrusts_and_independent_poison(self):
+        state = self.load(self.new_game(seed=310, include_drafts=True))
+        self.avoid_reactive_characters(state)
+        shield = self.give(state, 1, SHIELD)
+        sim.move_uid(state, shield, "effects", seat=1)
+        weapon = self.give(state, 0, KANABO)
+        self.strip_reactivity(state, [1, 2, 3])
+        hp_before = state["players"][1]["hp"]
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 0, {"steps": [{"do": "attack", "card": weapon, "target": 1}, {"do": "replan"}]})
+        sim.apply_resolve(ctx, [
+            {"op": "damage", "seat": 1, "n": 1, "source": "attack", "by": 0},
+            {"op": "damage", "seat": 1, "n": 1, "source": "thrust", "by": 0},
+            {"op": "poison", "seat": 1, "value": True, "source": "other"},
+        ])
+        self.assertEqual(state["players"][1]["hp"], hp_before - 2)
+        self.assertTrue(state["players"][1]["poisoned"])
+
+    def test_shield_blocks_group_throws_and_respects_mixed_batch_metadata(self):
+        for mixed in (False, True):
+            with self.subTest(mixed=mixed):
+                state = self.load(self.new_game(seed=311 + mixed, include_drafts=True))
+                shield = self.give(state, 1, SHIELD)
+                sim.move_uid(state, shield, "effects", seat=1)
+                storm = self.give(state, 0, 87)
+                steps = [{"do": "play", "card": storm, "reactors": []}]
+                if mixed:
+                    whirlwind = self.give(state, 0, 86)
+                    steps.append({"do": "play", "card": whirlwind, "reactors": []})
+                steps.append({"do": "replan"})
+                hp_before = state["players"][1]["hp"]
+                ctx = self.ctx(state)
+                sim.start_plan(ctx, 0, {"steps": steps})
+                ranged = {"op": "damage", "seat": 1, "n": 1, "source": "attack", "by": 0}
+                if mixed:
+                    ranged["ranged"] = True
+                ops = [ranged]
+                if mixed:
+                    ops.append({"op": "damage", "seat": 1, "n": 1, "source": "attack", "by": 0, "ranged": False})
+                sim.apply_resolve(ctx, ops)
+                self.assertEqual(state["players"][1]["hp"], hp_before - int(mixed))
+
+    def test_kanabo_attack_removes_shield_before_normal_damage(self):
+        state = self.load(self.new_game(seed=320, include_drafts=True))
+        self.avoid_reactive_characters(state)
+        shield = self.give(state, 1, SHIELD)
+        sim.move_uid(state, shield, "effects", seat=1)
+        weapon = self.give(state, 0, KANABO)
+        self.strip_reactivity(state, [1, 2, 3])
+        hp_before = state["players"][1]["hp"]
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 0, {"steps": [
+            {"do": "attack", "card": weapon, "target": 1},
+            {"do": "replan"},
+        ]})
+        self.assertIn(shield, state["discard"])
+        self.assertEqual(state["players"][1]["hp"], hp_before)
+        self.assertTrue(any(event["kind"] == "attack_declared" for event in ctx.events))
+        sim.apply_resolve(ctx, [{"op": "damage", "seat": 1, "n": 1, "source": "attack", "by": 0}])
+        self.assertIn(weapon, state["discard"])
+        self.assertEqual(state["players"][0]["attacks_used"], 1)
+        self.assertEqual(state["players"][1]["hp"], hp_before - 1)
+
+    def test_shieldbreaker_removes_shield_without_using_an_attempt(self):
+        state = self.load(self.new_game(seed=321, include_drafts=True))
+        shield = self.give(state, 1, SHIELD)
+        sim.move_uid(state, shield, "effects", seat=1)
+        breaker = self.give(state, 0, SHIELDBREAKER)
+        state["players"][0]["attacks_used"] = sim.player_attacks_max(CDB, state, 0)
+        attempts_before = state["players"][0]["attacks_used"]
+        hp_before = state["players"][1]["hp"]
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 0, {"steps": [
+            {"do": "play", "card": breaker, "choice": "remove_shield", "target": 1},
+            {"do": "replan"},
+        ]})
+        self.assertIn(breaker, state["discard"])
+        self.assertIn(shield, state["discard"])
+        self.assertEqual(state["players"][0]["attacks_used"], attempts_before)
+        self.assertEqual(state["players"][1]["hp"], hp_before)
+
+    def test_shieldbreaker_intervention_removes_shield_before_the_hit(self):
+        state = self.load(self.new_game(seed=322, include_drafts=True))
+        self.avoid_reactive_characters(state)
+        shield = self.give(state, 1, SHIELD)
+        sim.move_uid(state, shield, "effects", seat=1)
+        weapon = self.give(state, 0, SHURIKEN)
+        breaker = self.give(state, 2, SHIELDBREAKER)
+        self.strip_reactivity(state, [1, 2, 3], keep=[breaker])
+        hp_before = state["players"][1]["hp"]
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 0, {"steps": [{"do": "attack", "card": weapon, "target": 1}, {"do": "replan"}]})
+        sim.apply_reaction(ctx, 2, {"action": "intervene", "cards": [breaker], "target": 1})
+        sim.apply_resolve(ctx, [
+            {"op": "move", "uid": shield, "to": "discard"},
+            {"op": "damage", "seat": 1, "n": 1, "source": "attack", "by": 0},
+            {"op": "poison", "seat": 1, "value": True, "source": "attack"},
+        ])
+        self.assertEqual(state["players"][1]["hp"], hp_before - 1)
+        self.assertTrue(state["players"][1]["poisoned"])
+        self.assertIn(breaker, state["discard"])
+        self.assertEqual(state["players"][2]["attacks_used"], 0)
+
+    def test_kanabo_shield_removal_requires_a_legal_attack(self):
+        for case in ("play", "dead", "shadow", "spent", "third_action", "disarmed", "armor"):
+            with self.subTest(case=case):
+                state = self.load(self.new_game(seed=330, include_drafts=True))
+                state["players"][0]["character"] = cr.MANASE_CHARACTER_ID
+                shield = self.give(state, 1, SHIELD)
+                sim.move_uid(state, shield, "effects", seat=1)
+                weapon = self.give(state, 0, KANABO)
+                if case == "dead":
+                    state["players"][1]["alive"] = False
+                elif case == "shadow":
+                    shadow = self.give(state, 1, cr.SHADOW_STANCE_ID)
+                    sim.move_uid(state, shadow, "stance", seat=1)
+                elif case == "spent":
+                    state["players"][0]["attacks_used"] = sim.player_attacks_max(CDB, state, 0)
+                elif case == "third_action":
+                    state["players"][0]["attacks_used"] = sim.player_attacks_max(CDB, state, 0) - 1
+                elif case == "disarmed":
+                    disarm = self.give(state, 0, cr.DISARM_EFFECT_ID)
+                    sim.move_uid(state, disarm, "effects", seat=0)
+                elif case == "armor":
+                    armor = self.give(state, 1, ARMOR)
+                    sim.move_uid(state, armor, "effects", seat=1)
+                steps = [{"do": "attack", "card": weapon, "target": 1}]
+                if case == "play":
+                    steps = [{"do": "play", "card": weapon, "choice": "remove_shield", "target": 1}]
+                if case == "third_action":
+                    attack = self.give(state, 0, KATANA)
+                    steps.append({"do": "attack", "card": attack, "target": 1})
+                with self.assertRaises(sim.ValidationError):
+                    sim.validate_plan(CDB, state, 0, {"steps": steps})
 
     # -- poison tick / revival --------------------------------------------
 

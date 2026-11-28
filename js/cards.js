@@ -149,8 +149,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg3", "charctx"],
     tags: ["toPrint"],
-    desc: "Атакуемый игрок скидывает случайную карту в случае успешной атаки.[NL]Любимое оружие {Сайго}.",
-    enDesc: "On a successful attack, the target discards a random card.[NL]Favourite weapon of {Saigo}.",
+    desc: "При атаке снимите с цели {Щит}.[NL]При успешной атаке цель сбрасывает случайную карту.[NL]Любимое оружие {Сайго}.",
+    enDesc: "When attacking, remove {Shield} from the target.[NL]On a successful attack, the target discards a random card.[NL]Favourite weapon of {Saigo}.",
     img: "cards/card_3_kanabo.png"
   },
   {
@@ -2008,6 +2008,19 @@ const CARDS = [
     enDesc: "For a {Samurai}, attacks against you are 2 harder.[NL]A {Ninja} cannot wear it. TODO: decide — the ninja cannot wear it at all, or only gets +1.",
     img: "cards/card_armor.png"
   },
+  {
+    id: 7104,
+    title: "Щит",
+    enTitle: "Shield",
+    types: ["effect"],
+    qty: 1,
+    group: "effect",
+    icons: [],
+    tags: ["draft", "toPrint"],
+    desc: "Метательные атаки по вам не проходят.[NL]Атака с Канабо или карта Щитолом снимает этот эффект.",
+    enDesc: "Ranged attacks against you have no effect.[NL]An attack with Kanabo or a Shieldbreaker card removes this Effect.",
+    img: "cards/card_7104_shchit.png"
+  },
 
   // ── ДЕЙСТВИЯ (стр. 15–16) ─────────────────────────────────────────
   {
@@ -2514,8 +2527,8 @@ const CARDS = [
     group: "intervention",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сыграйте в ответ на карту защиты и сбросьте её без эффекта. Цель больше не может сама защищаться от этой атаки. Союзники цели могут защищать её по обычным правилам.[NL]Можете сыграть в паре с {Канабо} с руки, чтобы нанести цели 2 раны выпадом.",
-    enDesc: "Play in response to a Defense card and discard it without effect. The target can no longer defend themselves against this attack. Their allies may defend them as usual.[NL]You may pair this card with a {Kanabo} from your hand to deal 2 wounds to the target as a thrust.",
+    desc: "Сыграйте в ответ на карту защиты и сбросьте её без эффекта. Цель больше не может сама защищаться от этой атаки. Союзники цели могут защищать её по обычным правилам.[NL]Можете сыграть в паре с {Канабо} с руки, чтобы нанести цели 2 раны выпадом. -ИЛИ- Снимите эффект {Щит} с выбранного игрока.",
+    enDesc: "Play in response to a Defense card and discard it without effect. The target can no longer defend themselves against this attack. Their allies may defend them as usual.[NL]You may pair this card with a {Kanabo} from your hand to deal 2 wounds to the target as a thrust. -OR- Remove the {Shield} Effect from a chosen player.",
     img: "cards/card_1031_shchitolom.png"
   },
   {

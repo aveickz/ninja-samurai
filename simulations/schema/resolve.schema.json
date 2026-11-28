@@ -45,6 +45,7 @@
           "properties": {
             "op": { "const": "damage" }, "seat": { "$ref": "#/$defs/seat" }, "n": { "type": "integer", "minimum": 0 },
             "source": { "type": "string", "enum": ["attack", "thrust", "trap", "poison", "other"] },
+            "ranged": { "type": "boolean", "description": "Whether attack damage is ranged; include for group attacks and mixed batches so Shield can block it." },
             "by": { "oneOf": [{ "$ref": "#/$defs/seat" }, { "type": "null" }] }
           },
           "required": ["op", "seat", "n"]
@@ -61,7 +62,11 @@
           "required": ["op", "seat", "hp"]
         },
         {
-          "properties": { "op": { "const": "poison" }, "seat": { "$ref": "#/$defs/seat" }, "value": { "type": "boolean" } },
+          "properties": {
+            "op": { "const": "poison" }, "seat": { "$ref": "#/$defs/seat" }, "value": { "type": "boolean" },
+            "source": { "type": "string", "enum": ["attack", "other"] },
+            "ranged": { "type": "boolean", "description": "Whether the Poison comes from a ranged attack; independent Poison uses source other." }
+          },
           "required": ["op", "seat", "value"]
         },
         {

@@ -124,6 +124,24 @@ Rules of the format:
   it or discard it at the hand limit.
 - Write `notes` honestly and briefly; designers read them to judge the cards.
 
+## Shield interactions
+
+Shield is a permanent Effect that blocks ranged attacks, including Poison and
+other effects of those attacks. Melee attacks, thrusts and independent Poison
+still work. An undefendable ranged attack does not bypass Shield.
+
+An ordinary melee attack with Kanabo removes Shield when the attack is
+declared. Use an `attack` step: complexity, defense and Traps work normally.
+Throwing Kanabo is ranged, so Shield blocks that attack and its removal effect.
+Kanabo has no separate non-attack Shield-removal action.
+
+To remove it with Shieldbreaker on your turn, use a `play` step:
+`{"do":"play","card":"<your card uid>","choice":"remove_shield","target":2}`.
+Shieldbreaker costs its card and no attack attempt. This removal deals no
+damage, is not an attack, and does not
+need to beat the holder's complexity or trigger a Trap. The bookkeeper executes
+this step directly. You may follow it with an attack or `replan`.
+
 ## Return value
 
 Your final answer is the JSON object:

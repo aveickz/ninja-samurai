@@ -123,6 +123,8 @@ VIAL_OF_POISON_MODIFIER_ID = 64
 KUBITORI_MODIFIER_ID = 1083
 WAKIZASHI_WEAPON_ID = 8
 KATANA_WEAPON_ID = 1
+KANABO_WEAPON_ID = 3
+THROW_MODIFIER_ID = 74
 
 FLAT_POWER_MODIFIERS = {
     TAMESHIGIRI_MODIFIER_ID: 1,       # Tameshigiri: +1
@@ -203,6 +205,10 @@ PUNCTURE_WOUNDS_EFFECT_ID = 1049   # same card id as the trap; once it passes to
 DUST_IN_EYES_EFFECT_ID = 97        # holder's attacks: complexity-1 targets only, no thrown weapons
 SMOKE_VEIL_AURA_ID = 1206          # enemies of the aura owner's team cannot make ranged attacks
 SENTRY_AURA_ID = 1209              # the Aura's bearer cannot use thrown weapons
+SHIELD_EFFECT_ID = 7104           # ranged attacks against the holder have no effect
+SHIELDBREAKER_INTERVENTION_ID = 1031
+STORM_OF_FIRE_GROUP_ID = 87
+SHIELD_REMOVAL_ATTACK_COST = {SHIELDBREAKER_INTERVENTION_ID: 0}
 EXHAUSTION_EFFECT_ID = 103         # holder: -1 attack attempt per turn
 TEPPO_YUMI_WEAPON_ID = 1033
 

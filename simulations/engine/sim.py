@@ -540,6 +540,11 @@ def compute_baseline(cdb, state, attacker_seat, target_seat, weapon_uid, mode, m
             pass  # handled via poisoned flag below
 
     notes = []
+    if modifier_id == cr.THROW_MODIFIER_ID:
+        icon_complexity = "any"
+        thrown = True
+        dmg = 1
+        notes.append("Throw: ranged weapon with base power 1")
     attacker_has_horseman = player_stance_id(state, attacker_seat) == cr.HORSEMAN_STANCE_ID
     has_lunge = modifier_id == cr.LUNGE_MODIFIER_ID
     has_hachimaki = modifier_id == cr.HACHIMAKI_MODIFIER_ID
@@ -615,6 +620,7 @@ def compute_baseline(cdb, state, attacker_seat, target_seat, weapon_uid, mode, m
         "power": power, "dmg_base": dmg, "thrown": thrown, "poisoned": poisoned,
         "undefendable": undefendable, "ignores_traps": ignores_traps,
         "instant_kill": instant_kill,
+        "blocked_by_shield": thrown and cr.SHIELD_EFFECT_ID in player_effect_ids(cdb, state, target_seat),
         "trap_may_fire": trap_may_fire, "notes": notes,
     }
 
@@ -1189,10 +1195,11 @@ def build_pending_view(cdb, state):
         out["attack"]["modifier_text"] = cdb.get(b["modifier_id"])["text"] if b["modifier_id"] else None
         out["attack"]["note"] = step.get("note")
         instant_kill = b.get("instant_kill", False)
+        shielded = b["thrown"] and cr.SHIELD_EFFECT_ID in player_effect_ids(cdb, state, step["target"])
         out["what_happens_if_undefended"] = {
-            "target": step["target"], "damage": 0 if instant_kill else b["power"],
-            "resulting_hp": 0 if instant_kill else max(0, target["hp"] - b["power"]),
-            "lethal": instant_kill or target["hp"] - b["power"] <= 0,
+            "target": step["target"], "damage": 0 if instant_kill or shielded else b["power"],
+            "resulting_hp": target["hp"] if shielded else (0 if instant_kill else max(0, target["hp"] - b["power"])),
+            "lethal": not shielded and (instant_kill or target["hp"] - b["power"] <= 0),
         }
         out["attacker"] = {
             "seat": attacker["seat"], "character": character_view(cdb, attacker["character"]),
@@ -1209,6 +1216,8 @@ def build_pending_view(cdb, state):
         undefendable = bool(b.get("undefendable"))
         defended = (r.get("action") == "defend") and bool(r.get("cards")) and not undefendable
         hints = []
+        if shielded:
+            hints.append("Shield: this ranged attack has no effect while Shield remains. No wounds, Poison or other attack effects. Shieldbreaker may remove Shield first; otherwise the attack is blocked and still spends its attempt.")
         if instant_kill:
             hints.append("Shogun's Wrath: use a kill op first, with the attacker as 'by'. Resolve after-death effects normally. The attack spends one attempt.")
         if undefendable:
@@ -1411,7 +1420,7 @@ class PlanSim:
         self.trap = p["trap"]
         self.aura = copy.deepcopy(p["aura"])
         self.attacks_max = player_attacks_max(cdb, state, seat)
-        self.attacks_nominal = 0
+        self.attacks_nominal = p["attacks_used"]
         self.stance_played = p["stance_played"]
         self.trap_set = p["trap_set"]
         self.aura_played = p["aura_played"]
@@ -1698,6 +1707,9 @@ def _validate_step(cdb, state, sim, i, step, errors):
                 elif icon == "ranged":
                     icon_complexity = "any"
                     thrown = True
+            if modifier_uid and card_id_of(modifier_uid) == cr.THROW_MODIFIER_ID:
+                icon_complexity = "any"
+                thrown = True
             attacker_has_horseman = sim.stance and card_id_of(sim.stance) == cr.HORSEMAN_STANCE_ID
             has_lunge = modifier_uid and card_id_of(modifier_uid) == cr.LUNGE_MODIFIER_ID
             has_hachimaki = modifier_uid and card_id_of(modifier_uid) == cr.HACHIMAKI_MODIFIER_ID
@@ -1738,6 +1750,8 @@ def _validate_step(cdb, state, sim, i, step, errors):
             if step.get("modifier") and step["modifier"] != step.get("card"):
                 if sim.has(step["modifier"]):
                     sim.take(step["modifier"])
+            if c["id"] == cr.KANABO_WEAPON_ID and not thrown:
+                sim.effects_on.setdefault(target, {card_id_of(u) for u in tgt["effects"]}).discard(cr.SHIELD_EFFECT_ID)
 
     elif do == "effect":
         uid = step.get("card")
@@ -1774,6 +1788,27 @@ def _validate_step(cdb, state, sim, i, step, errors):
             errors.append(f"step {i}: card {uid} not in hand")
             return
         c = card_of(cdb, uid)
+        if step.get("choice") == "remove_shield":
+            if c["id"] not in cr.SHIELD_REMOVAL_ATTACK_COST:
+                errors.append(f"step {i}: only Shieldbreaker can use remove_shield; Kanabo must attack")
+                return
+            target = step.get("target")
+            tgt = next((q for q in state["players"] if q["seat"] == target), None)
+            if tgt is None or not tgt["alive"] or is_untargetable(state, target):
+                errors.append(f"step {i}: Shield removal needs a living, targetable player")
+                return
+            effects = sim.effects_on.setdefault(target, {card_id_of(u) for u in tgt["effects"]})
+            if cr.SHIELD_EFFECT_ID not in effects:
+                errors.append(f"step {i}: target has no Shield")
+                return
+            cost = cr.SHIELD_REMOVAL_ATTACK_COST[c["id"]]
+            if cost and sim.attacks_nominal + cost > sim.attacks_max:
+                errors.append(f"step {i}: not enough attack attempts to remove Shield with Kanabo")
+                return
+            sim.attacks_nominal += cost
+            effects.remove(cr.SHIELD_EFFECT_ID)
+            sim.take(uid)
+            return
         if not (set(c["types"]) & {"action", "aoe", "intervention"}):
             errors.append(f"step {i}: {uid} is not action/aoe/intervention")
             return
@@ -1859,6 +1894,8 @@ def validate_ops(cdb, state, ops):
         return errors
     for i, op in enumerate(ops):
         kind = op.get("op")
+        if "ranged" in op and not isinstance(op["ranged"], bool):
+            errors.append(f"op {i}: ranged must be a boolean")
         if kind in ("damage", "heal", "poison", "draw", "discard_random", "kill", "set_hp"):
             seat = op.get("seat")
             if seat is None or not any(p["seat"] == seat for p in state["players"]):
@@ -2004,6 +2041,15 @@ def _step_still_legal(cdb, state, seat, step):
         uid = step.get("card")
         if uid and not has_card(uid):
             return False, f"card {uid} is no longer in hand"
+        if _is_shield_removal_step(step):
+            target = step.get("target")
+            if not alive_target(target) or is_untargetable(state, target):
+                return False, f"Shield holder {target} is no longer targetable"
+            if cr.SHIELD_EFFECT_ID not in player_effect_ids(cdb, state, target):
+                return False, "target no longer has Shield"
+            cost = cr.SHIELD_REMOVAL_ATTACK_COST[card_id_of(uid)]
+            if cost and p["attacks_used"] + cost > player_attacks_max(cdb, state, seat):
+                return False, "not enough attack attempts to remove Shield"
     return True, None
 
 
@@ -2076,6 +2122,14 @@ def run_executor(ctx):
             return
 
         if do == "play":
+            if _is_shield_removal_step(step):
+                if flush_batch(i):
+                    plan["cursor"] = i
+                    ctx.step_why = None
+                    return
+                _exec_shield_removal(ctx, plan["seat"], step)
+                i += 1
+                continue
             c = card_of(ctx.cdb, step["card"])
             reactors_spec = step.get("reactors")
             if reactors_spec is None:
@@ -2146,6 +2200,28 @@ def run_executor(ctx):
         ctx.step_why = None
         return
     _finish_plan(ctx)
+
+
+def _is_shield_removal_step(step):
+    uid = step.get("card")
+    return (
+        step.get("do") == "play" and step.get("choice") == "remove_shield"
+        and uid and card_id_of(uid) in cr.SHIELD_REMOVAL_ATTACK_COST
+    )
+
+
+def _exec_shield_removal(ctx, seat, step):
+    state = ctx.state
+    target = step["target"]
+    shield = next(uid for uid in find_player(state, target)["effects"]
+                  if card_id_of(uid) == cr.SHIELD_EFFECT_ID)
+    cost = cr.SHIELD_REMOVAL_ATTACK_COST[card_id_of(step["card"])]
+    move_uid(state, step["card"], "discard")
+    move_uid(state, shield, "discard")
+    find_player(state, seat)["attacks_used"] += cost
+    ctx.log("card_played", f"{player_label(state, seat)} removes Shield from {player_label(state, target)}",
+            actor=seat, target=target, card=step["card"],
+            data={"choice": "remove_shield", "removed_effect": shield, "attack_attempts_spent": cost})
 
 
 def _resolve_reactor_spec(cdb, state, seat, spec):
@@ -2280,6 +2356,11 @@ def _open_attack(ctx, seat, step, step_index):
             data={"mode": mode, "modifier": step.get("modifier"), "baseline": baseline,
                   "reactors": list(reactors_all)})
 
+    if baseline.get("weapon_id") == cr.KANABO_WEAPON_ID and not baseline["thrown"]:
+        for effect_uid in list(find_player(state, target)["effects"]):
+            if card_id_of(effect_uid) == cr.SHIELD_EFFECT_ID:
+                apply_op(ctx, {"op": "move", "uid": effect_uid, "to": "discard"})
+
     for s_str, r in reactions.items():
         ctx.log("reaction_auto", f"{player_label(state, int(s_str))} auto-{r['action']}s (nothing to react with)",
                 actor=int(s_str), data=r)
@@ -2358,11 +2439,35 @@ def _pending_attack_weapon_uid(state):
     return None
 
 
+def _shield_blocks_attack_op(ctx, op):
+    if op.get("source") not in (None, "attack"):
+        return False
+    seat = op["seat"]
+    if cr.SHIELD_EFFECT_ID not in player_effect_ids(ctx.cdb, ctx.state, seat):
+        return False
+    if "ranged" in op:
+        return op["ranged"]
+    pending = ctx.state.get("pending")
+    if not pending:
+        return False
+    if op.get("by") not in (None, pending["actor"]):
+        return False
+    if pending["kind"] == "attack":
+        return seat == pending["step"]["target"] and pending["baseline"]["thrown"]
+    steps = [pending["step"]] if pending["kind"] == "card" else pending.get("batch", [])
+    played = [step for step in steps if step and step.get("do") == "play"]
+    return len(played) == 1 and card_id_of(played[0]["card"]) == cr.STORM_OF_FIRE_GROUP_ID
+
+
 def apply_op(ctx, op):
     state = ctx.state
     kind = op["op"]
     if kind == "damage":
         seat = op["seat"]
+        if _shield_blocks_attack_op(ctx, op):
+            ctx.log("ruling", f"Shield prevents ranged damage to {player_label(state, seat)}",
+                    actor=op.get("by"), target=seat, data=op)
+            return
         p = find_player(state, seat)
         n = op["n"]
         weapon_uid = _pending_attack_weapon_uid(state) if op.get("source") == "attack" else None
@@ -2395,6 +2500,10 @@ def apply_op(ctx, op):
             handle_death(ctx, seat, source="other", by=None)
     elif kind == "poison":
         seat = op["seat"]
+        if op["value"] and _shield_blocks_attack_op(ctx, op):
+            ctx.log("ruling", f"Shield prevents Poison from a ranged attack on {player_label(state, seat)}",
+                    actor=op.get("by"), target=seat, data=op)
+            return
         p = find_player(state, seat)
         p["poisoned"] = bool(op["value"])
         ctx.log("poison", f"{player_label(state, seat)} poison set to {p['poisoned']}", target=seat, data=op)

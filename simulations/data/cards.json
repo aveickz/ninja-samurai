@@ -195,7 +195,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "On a successful attack, the target discards a random card.\nFavourite weapon of {Saigo}.",
+    "text": "When attacking, remove {Shield} from the target.\nOn a successful attack, the target discards a random card.\nFavourite weapon of {Saigo}.",
     "hp": null,
     "subtitle": null
   },
@@ -2912,6 +2912,24 @@
     "subtitle": null
   },
   {
+    "id": 7104,
+    "name": "Shield",
+    "types": [
+      "effect"
+    ],
+    "group": "effect",
+    "qty": 1,
+    "icons": [],
+    "icons_or": null,
+    "tags": [
+      "draft",
+      "toPrint"
+    ],
+    "text": "Ranged attacks against you have no effect.\nAn attack with Kanabo or a Shieldbreaker card removes this Effect.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
     "id": 105,
     "name": "Wasabi",
     "types": [
@@ -3355,7 +3373,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Play this card to trigger the abilities any player's Character performs {after death}, as if they were your ally.",
     "hp": null,
     "subtitle": null
@@ -3603,7 +3623,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play in response to a Defense card and discard it without effect. The target can no longer defend themselves against this attack. Their allies may defend them as usual.\nYou may pair this card with a {Kanabo} from your hand to deal 2 wounds to the target as a thrust.",
+    "text": "Play in response to a Defense card and discard it without effect. The target can no longer defend themselves against this attack. Their allies may defend them as usual.\nYou may pair this card with a {Kanabo} from your hand to deal 2 wounds to the target as a thrust. -OR- Remove the {Shield} Effect from a chosen player.",
     "hp": null,
     "subtitle": null
   },
