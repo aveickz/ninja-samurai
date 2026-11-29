@@ -11,3 +11,6 @@ print/all_19_06_2026_cmyk_fogra39.pdf
 # Транзитное сообщение агента симуляции, записанное мимо simulations/games/inbox/
 # (путь склеился без разделителей); содержимое inbox в git не хранится.
 /C*simulationsgamesinbox*.json
+
+# Локальные данные сервера картотеки
+server/data/

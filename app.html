@@ -7,7 +7,6 @@
   <link rel="icon" type="image/svg+xml" href="media/favicon.svg">
   <link rel="stylesheet" href="styles/main.css">
   <link rel="stylesheet" href="styles/card.css">
-  <link rel="stylesheet" href="styles/comments.css">
   <link rel="stylesheet" href="styles/print.css" media="print">
   <!--
     CMYK soft-proof через Fogra39 ICC.
@@ -94,6 +93,7 @@
             <button type="button" class="lang-btn active" data-lang="ru">RU</button>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
           </span>
+          <span class="server-status" id="server-status" data-state="checking" aria-live="polite">● …</span>
         </p>
         <div class="stats">
           <div class="stat-item">
@@ -160,25 +160,14 @@
   <script src="js/cards.js"></script>
   <!-- jQuery -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <!-- Внешний KV-стор (kvdb.io) -->
-  <script src="js/kvdb.js"></script>
   <script>
-    // ── Конфиг для комментариев и статусов арта ─────────────────────
-    // 1. Создайте bucket: curl -d 'email=YOU@example.com' https://kvdb.io
-    //    (один раз; ответ — короткий id, пропишите его ниже).
-    // 2. Подтвердите email по ссылке из письма от kvdb.io —
-    //    без этого записи блокируются.
-    // 3. Опционально: при создании задайте write_key и положите его
-    //    в writeKey ниже, иначе bucket будет публичным на запись.
-    window.KVDB_CONFIG = {
-      bucket:   'YWwXXK5poABCtyxee32wNx',  // например: 'Fd55uogXyxYdnXJvnyN8Xo'
-      writeKey: null
-    };
+    // Локальный бэкенд статусов арта: node server/server.js
+    // На странице, открытой с самого сервера, берём его же адрес.
+    window.API_BASE = location.protocol === 'http:' && location.port === '8787'
+      ? location.origin : 'http://localhost:8787';
   </script>
   <!-- Логика приложения -->
   <script src="js/app.js"></script>
-  <!-- Комментарии (после app.js — нужен уже отрисованный #grid) -->
-  <script src="js/comments.js"></script>
 
 </body>
 </html>

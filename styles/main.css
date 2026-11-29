@@ -715,3 +715,8 @@ body.embed-mode .card-item:hover .card {
 body.embed-mode .card-footer {
   display: none;
 }
+
+/* Индикатор локального сервера (/health) */
+.server-status { font-size: 12px; margin-left: 12px; color: #888; }
+.server-status[data-state="up"]   { color: #2e9e4f; }
+.server-status[data-state="down"] { color: #d04040; }

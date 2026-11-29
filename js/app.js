@@ -159,7 +159,6 @@ $(function () {
       rolectx:       '⚔ Клановые',
       hpctx:         '❤ Low/Full HP',
       charctx:       '👤 Именные',
-      comments:      '💬 Комментарии',
       printQty:      ' Печать количеством (Quantity Based Print)',
       printBacks:    ' Печать рубашек',
       printBacksTip: 'После каждых 9 карточек добавляет страницу с рубашками для duplex-печати',
@@ -186,6 +185,9 @@ $(function () {
       artUnavailable: 'Статус арта недоступен',
       artSaving:     'Сохранение…',
       artSaveFailed: 'Не удалось сохранить',
+      serverUp:      '● Сервер на связи',
+      serverDown:    '● Сервер недоступен',
+      serverDownTitle: 'Запустите: node server/server.js',
       langTitle:     'Interface language'
     },
     en: {
@@ -220,7 +222,6 @@ $(function () {
       rolectx:       '⚔ Clan',
       hpctx:         '❤ Low/Full HP',
       charctx:       '👤 Named',
-      comments:      '💬 Comments',
       printQty:      ' Quantity Based Print',
       printBacks:    ' Print card backs',
       printBacksTip: 'Adds a page of card backs after every 9 cards, for duplex printing',
@@ -247,6 +248,9 @@ $(function () {
       artUnavailable: 'Art status unavailable',
       artSaving:     'Saving…',
       artSaveFailed: 'Could not save',
+      serverUp:      '● Server online',
+      serverDown:    '● Server offline',
+      serverDownTitle: 'Run: node server/server.js',
       langTitle:     'Язык интерфейса'
     }
   };
@@ -269,10 +273,14 @@ $(function () {
     return dict[groupKey] || GROUP_LABELS[groupKey] || groupKey;
   }
 
-  // Название и описание карты. Если для en поля нет или оно пустое,
-  // откатываемся на русское — карта без перевода всё равно читается.
+  // Название, подзаголовок и описание карты. Если для en поля нет или оно
+  // пустое, откатываемся на русское — карта без перевода всё равно читается.
   function cardTitle(card) {
     return (LANG === 'en' && card.enTitle) ? card.enTitle : card.title;
+  }
+
+  function cardSubtitle(card) {
+    return (LANG === 'en' && card.enSubtitle) ? card.enSubtitle : card.subtitle;
   }
 
   function cardDesc(card) {
@@ -699,13 +707,11 @@ $(function () {
   }
 
   // ── Проверка арта ─────────────────────────────────────────────────
-  var ART_KEY_PREFIX = 'art_status_';
   var ART_LABEL_KEYS = {
     [ART_STATUS.PENDING]: 'artPending',
     [ART_STATUS.OK]: 'artOk',
     [ART_STATUS.REQUIRES_REDRAW]: 'artRedraw'
   };
-  var artBucket;
   var artLoadMessage = 'artLoading';
   var artSaveMessages = new Map();
 
@@ -727,27 +733,40 @@ $(function () {
     });
   }
 
-  async function loadArtStatuses() {
-    var cfg = window.KVDB_CONFIG || {};
+  var API_BASE = window.API_BASE || 'http://localhost:8787';
+
+  // ── Состояние локального сервера (/health) ────────────────────────
+  var serverUp = null; // null = ещё не проверяли
+  function renderServerStatus() {
+    var $s = $('#server-status');
+    if (serverUp === null) return;
+    $s.attr('data-state', serverUp ? 'up' : 'down')
+      .text(t(serverUp ? 'serverUp' : 'serverDown'))
+      .attr('title', serverUp ? API_BASE : t('serverDownTitle'));
+  }
+  async function checkHealth() {
+    var was = serverUp;
     try {
-      if (window.KVdb && cfg.bucket) {
-        artBucket = window.KVdb.bucket(cfg.bucket, cfg.writeKey);
-        var entries = await artBucket.list({ prefix: ART_KEY_PREFIX, values: true });
-        entries.forEach(function (entry) {
-          if (!Array.isArray(entry)) return;
-          var key = entry[0];
-          var status = entry[1];
-          if (typeof key !== 'string' || !key.startsWith(ART_KEY_PREFIX)) return;
-          var id = key.slice(ART_KEY_PREFIX.length);
-          if (Object.hasOwn(CARD_BY_ID, id) && typeof status === 'string' &&
-              Object.hasOwn(ART_LABEL_KEYS, status)) {
-            CARD_BY_ID[id].art = status;
-          }
-        });
-        artLoadMessage = null;
-      } else {
-        artLoadMessage = 'artUnavailable';
-      }
+      var r = await fetch(API_BASE + '/health', { cache: 'no-store' });
+      serverUp = r.ok && (await r.json()).ok === true;
+    } catch (e) {
+      serverUp = false;
+    }
+    renderServerStatus();
+    return was !== serverUp;
+  }
+
+  async function loadArtStatuses() {
+    try {
+      var r = await fetch(API_BASE + '/api/art-status', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      var data = await r.json();
+      Object.keys(data).forEach(function (id) {
+        if (Object.hasOwn(CARD_BY_ID, id) && Object.hasOwn(ART_LABEL_KEYS, data[id])) {
+          CARD_BY_ID[id].art = data[id];
+        }
+      });
+      artLoadMessage = null;
     } catch (err) {
       artLoadMessage = 'artUnavailable';
       console.warn('[art] Не удалось загрузить статусы:', err.message);
@@ -765,7 +784,12 @@ $(function () {
     artSaveMessages.set(card.id, 'artSaving');
     syncArtReview($items, card);
     try {
-      await artBucket.set(ART_KEY_PREFIX + card.id, status);
+      var r = await fetch(API_BASE + '/api/art-status/' + encodeURIComponent(card.id), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: status })
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
       card.art = status;
       artSaveMessages.delete(card.id);
     } catch (err) {
@@ -774,6 +798,25 @@ $(function () {
     } finally {
       syncArtReview($items, card);
     }
+  }
+
+  function positionArtReview(item) {
+    var panel = item.querySelector('.card-art-review');
+    if (!panel) return;
+    var footer = panel.parentElement;
+    if (!footer.offsetWidth) return;
+    var bounds = footer.getBoundingClientRect();
+    var scale = bounds.width / footer.offsetWidth;
+    var viewportWidth = document.documentElement.clientWidth;
+    panel.style.setProperty('--art-review-max-width', (viewportWidth - 16) / scale + 'px');
+    var panelWidth = panel.offsetWidth * scale;
+    var requiredSpace = panelWidth + 8 * scale + 8;
+    var fitsLeft = bounds.left >= requiredSpace;
+    var fitsRight = viewportWidth - bounds.right >= requiredSpace;
+    panel.classList.toggle('card-art-review--right', !fitsLeft && fitsRight);
+    panel.classList.toggle('card-art-review--below', !fitsLeft && !fitsRight);
+    var right = Math.min(Math.max(bounds.right, panelWidth + 8), viewportWidth - 8);
+    panel.style.setProperty('--art-review-offset', (bounds.right - right) / scale + 'px');
   }
 
   function buildArtReview(cardId) {
@@ -883,7 +926,7 @@ $(function () {
         $tw.append(
           $('<span>', { class: 'card-title', text: cardTitle(card) }),
           card.subtitle
-            ? $('<span>', { class: 'card-subtitle', text: card.subtitle })
+            ? $('<span>', { class: 'card-subtitle', text: cardSubtitle(card) })
             : null
         );
         return $tw;
@@ -935,8 +978,7 @@ $(function () {
     // ставит location.hash = card-<ID> и копирует полный URL в буфер.
     // По этому хешу страница автоматически зумирует карту при загрузке
     // (см. zoomCardById ниже). Кладём её в .card-footer перед местом,
-    // куда comments.js append'ит .card-comments-btn — получается
-    // последовательность qty → share → comment.
+    // после qty.
     var $shareBtn = $('<button>', {
       type: 'button',
       class: 'card-share-btn',
@@ -977,10 +1019,7 @@ $(function () {
       }
     }).on('mousedown', function (e) { e.stopPropagation(); });
 
-    // Внешний контейнер: card + footer (типы слева, qty + share + comment справа).
-    // share-кнопка появляется здесь сразу; .card-comments-btn будет
-    // добавлен позже модулем comments.js — таким образом получаем
-    // нужный порядок: ... qty | share | comment.
+    // Внешний контейнер: card + footer (типы слева, qty + share справа).
     var $footer = $('<div>', { class: 'card-footer' }).append(
       buildTypeTags(card.types, card.tags || []),
       $('<div>', { class: 'card-qty', text: '×' + (card.qty || 1) }),
@@ -1046,6 +1085,15 @@ $(function () {
 
   // ── Рендер: всё в $grid с разделителями ──────────────────────────
   var $grid = $('#grid');
+
+  $grid.on('mouseenter focusin transitionend', '.card-item', function () {
+    positionArtReview(this);
+  });
+  $(window).on('resize', function () {
+    $grid.find('.card-item:hover, .card-item:focus-within, .card-item.is-zoomed').each(function () {
+      positionArtReview(this);
+    });
+  });
 
   // Индекс карт по id — для переключения языка. Через jQuery .data()
   // это не сделать: qty-клоны создаются через .clone(false) и данные
@@ -1170,11 +1218,6 @@ $(function () {
         } else if (activeMode === '__draft__') {
           visible = cardTags.indexOf('draft') !== -1 ||
                     $el.attr('data-has-todo') === '1';
-        } else if (activeMode === '__comments__') {
-          // data-has-comments проставляется в comments.js после
-          // bucket.list: '1' если у карточки есть комментарии, иначе атрибут
-          // отсутствует. Если comments-модуль не загружен, фильтр пуст.
-          visible = $el.attr('data-has-comments') === '1';
         } else if (activeMode === '__rolectx__') {
           visible = cardIcons.indexOf('rolectx') !== -1;
         } else if (activeMode === '__hpctx__') {
@@ -1244,7 +1287,7 @@ $(function () {
   }
 
   // ── Вспомогательная: установить фильтр и записать в hash ─────────
-  var VALID_MODES = ALL_TYPES.concat(['__poison__', '__print__', '__draft__', '__trash__', '__comments__', '__rolectx__', '__hpctx__', '__charctx__']);
+  var VALID_MODES = ALL_TYPES.concat(['__poison__', '__print__', '__draft__', '__trash__','__rolectx__', '__hpctx__', '__charctx__']);
 
   function setFilter(mode) {
     activeMode = mode;
@@ -1252,7 +1295,7 @@ $(function () {
     applyFilter();
   }
 
-  // ── Публичный API фильтра — для comments.js и прочих расширений ───
+  // ── Публичный API фильтра — для внешних расширений ───────────────
   window.CardFilter = {
     setMode:    function (mode) { setFilter(mode || null); },
     toggleMode: function (mode) { setFilter(activeMode === mode ? null : mode); },
@@ -1651,6 +1694,7 @@ $(function () {
     // Закрываем все остальные зумы и открываем нужный.
     $('.card-item.is-zoomed').not($target).removeClass('is-zoomed');
     $target.addClass('is-zoomed');
+    positionArtReview($target[0]);
 
     // Прокручиваем карту в видимую область.
     setTimeout(function () {
@@ -1706,8 +1750,7 @@ $(function () {
   // позиция плашки) остаётся на месте.
   //
   // Кнопки спецрежимов фильтра — по data-type; кнопки типов карт
-  // берут подпись из typeLabel(). Кнопка «💬 Комментарии» приезжает
-  // из comments.js позже, но попадает в тот же цикл.
+  // берут подпись из typeLabel().
   var FILTER_LABEL_KEY = {
     '__all__':      'all',
     '__poison__':   'poison',
@@ -1716,14 +1759,14 @@ $(function () {
     '__trash__':    'trash',
     '__rolectx__':  'rolectx',
     '__hpctx__':    'hpctx',
-    '__charctx__':  'charctx',
-    '__comments__': 'comments'
+    '__charctx__':  'charctx'
   };
 
   function applyLanguage(lang) {
     LANG = (lang === 'en') ? 'en' : 'ru';
     document.documentElement.setAttribute('lang', LANG);
     document.title = t('docTitle');
+    renderServerStatus();
 
     // Статические строки разметки и подписи, созданные из JS.
     $('[data-i18n]').each(function () {
@@ -1758,13 +1801,13 @@ $(function () {
       if (!card) return;
 
       $el.find('.card-title').first().text(cardTitle(card));
+      $el.find('.card-subtitle').first().text(cardSubtitle(card) || '');
 
       var $oldWrap = $el.find('.card-desc-wrap').first();
       var $newWrap = buildDescWrap(card);
       if ($oldWrap.length && $newWrap) $oldWrap.replaceWith($newWrap);
 
-      // .card-types меняем точечно: рядом в футере живёт кнопка
-      // комментариев от comments.js, её трогать нельзя.
+      // .card-types меняем точечно: рядом в футере живут qty и share.
       $el.find('.card-types').first()
          .replaceWith(buildTypeTags(card.types, card.tags || []));
     });
@@ -1845,7 +1888,17 @@ $(function () {
     });
     $('[data-group-divider]').addClass('group-divider--hidden');
   } else {
+    checkHealth();
     loadArtStatuses();
+    // Раз в 10 с проверяем /health; сервер поднялся после старта страницы —
+    // подтягиваем статусы арта.
+    setInterval(async function () {
+      var changed = await checkHealth();
+      if (changed && serverUp && artLoadMessage) {
+        artLoadMessage = 'artLoading';
+        loadArtStatuses();
+      }
+    }, 10000);
   }
 
 });
