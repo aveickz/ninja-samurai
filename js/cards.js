@@ -2447,10 +2447,10 @@ const CARDS = [
     types: ["intervention"],
     qty: 1,
     group: "intervention",
-    icons: ["hpctx", "rolectx", "cardctx"],
+    icons: ["hpctx", "rolectx"],
     tags: ["toPrint"],
-    desc: "Перенаправьте прямую атаку оружия на себя — от неё можно защищаться.[NL]{В паре с Тяжёлыми доспехами} с руки: наденьте их при перехвате метательной атаки. Урон этой атаки по вам — 0, доспехи остаются на столе.[NL]{На пороге вашей смерти} ваши союзники берут по 1 карте из колоды.[NL]{Самураи} при этом получают на одну рану меньше.",
-    enDesc: "Redirect a direct weapon attack to yourself — you may defend against it.[NL]{Paired with Heavy Armor} from your hand: equip it when intercepting a ranged attack. That attack deals 0 wounds to you; the Armor stays in play.[NL]{At death's door} your allies each draw a card.[NL]{Samurai} take one wound less doing so.",
+    desc: "Перенаправьте прямую атаку оружия на себя — от неё можно защищаться.[NL]{На пороге вашей смерти} ваши союзники берут по 1 карте из колоды.[NL]{Самураи} при этом получают на одну рану меньше.",
+    enDesc: "Redirect a direct weapon attack to yourself — you may defend against it.[NL]{At death's door} your allies each draw a card.[NL]{Samurai} take one wound less doing so.",
     img: "cards/card_125_podvig.png"
   },
   {
@@ -2525,7 +2525,7 @@ const CARDS = [
     types: ["intervention"],
     qty: 1,
     group: "intervention",
-    icons: [],
+    icons: ["cardctx"],
     tags: ["toPrint"],
     desc: "В ответ на карту защиты сбросьте её без эффекта. Цель больше не может защищаться от этой атаки, но союзники могут её защитить.[NL]В паре с {Канабо} с руки — 2 раны цели выпадом. -ИЛИ- Снимите {Щит} с любого игрока.",
     enDesc: "In response to a Defense card, discard it without effect. The target can no longer defend against this attack, but allies may defend them.[NL]Paired with a {Kanabo} from your hand — deal 2 wounds to the target as a thrust. -OR- Remove {Shield} from any player.",
