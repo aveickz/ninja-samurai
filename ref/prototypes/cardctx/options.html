@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Другая карта — 5 вариантов иконки</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f1e8; color: #231f20; font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+    main { max-width: 1800px; margin: 0 auto; padding: 32px; }
+    .eyebrow { margin: 0 0 6px; color: #3b8476; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+    h1 { margin: 0; font-size: 34px; font-weight: 650; }
+    .intro { margin: 8px 0 26px; color: #685f53; }
+    .options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+    figure { margin: 0; padding: 20px 18px; background: #fffdf8; border: 1px solid #d9d1c1; border-radius: 10px; }
+    figure.selected { border-color: #3b8476; box-shadow: inset 0 0 0 1px #3b8476; }
+    .number { font-size: 18px; color: #3b8476; font-weight: 700; }
+    h2 { margin: 3px 0 18px; font-size: 22px; font-weight: 600; }
+    .large { display: grid; place-items: center; height: 184px; background: #fff; border: 1px solid #eee9e0; border-radius: 6px; }
+    .large img { width: 148px; height: 148px; }
+    .sizes { display: flex; align-items: end; justify-content: center; gap: 28px; padding-top: 20px; }
+    .sample { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .sample small { font-size: 11px; color: #7a7062; }
+    .badge { width: var(--size); height: var(--size); position: relative; display: block; }
+    .badge img { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .badge .glyph { padding: 17%; }
+    figcaption { min-height: 47px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #e8e1d6; font-size: 13px; color: #716656; }
+    footer { margin-top: 22px; display: flex; justify-content: space-between; gap: 20px; color: #716656; font-size: 13px; }
+    a { color: #326e62; }
+    @media (max-width: 1000px) { .options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">Самураи против Ниндзя · Условия</p>
+  <h1>Другая карта</h1>
+  <p class="intro">Пять вариантов. В каждом ровно две карты. Крупно и в белом карточном бейдже 32 / 48 px.</p>
+  <div class="options">
+    <figure>
+      <div class="number">01</div><h2>Веер</h2>
+      <div class="large"><img src="cardctx-01.svg" alt="Две карты раскрыты веером"></div>
+      <div class="sizes">
+        <div class="sample"><span class="badge" style="--size:32px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-01.svg" alt="Веер в бейдже 32 px"></span><small>32 px</small></div>
+        <div class="sample"><span class="badge" style="--size:48px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-01.svg" alt="Веер в бейдже 48 px"></span><small>48 px</small></div>
+      </div>
+      <figcaption>Две карты с разным наклоном.</figcaption>
+    </figure>
+    <figure>
+      <div class="number">02</div><h2>Ступень</h2>
+      <div class="large"><img src="cardctx-02.svg" alt="Две прямые карты со сдвигом"></div>
+      <div class="sizes">
+        <div class="sample"><span class="badge" style="--size:32px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-02.svg" alt="Ступень в бейдже 32 px"></span><small>32 px</small></div>
+        <div class="sample"><span class="badge" style="--size:48px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-02.svg" alt="Ступень в бейдже 48 px"></span><small>48 px</small></div>
+      </div>
+      <figcaption>Одна карта выступает из-за другой.</figcaption>
+    </figure>
+    <figure>
+      <div class="number">03</div><h2>Рядом</h2>
+      <div class="large"><img src="cardctx-03.svg" alt="Две отдельные карты рядом"></div>
+      <div class="sizes">
+        <div class="sample"><span class="badge" style="--size:32px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-03.svg" alt="Две карты рядом в бейдже 32 px"></span><small>32 px</small></div>
+        <div class="sample"><span class="badge" style="--size:48px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-03.svg" alt="Две карты рядом в бейдже 48 px"></span><small>48 px</small></div>
+      </div>
+      <figcaption>Оба силуэта видны полностью.</figcaption>
+    </figure>
+    <figure>
+      <div class="number">04</div><h2>Крестом</h2>
+      <div class="large"><img src="cardctx-04.svg" alt="Две карты перекрещены"></div>
+      <div class="sizes">
+        <div class="sample"><span class="badge" style="--size:32px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-04.svg" alt="Крестом в бейдже 32 px"></span><small>32 px</small></div>
+        <div class="sample"><span class="badge" style="--size:48px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-04.svg" alt="Крестом в бейдже 48 px"></span><small>48 px</small></div>
+      </div>
+      <figcaption>Симметричная связка двух карт.</figcaption>
+    </figure>
+    <figure class="selected">
+      <div class="number">05 · выбран</div><h2>Контраст</h2>
+      <div class="large"><img src="cardctx-05.svg" alt="Чёрная карта с белым бликом за белой картой"></div>
+      <div class="sizes">
+        <div class="sample"><span class="badge" style="--size:32px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-05.svg" alt="Контраст в бейдже 32 px"></span><small>32 px</small></div>
+        <div class="sample"><span class="badge" style="--size:48px"><img src="../../../media/icon_badge_inset.png" alt=""><img src="../../../media/icon_badge_shade.png" alt=""><img class="glyph" src="cardctx-05.svg" alt="Контраст в бейдже 48 px"></span><small>48 px</small></div>
+      </div>
+      <figcaption>Белый блик и разделительная линия по левому краю передней карты.</figcaption>
+    </figure>
+  </div>
+  <footer><span>В картотеке используется № 5 с белым бликом и разделительной линией. Выбран 30.11.2026.</span><a href="../../../app.html?embed=125">Обновлённый Подвиг</a></footer>
+</main>
+</body>
+</html>

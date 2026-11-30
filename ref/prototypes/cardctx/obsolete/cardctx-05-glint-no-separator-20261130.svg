@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Вариант 5 — контраст двух карт с белым бликом</title>
+  <g transform="rotate(-13 36.5 46)">
+    <rect x="15" y="13" width="43" height="66" rx="4" fill="#231f20"/>
+    <path fill="#fff" d="M29 21C30.5 28.5 32.5 30.5 40 32C32.5 33.5 30.5 35.5 29 43C27.5 35.5 25.5 33.5 18 32C25.5 30.5 27.5 28.5 29 21Z"/>
+  </g>
+  <rect x="40" y="24" width="43" height="66" rx="3" fill="#fff" stroke="#231f20" stroke-width="7" stroke-linejoin="round" transform="rotate(12 61.5 57)"/>
+</svg>

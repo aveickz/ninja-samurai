@@ -3513,13 +3513,14 @@
     "qty": 1,
     "icons": [
       "hpctx",
-      "rolectx"
+      "rolectx",
+      "cardctx"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card to take a direct weapon attack onto yourself — you may defend against it.\n{At death's door} your allies each draw a card.\n{Samurai} take one wound less doing so.",
+    "text": "Redirect a direct weapon attack to yourself — you may defend against it.\n{Paired with Heavy Armor} from your hand: equip it when intercepting a ranged attack. That attack deals 0 wounds to you; the Armor stays in play.\n{At death's door} your allies each draw a card.\n{Samurai} take one wound less doing so.",
     "hp": null,
     "subtitle": null
   },

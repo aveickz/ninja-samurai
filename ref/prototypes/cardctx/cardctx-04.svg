@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Вариант 4 — две карты крестом</title>
+  <g fill="#fff" stroke="#231f20" stroke-width="7" stroke-linejoin="round">
+    <rect x="30" y="17" width="40" height="66" rx="3" transform="rotate(-27 50 50)"/>
+    <rect x="30" y="17" width="40" height="66" rx="3" transform="rotate(27 50 50)"/>
+  </g>
+</svg>

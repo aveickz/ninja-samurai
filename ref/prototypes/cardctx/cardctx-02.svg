@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Вариант 2 — ступень из двух карт</title>
+  <g fill="#fff" stroke="#231f20" stroke-width="7" stroke-linejoin="round">
+    <rect x="14" y="9" width="43" height="66" rx="3"/>
+    <rect x="40" y="25" width="43" height="66" rx="3"/>
+  </g>
+</svg>

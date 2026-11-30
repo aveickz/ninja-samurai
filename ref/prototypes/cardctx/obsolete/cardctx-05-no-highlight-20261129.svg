@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Вариант 5 — контраст двух карт</title>
+  <rect x="15" y="13" width="43" height="66" rx="4" fill="#231f20" transform="rotate(-13 36.5 46)"/>
+  <rect x="40" y="24" width="43" height="66" rx="3" fill="#fff" stroke="#231f20" stroke-width="7" stroke-linejoin="round" transform="rotate(12 61.5 57)"/>
+</svg>

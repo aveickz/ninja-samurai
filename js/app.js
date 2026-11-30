@@ -159,6 +159,7 @@ $(function () {
       rolectx:       '⚔ Клановые',
       hpctx:         '❤ Low/Full HP',
       charctx:       '👤 Именные',
+      cardctx:       '▤ Другая карта',
       printQty:      ' Печать количеством (Quantity Based Print)',
       printBacks:    ' Печать рубашек',
       printBacksTip: 'После каждых 9 карточек добавляет страницу с рубашками для duplex-печати',
@@ -222,6 +223,7 @@ $(function () {
       rolectx:       '⚔ Clan',
       hpctx:         '❤ Low/Full HP',
       charctx:       '👤 Named',
+      cardctx:       '▤ Another card',
       printQty:      ' Quantity Based Print',
       printBacks:    ' Print card backs',
       printBacksTip: 'Adds a page of card backs after every 9 cards, for duplex printing',
@@ -348,6 +350,7 @@ $(function () {
   // У каждого вида — корни на обоих языках: подсветка бейджа должна
   // работать одинаково для «{На пороге вашей смерти}» и «{At death's door}».
   var DESC_LABEL_KINDS = [
+    { kind: 'card',        roots: ['в паре с', 'paired with'] },
     { kind: 'samurai',     roots: ['самур', 'samurai'] },
     { kind: 'ninja',       roots: ['ниндз', 'ninja'] },
     // deathdoor проверяется РАНЬШЕ deathrattle: английское
@@ -571,6 +574,8 @@ $(function () {
     // Безликий бюст с прежней рубашки персонажей — условие по имени:
     // `{Така}`, `{Любимое оружие: Норио}`. Цвет — тушь, как у типов.
     charctx: { glyph: 'media/icons/charctx.svg', raw: true },
+    // Условие по другой игровой карте; две карты без стрелки добора.
+    cardctx: { glyph: 'media/icons/cardctx.svg', raw: true },
     charges: { glyph: 'media/icons/charges.svg', raw: true },
     hp:      { png: 'media/hp.png' }
   };
@@ -1224,6 +1229,8 @@ $(function () {
           visible = cardIcons.indexOf('hpctx') !== -1;
         } else if (activeMode === '__charctx__') {
           visible = cardIcons.indexOf('charctx') !== -1;
+        } else if (activeMode === '__cardctx__') {
+          visible = cardIcons.indexOf('cardctx') !== -1;
         } else if (activeMode) {
           visible = cardTypes.indexOf(activeMode) !== -1;
         } else {
@@ -1287,7 +1294,7 @@ $(function () {
   }
 
   // ── Вспомогательная: установить фильтр и записать в hash ─────────
-  var VALID_MODES = ALL_TYPES.concat(['__poison__', '__print__', '__draft__', '__trash__','__rolectx__', '__hpctx__', '__charctx__']);
+  var VALID_MODES = ALL_TYPES.concat(['__poison__', '__print__', '__draft__', '__trash__','__rolectx__', '__hpctx__', '__charctx__', '__cardctx__']);
 
   function setFilter(mode) {
     activeMode = mode;
@@ -1390,6 +1397,12 @@ $(function () {
     $('<button>', { class: 'filter-btn filter-btn--charctx', text: t('charctx'), 'data-type': '__charctx__' })
       .on('click', function () {
         setFilter(activeMode === '__charctx__' ? null : '__charctx__');
+      })
+      .appendTo($row3);
+
+    $('<button>', { class: 'filter-btn filter-btn--cardctx', text: t('cardctx'), 'data-type': '__cardctx__' })
+      .on('click', function () {
+        setFilter(activeMode === '__cardctx__' ? null : '__cardctx__');
       })
       .appendTo($row3);
 
@@ -1717,6 +1730,7 @@ $(function () {
   // hasRoleContext: true когда в icons есть 'rolectx'
   // hasHpCtx:      true когда в icons есть 'hpctx'
   // hasCharCtx:    true когда в icons есть 'charctx'
+  // hasCardCtx:    true когда в icons есть 'cardctx'
   CARDS.forEach(function (card) {
     Object.defineProperty(card, 'hasRoleContext', {
       get: function () { return (this.icons || []).indexOf('rolectx') !== -1; },
@@ -1730,6 +1744,11 @@ $(function () {
     });
     Object.defineProperty(card, 'hasCharCtx', {
       get: function () { return (this.icons || []).indexOf('charctx') !== -1; },
+      enumerable: false,
+      configurable: true
+    });
+    Object.defineProperty(card, 'hasCardCtx', {
+      get: function () { return (this.icons || []).indexOf('cardctx') !== -1; },
       enumerable: false,
       configurable: true
     });
@@ -1759,7 +1778,8 @@ $(function () {
     '__trash__':    'trash',
     '__rolectx__':  'rolectx',
     '__hpctx__':    'hpctx',
-    '__charctx__':  'charctx'
+    '__charctx__':  'charctx',
+    '__cardctx__':  'cardctx'
   };
 
   function applyLanguage(lang) {
