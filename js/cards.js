@@ -502,10 +502,10 @@ const CARDS = [
     types: ["weapon"],
     qty: 2,
     group: "weapon",
-    icons: ["complexity_any", "dmg2"],
-    tags: [],
-    desc: "{Древковое} Бьёт при любой сложности атаки.",
-    enDesc: "{Polearm} Strikes at any attack complexity.",
+    icons: ["complexity_any", "dmg2", "cardctx", "charctx"],
+    tags: ["toPrint"],
+    desc: "{Древковое} Бьёт при любой сложности атаки.[NL]При успешной атаке цель теряет стойку {всадника}; у {Сайго} стойку отнять нельзя.",
+    enDesc: "{Polearm} Strikes at any attack complexity.[NL]On a successful attack, the target loses their {Horseman} Stance; {Saigo} keeps his.",
     img: "cards/card_28_naginata.png"
   },
   {
@@ -1820,10 +1820,10 @@ const CARDS = [
     types: ["effect"],
     qty: 1,
     group: "effect",
-    icons: [],
+    icons: ["cardctx"],
     tags: ["toPrint"],
-    desc: "Вас нельзя отравить ядом. Текущее отравление снимается.",
-    enDesc: "You cannot be Poisoned. Any Poison on you is cleared.",
+    desc: "Вас нельзя отравить ядом.[NL]При розыгрыше снимите с себя яд и {Укус змеи}.",
+    enDesc: "You cannot be Poisoned.[NL]When played, clear your Poison and {Snakebite}.",
     img: "cards/card_92_protivoyadie.png"
   },
   {

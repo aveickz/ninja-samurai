@@ -746,11 +746,15 @@
     "qty": 2,
     "icons": [
       "complexity_any",
-      "dmg2"
+      "dmg2",
+      "cardctx",
+      "charctx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "{Polearm} Strikes at any attack complexity.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "{Polearm} Strikes at any attack complexity.\nOn a successful attack, the target loses their {Horseman} Stance; {Saigo} keeps his.",
     "hp": null,
     "subtitle": null
   },
@@ -2657,12 +2661,14 @@
     ],
     "group": "effect",
     "qty": 1,
-    "icons": [],
+    "icons": [
+      "cardctx"
+    ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "You cannot be Poisoned. Any Poison on you is cleared.",
+    "text": "You cannot be Poisoned.\nWhen played, clear your Poison and {Snakebite}.",
     "hp": null,
     "subtitle": null
   },
