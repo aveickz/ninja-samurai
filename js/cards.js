@@ -476,10 +476,10 @@ const CARDS = [
     types: ["weapon"],
     qty: 2,
     group: "weapon",
-    icons: ["complexity2", "dmg2", "charctx"],
-    tags: [],
-    desc: "В случае успешной атаки вы забираете карту из руки врага.[NL]Любимое оружие {Така}.",
-    enDesc: "On a successful attack, take a card from the enemy's hand.[NL]Favourite weapon of {Taka}.",
+    icons: ["complexity2", "dmg2", "charctx", "cardctx"],
+    tags: ["toPrint"],
+    desc: "При успешной атаке заберите карту из руки врага; если на цели {Кагинава}, можете забрать ещё одну случайную карту и передать её другому живому союзнику в закрытую.[NL]Любимое оружие {Така}.",
+    enDesc: "On a successful attack, take a card from the enemy's hand; if the target has {Kaginawa}, you may take one more random card and pass it face down to another living ally.[NL]Favourite weapon of {Taka}.",
     img: "cards/card_26_kyoketsusyoge.png"
   },
   {
@@ -1598,10 +1598,10 @@ const CARDS = [
     types: ["intervention"],
     qty: 1,
     group: "intervention",
-    icons: ["aoe", "charges"],
+    icons: ["aoe", "charges", "cardctx", "charctx"],
     tags: ["toPrint"],
-    desc: "Все ловушки, кроме вашей, на столе открываются, но продолжают действовать. За каждую просветлённую ловушку (не более трёх) вы берёте карту из колоды.",
-    enDesc: "Every Trap on the table except yours is revealed, but stays in play. Draw a card for each Trap revealed (no more than three).",
+    desc: "Сбросьте все стойки {Тени} со стола, кроме стойки {Сайго}.[NL]Все ловушки, кроме вашей, на столе открываются, но продолжают действовать. За каждую просветлённую ловушку (не более трёх) вы берёте карту из колоды.",
+    enDesc: "Discard every {Shadow} Stance on the table except {Saigo}'s.[NL]Every Trap on the table except yours is revealed, but stays in play. Draw a card for each Trap revealed (no more than three).",
     img: "cards/card_85_prosvietlenie.png"
   },
   {
@@ -2160,10 +2160,10 @@ const CARDS = [
     types: ["action"],
     qty: 1,
     group: "action",
-    icons: ["rolectx"],
+    icons: ["rolectx", "cardctx", "charctx"],
     tags: ["toPrint"],
-    desc: "Выбранный игрок показывает всем свои карты с руки до следующего действия.[NL]{Ниндзя} может забрать любую из карт себе.",
-    enDesc: "The chosen player reveals their hand to everyone until the next action.[NL]A {Ninja} may take any one of those cards.",
+    desc: "Выбранный игрок показывает всем свою руку до следующего действия.[NL]{Тень} не мешает выбрать игрока этой картой. Перед раскрытием руки он сбрасывает эту стойку; {Сайго} сохраняет её.[NL]{Ниндзя} может забрать любую из карт себе.",
+    enDesc: "The chosen player reveals their hand to everyone until the next action.[NL]{Shadow} does not prevent choosing a player with this card. They discard that Stance before revealing their hand; {Saigo} keeps it.[NL]A {Ninja} may take any one of those cards.",
     img: "cards/card_114_yasnovidenie.png"
   },
   {
@@ -2421,10 +2421,10 @@ const CARDS = [
     types: ["intervention"],
     qty: 2,
     group: "intervention",
-    icons: [],
+    icons: ["cardctx"],
     tags: ["toPrint"],
-    desc: "Сыграйте эту карту, чтобы восстановить любому игроку один жетон жизни. Можете сыграть её в паре с {Васаби} с руки — тогда жетонов два.",
-    enDesc: "Play this card to restore one life to any player. You may play it paired with a {Wasabi} from your hand — then it restores two.",
+    desc: "Восстановите игроку 1 жизнь.[NL]{В паре с Васаби} с руки: разыграйте Васаби полностью, а Имбирь восстановит 2 жизни одному из игроков, на которых действует Васаби.",
+    enDesc: "Restore 1 life to any player.[NL]{Paired with Wasabi} from your hand: resolve Wasabi in full, and Ginger restores 2 life to one player affected by Wasabi.",
     img: "cards/card_122_imbir.png"
   },
   {

@@ -710,11 +710,14 @@
     "icons": [
       "complexity2",
       "dmg2",
-      "charctx"
+      "charctx",
+      "cardctx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "On a successful attack, take a card from the enemy's hand.\nFavourite weapon of {Taka}.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "On a successful attack, take a card from the enemy's hand; if the target has {Kaginawa}, you may take one more random card and pass it face down to another living ally.\nFavourite weapon of {Taka}.",
     "hp": null,
     "subtitle": null
   },
@@ -2343,13 +2346,15 @@
     "qty": 1,
     "icons": [
       "aoe",
-      "charges"
+      "charges",
+      "cardctx",
+      "charctx"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Every Trap on the table except yours is revealed, but stays in play. Draw a card for each Trap revealed (no more than three).",
+    "text": "Discard every {Shadow} Stance on the table except {Saigo}'s.\nEvery Trap on the table except yours is revealed, but stays in play. Draw a card for each Trap revealed (no more than three).",
     "hp": null,
     "subtitle": null
   },
@@ -3124,13 +3129,15 @@
     "group": "action",
     "qty": 1,
     "icons": [
-      "rolectx"
+      "rolectx",
+      "cardctx",
+      "charctx"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "The chosen player reveals their hand to everyone until the next action.\nA {Ninja} may take any one of those cards.",
+    "text": "The chosen player reveals their hand to everyone until the next action.\n{Shadow} does not prevent choosing a player with this card. They discard that Stance before revealing their hand; {Saigo} keeps it.\nA {Ninja} may take any one of those cards.",
     "hp": null,
     "subtitle": null
   },
@@ -3481,12 +3488,14 @@
     ],
     "group": "intervention",
     "qty": 2,
-    "icons": [],
+    "icons": [
+      "cardctx"
+    ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card to restore one life to any player. You may play it paired with a {Wasabi} from your hand — then it restores two.",
+    "text": "Restore 1 life to any player.\n{Paired with Wasabi} from your hand: resolve Wasabi in full, and Ginger restores 2 life to one player affected by Wasabi.",
     "hp": null,
     "subtitle": null
   },
