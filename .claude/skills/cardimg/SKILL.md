@@ -107,6 +107,11 @@ description: Сгенерировать арт для карты «Самура�
 Любимое оружие (в `js/cards.js` у оружия строка «Любимое оружие {Имя}»)
 у него в руках или в явном поле зрения, целиком узнаваемое.
 
+У персонажей лицо, руки, любимое оружие и узнаваемое снаряжение должны
+целиком находиться в верхних двух третях арт-области: нижнюю треть закрывает
+описание. Это относится и к прототипам, и к Modernize, и к финалу; проверка
+с маской описана в §5.
+
 Оси A это касается прямо: широкий план (3) допустим, только если фигура
 остаётся крупной и лицо читается; в композиции «предмет на первом
 плане» (4) фигура позади развёрнута к зрителю. Не отводи панель под
@@ -512,8 +517,15 @@ the frame; cold pale light, no dark wash, no black background.
 с палитрой-запретом и точной кириллицей, как требует `img/SKILL.md`.
 Подставь `<...>` и вытяни **в одну строку**:
 
+Перед шаблоном выбери резерв под описание:
+
+- `group: character`: `<RESERVED_BOTTOM>` = `one third`, `<VISIBLE_TOP>` =
+  `two thirds`; ниже также дан обязательный блок персонажа с запасом к границе.
+- Остальные группы: `<RESERVED_BOTTOM>` = `15 percent`, `<VISIBLE_TOP>` =
+  `80 percent`; большая фактическая плашка требует большего резерва.
+
 ```
-A vintage comic-style card illustration in Bang-style layout. Action: <КОМПОЗИЦИЯ С ОСИ A>, dynamic motion, impact moment frozen. Style: bold black outlines, flat shading, large simple shapes, retro comic poster, light paper grain. Restrictions: no icons in top-left corner, no gradients, no realism, no rubble fields, no detailed crowds. Complexity limit: at most two fully drawn figures and four props; one simple background element is allowed - a gate, a banner, a moon, a sun disc; short hatching only inside the shadows on the main figures, never on backgrounds; leave at least a fifth of the frame as empty flat colour with no linework; the picture must still read clearly as a silhouette at thumbnail size. Top banner title is the Cyrillic word <TITLE> - render exactly this string, letter for letter, and no other text anywhere in the image. Scene: <DESC>. Composition rule: the bottom 15 percent of the frame is reserved - keep it as plain ground, floor, water or empty flat colour with no figures, no faces, no weapon tips and no props there; the main subject and every important detail sit in the upper 80 percent of the picture. DO NOT RENDER the bottom text area. Aspect ratio is 7:10. Colors: <НАЗВАНИЕ ПАЛИТРЫ> - <перечисление цветов>. Only these colors, no other hues. Use them at full poster saturation - vivid high-chroma flat fills, no muddy or greyed-down mixes, no dark wash laid over the whole picture. The background must be one large area of a bright light colour filling much of the frame. Draw this card!
+A vintage comic-style card illustration in Bang-style layout. Action: <КОМПОЗИЦИЯ С ОСИ A>, dynamic motion, impact moment frozen. Style: bold black outlines, flat shading, large simple shapes, retro comic poster, light paper grain. Restrictions: no icons in top-left corner, no gradients, no realism, no rubble fields, no detailed crowds. Complexity limit: at most two fully drawn figures and four props; one simple background element is allowed - a gate, a banner, a moon, a sun disc; short hatching only inside the shadows on the main figures, never on backgrounds; leave at least a fifth of the frame as empty flat colour with no linework; the picture must still read clearly as a silhouette at thumbnail size. Top banner title is the Cyrillic word <TITLE> - render exactly this string, letter for letter, and no other text anywhere in the image. Scene: <DESC>. Composition rule: the bottom <RESERVED_BOTTOM> of the art is reserved for the description - keep it as a natural nonessential continuation of the scene, with no faces, hands, important weapon parts or defining equipment there; every important detail sits entirely in the upper <VISIBLE_TOP> of the art. DO NOT RENDER the bottom text area. Aspect ratio is 7:10. Colors: <НАЗВАНИЕ ПАЛИТРЫ> - <перечисление цветов>. Only these colors, no other hues. Use them at full poster saturation - vivid high-chroma flat fills, no muddy or greyed-down mixes, no dark wash laid over the whole picture. The background must be one large area of a bright light colour filling much of the frame. Draw this card!
 ```
 
 **Блок «Complexity limit» - не украшение, а основная защита от перегруза.**
@@ -532,27 +544,34 @@ A vintage comic-style card illustration in Bang-style layout. Action: <КОМП�
 `no cross-hatching`; просят «побольше» - поднимай. Заменять всё это словами
 вроде `more detailed` бессмысленно, проверено.
 
-**Нижние 10-15% кадра в карте закрыты плашкой описания - там не должно быть
-ничего важного, но и не пустота.** Приложение кладёт жёлтую плашку
-`.card-desc-wrap` поверх низа арт-зоны, и чем длиннее текст карты, тем больше
-она съедает: у двух строк - около 10%, у четырёх - до четверти. Это известно
-заранее, поэтому в промпте стоит блок «Composition rule»: субъект и все
-смыслообразующие детали целиком в верхних 80-85%, а низ - **нейтральное
-продолжение фона**: та же земля, пол, вода или стена, что и выше, с их обычной
-фактурой (трава, доски, рябь, камень), без фигур, ног, острий и предметов.
-Проверено 21-22.09.2026 на Слабости и Бессилии: во всех финалах ноги, остриё
-клинка и группа врагов ложились в самый низ, и каждый раз нужна была либо
-правка «подними фигуру», либо сдвиг готового PNG (шаг 7). Дешевле попросить
-свободный низ сразу, чем поднимать сцену потом.
+### Зона описания: у персонажей нижняя треть скрыта
 
-**Но не просить низ «пустым» буквально.** 22.09.2026 на Саке и Передышке
-формулировка `leave the bottom empty` дала ровную плоскую полосу другого тона -
-модель выделила зону как отдельный прямоугольник, и на карте под короткой
-плашкой он торчит как незакрашенный край. Правильная формулировка: `the bottom
-15% is plain neutral background continuing the scene - same ground, floor or
-water texture as above, no figures, no objects, nothing that matters`.
-Сюда же - выход гибкой части за кадр только вбок, не вниз (см. «Предметный
-этюд оружия»).
+У карт `group: character` длинное описание закрывает **нижнюю треть
+арт-области**. Резервируй её уже в прототипе и при Modernize; прежних 15%
+для персонажей недостаточно. Измеряй долю от самой иллюстрации после кропа
+баннера, а в листе 2×2 — отдельно в каждой панели, не от высоты всего листа.
+У остальных групп базовый резерв — нижние 15%; если реальная плашка выше,
+ориентируйся на фактическую видимую область карты.
+
+Лицо, работающие руки, любимое оружие и узнаваемое снаряжение персонажа
+должны **целиком помещаться в верхних двух третях**, с небольшим запасом
+над границей (по возможности важные детали заканчиваются к 63% высоты).
+Верёвка, колокольчик или ловушка не должны исчезать под текстом из-за того,
+что в референсе они висят низко: подними предмет или перекадрируй сцену,
+сохранив позу и действие. Внизу допустимы только несущественное продолжение
+одежды и фона, земля, пол, вода или простая фактура.
+
+Блок для промпта персонажа:
+
+```
+Character card composition: the bottom one third of the ART will be covered by the description. Keep the entire face, both hands, signature weapon and every defining accessory fully inside the upper two thirds, with a little clearance above the boundary, preferably ending above 63 percent of art height. The lower third is only nonessential clothing or background continuing naturally from the scene. No important equipment, rope loop, bell, trap, weapon part or action detail may rely on that lower third. Do not draw a text panel, blank strip or boundary line.
+```
+
+**Низ должен продолжать сцену, а не выглядеть пустой полосой.** Просьба
+`leave the bottom empty` даёт отдельный плоский прямоугольник. Продолжай
+обычную землю, ткань, воду или стену той же фактурой, без смысловых деталей;
+граница зоны текста существует только в проверочном превью, не в самом арте.
+Выход гибкой части предмета за кадр оставляй вбок, а не вниз.
 
 **Сцена тоже должна быть скупой.** Перечисление вроде «брошенное снаряжение
 длинным следом, знамёна, строй врагов» модель отработает буквально и забьёт
@@ -700,6 +719,13 @@ system due to a self-harm classification` зарубает не обвязку, 
 попала ли палитра, чист ли левый верхний угол, нет ли нарисованной нижней плашки,
 верна ли кириллица на баннере побуквенно.
 
+Для `group: character` дополнительно сделай отдельное проверочное превью:
+непрозрачно закрой нижнюю треть арт-области **в каждой панели** и проверь,
+что лицо, обе руки, оружие и все узнаваемые аксессуары целиком видны над
+маской. Повтори проверку на выбранном финале после кропа. Если ключевая
+деталь скрыта, исправь композицию до выдачи результата. Маска остаётся
+только в QA-превью, её не должно быть в самом арте.
+
 Отдай все удавшиеся одним `SendUserFile` с `display: render`, а в тексте -
 таблица «вариант / палитра / референсы / композиция», чтобы выбор был осмысленным,
 и одной строкой скажи, что сам видишь: где палитра поехала, где угол занят.
@@ -749,13 +775,13 @@ py -3 .claude/skills/cardimg/gen4.py <финал>.json --tier final
 срезается верхний баннер и, если модель всё же его нарисовала, нижняя полоса;
 остаётся сцена с соотношением около 0.9.
 
-**Нижняя четверть арта в карте не видна.** Жёлтая плашка описания рисуется
-приложением поверх низа арт-зоны и съедает тем больше, чем длиннее текст карты:
-у карты в четыре строки под ней исчезает примерно четверть кадра. Поэтому всё
-важное держи в верхних двух третях, а перед укладкой в `cards/` **срезай верх**,
-а не низ - 10% сверху поднимают фигуру над плашкой и заодно возвращают
-пропорцию к принятым в колоде ~0.76 (модель отдаёт 0.70). Проверять - открыв
-`app.html?embed=<ID>`, а не глядя на голый PNG.
+**У персонажей нижнюю треть арт-области закрывает описание.** Все важные
+детали должны остаться в верхних двух третях и после финального кропа.
+Если нужно поднять сцену, срезай верх только там, где не пострадают лицо,
+руки и оружие; при необходимости дострой несущественный фон или одежду
+снизу. Проверяй персонажа с маской нижней трети и через `app.html?embed=<ID>`,
+а не только по голому PNG. Для других групп учитывай фактическую высоту
+их описания; базовый резерв указан в §3.
 
 Если размер файла менять нельзя (арт кладётся `height: auto` от `top: 13%`, и
 укороченный файл оставит щель под плашкой), сцену поднимают **сдвигом с достройкой
