@@ -86,7 +86,7 @@ $(function () {
   // а не портрет. Записи в cards.js не трогаем — арт подменяется только
   // здесь, по id карты; у кого демо-арта ещё нет, копия идёт с обычным.
   var DEMO_ART = {
-    135: 'cards/demo/card_135_usivaka.png',
+    135: 'cards/card_135_usivaka.png',
     136: 'cards/demo/card_136_taranaga.png',
     137: 'cards/demo/card_137_saigo.png',
     138: 'cards/demo/card_138_hanzo.png',
