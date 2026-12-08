@@ -1111,9 +1111,9 @@ const CARDS = [
     qty: 3,
     group: "intervention",
     icons: ["defense"],
-    tags: [],
-    desc: "Можно сыграть в любой момент за любого игрока.",
-    enDesc: "May be played at any time, for any player.",
+    tags: ["toPrint"],
+    desc: "Можно сыграть в любой момент за любого игрока.[NL]Можно защитить другого игрока даже под {Беззащитностью}; сам эффект остаётся.",
+    enDesc: "May be played at any time, for any player.[NL]May protect another player even under {Defenseless}; the Effect remains.",
     img: "cards/card_56_blok.png"
   },
 
@@ -1585,10 +1585,10 @@ const CARDS = [
     types: ["aoe"],
     qty: 2,
     group: "aoe",
-    icons: [],
-    tags: ["toPrint"],
-    desc: "Вы берёте 4 карты из колоды, остальные активные игроки берут по 1 карте. -ИЛИ- Все активные игроки берут по 2 карты из колоды.",
-    enDesc: "You draw 4 cards and each other living player draws 1. -OR- Every living player draws 2 cards.",
+    icons: ["poison", "cardctx"],
+    tags: ["poison", "toPrint"],
+    desc: "Вы берёте 4 карты из колоды, остальные активные игроки берут по 1 карте. -ИЛИ- Все активные игроки берут по 2 карты из колоды.[NL]{В паре с Ядом фугу} все активные враги также отравляются.",
+    enDesc: "You draw 4 cards and each other living player draws 1. -OR- Every living player draws 2 cards.[NL]{Paired with Fugu Poison} every living enemy is also Poisoned.",
     img: "cards/card_84_chaynaya_tseremoniya.png"
   },
   {

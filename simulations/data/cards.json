@@ -1690,8 +1690,10 @@
       "defense"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "May be played at any time, for any player.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "May be played at any time, for any player.\nMay protect another player even under {Defenseless}; the Effect remains.",
     "hp": null,
     "subtitle": null
   },
@@ -2327,12 +2329,16 @@
     ],
     "group": "aoe",
     "qty": 2,
-    "icons": [],
+    "icons": [
+      "poison",
+      "cardctx"
+    ],
     "icons_or": null,
     "tags": [
+      "poison",
       "toPrint"
     ],
-    "text": "You draw 4 cards and each other living player draws 1. -OR- Every living player draws 2 cards.",
+    "text": "You draw 4 cards and each other living player draws 1. -OR- Every living player draws 2 cards.\n{Paired with Fugu Poison} every living enemy is also Poisoned.",
     "hp": null,
     "subtitle": null
   },
