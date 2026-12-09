@@ -1864,13 +1864,33 @@
       "stance"
     ],
     "group": "stance",
-    "qty": 1,
+    "qty": 2,
     "icons": [],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
     "text": "Your thrown attacks deal +1 wound.\nOn a successful attack against a player who has a Trap, draw a card.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
+    "id": 1167,
+    "name": "Clan Warrior",
+    "types": [
+      "stance"
+    ],
+    "group": "stance",
+    "qty": 2,
+    "icons": [
+      "rolectx"
+    ],
+    "icons_or": null,
+    "tags": [
+      "draft",
+      "toPrint"
+    ],
+    "text": "TODO: finalize the wording.\n{Samurai} Your attacks with Katana, Wakizashi and Nodachi deal +1 wound.\n{Ninja} Your attacks with Kunai, Shuriken and Shuko deal +1 wound.",
     "hp": null,
     "subtitle": null
   },
