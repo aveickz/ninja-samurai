@@ -91,7 +91,7 @@ $(function () {
     137: 'cards/demo/card_137_saigo.png',
     138: 'cards/demo/card_138_hanzo.png',
     139: 'cards/card_140_iyo.png',
-    140: 'cards/demo/card_140_taka.png',
+    140: 'cards/card_140_taka.png',
     142: 'cards/demo/card_142_norio.png',
     145: 'cards/demo/card_145_manase.png',
     146: 'cards/demo/card_146_minamoto.png'

@@ -2775,15 +2775,16 @@ const CARDS = [
     title: "Така",
     enTitle: "Taka",
     subtitle: "Ловкая воровка",
+    enSubtitle: "Nimble Thief",
     hp: 5,
     types: ["character"],
     qty: 1,
     group: "character",
     icons: [],
-    tags: [],
+    tags: ["toPrint"],
     desc: "Раз в ход: забрать у игрока карту на его выбор или отдать ему свою. Раз в ход: сбросить 2 карты и взять 3.[NL]{После вашей смерти} можете отдать союзникам по карте в закрытую.",
     enDesc: "Once per turn: take a card of a player's choice from them, or give them one of yours. Once per turn: discard 2 cards to draw 3.[NL]{After your death} you may give allies a card each, face down.",
-    img: "cards/card_141_taka.png"
+    img: "cards/card_140_taka.png"
   },
   {
     id: 145,
