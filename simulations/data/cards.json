@@ -1357,6 +1357,26 @@
     "subtitle": null
   },
   {
+    "id": 336,
+    "name": "Tanegashima",
+    "types": [
+      "weapon"
+    ],
+    "group": "weapon",
+    "qty": 1,
+    "icons": [
+      "ranged",
+      "dmg4"
+    ],
+    "icons_or": null,
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Firing uses up two attack attempts.\nIf the attack is stopped by a Defense, the target still takes 1 wound.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
     "id": 41,
     "name": "Snare",
     "types": [

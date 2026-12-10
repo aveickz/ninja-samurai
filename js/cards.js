@@ -865,6 +865,19 @@ const CARDS = [
     enDesc: "{Samurai} deal 1 extra wound.[NL]{Ninja} shoot without using up an attack attempt.[NL]In the {Archer} stance, deals 1 extra wound.",
     img: "cards/card_329_hankyu.png"
   },
+  {
+    id: 336,
+    title: "Танэгасима",
+    enTitle: "Tanegashima",
+    types: ["weapon"],
+    qty: 1,
+    group: "weapon",
+    icons: ["ranged", "dmg4"],
+    tags: ["toPrint"],
+    desc: "Выстрел тратит две попытки атаки.[NL]Если атаку отразили защитой, цель всё равно получает 1 рану.",
+    enDesc: "Firing uses up two attack attempts.[NL]If the attack is stopped by a Defense, the target still takes 1 wound.",
+    img: "cards/card_todo.png"
+  },
 
   // ── ЛОВУШКИ (стр. 7) ─────────────────────────────────────────────
   {
