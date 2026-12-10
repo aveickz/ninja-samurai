@@ -876,7 +876,7 @@ const CARDS = [
     tags: ["toPrint"],
     desc: "Выстрел тратит две попытки атаки.[NL]Если атаку отразили защитой, цель всё равно получает 1 рану.",
     enDesc: "Firing uses up two attack attempts.[NL]If the attack is stopped by a Defense, the target still takes 1 wound.",
-    img: "cards/card_todo.png"
+    img: "cards/card_336_tanegashima.png" // TODO: перерисовать арт — добавить читаемые спусковой крючок и скобу.
   },
 
   // ── ЛОВУШКИ (стр. 7) ─────────────────────────────────────────────
