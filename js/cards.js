@@ -2645,7 +2645,7 @@ const CARDS = [
     qty: 1,
     group: "action",
     icons: [],
-    tags: [],
+    tags: ["toPrint"],
     desc: "Вы меняетесь полностью картами в руке в закрытую с выбранным активным игроком.",
     enDesc: "You swap your entire hand, face down, with the chosen living player.",
     img: "cards/card_va_bank.png"
