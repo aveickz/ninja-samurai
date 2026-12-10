@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Усиления карт — по одной механике на каждую карту</title>
+<title>Усиления карт — подборка идей</title>
 <style>
   :root{ --ink:#2a2622; --cream:#f4efe2; --paper:#fbf8f0; --line:#d8cdb4; --gold:#a9842c; --acc:#b3372a; }
   *{box-sizing:border-box;}
@@ -32,19 +32,20 @@
 <body>
 <div class="wrap">
 <header class="top">
-  <h1>Усиления карт — по одной механике на каждую карту</h1>
-  <p>Для каждой карты колоды — <b>ровно одно</b> усиление, опирающееся на её тему и на каталог механик из
+  <h1>Усиления карт — подборка идей</h1>
+  <p>Подборка усилений: в каждой строке — <b>одно</b> предложение, опирающееся на тему карты и каталог механик из
     <code>new-mechanics-ideas.md</code> / <code>new-cards-ideas.md</code>. Колонка «Механика» указывает источник.
     Все усиления проверены по мета-правилам: <b>в автотриггерах (On-Kill / Deathrattle) нет прямого урона</b> (только
     статусы, трофеи, добор, лечение — антипаттерн каскада §7); <b>никаких фоновых аур на чужие ходы</b> (§12); условия
     читаются <b>в момент разыгрывания</b> по видимым объектам (§8); denial по возможности заменён штрафом (§7); у карт
     остаётся осмысленная база (§6). Сокращения механик: OnHit = On Performing a Hit, OnGetHit = On Getting Hit,
     OnKill = On Performing a Kill, DR = Deathrattle, SelfState §19, Charges §8, Dist §«Длинная рука», HPscale §4,
-    LowFull §5, SelfHarm §9, Faction §2, Spare §13, TeamSup §18, Sel→Ally §17, Curse §11, Aura §1, StanceDR §10, Bluff §14.</p>
+    LowFull §5, SelfHarm §9, Faction §2, Spare §13, TeamSup §18, Sel→Ally §17, Curse §11, Aura §1, StanceDR §10.</p>
+  <p>10.12.2026: идеи расширения блефа отклонены и убраны из подборки. Актуальные данные карт — только <code>js/cards.js</code>.</p>
 </header>
 
 <!-- ░░░░░░░░░░ ОРУЖИЕ ░░░░░░░░░░ -->
-<h2>Оружие <span class="c">41</span></h2>
+<h2>Оружие <span class="c">42</span></h2>
 <table>
 <tr><th>Карта</th><th>Сейчас</th><th>Механика</th><th>Усиление (одно)</th></tr>
 <tr><td class="id">1 · Катана</td><td class="cur">статлайн</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Пока у вас выставлена стойка — <b>+1 рана</b> (выверенный удар из позиции).</td></tr>
@@ -68,7 +69,6 @@
 <tr><td class="id">18 · Сай</td><td class="cur">оружие+защита</td><td class="mech"><span class="tag">OnGetHit</span></td><td class="enh">Как защита — <b>атакующий теряет неметательное оружие</b> (сай ловит клинок).</td></tr>
 <tr><td class="id">1018 · Манжи Сай</td><td class="cur">статлайн</td><td class="mech"><span class="tag">OnGetHit</span></td><td class="enh">Как защита — <b>атакующий получает яд</b> (зазубрины отравлены).</td></tr>
 <tr><td class="id">19 · Явара</td><td class="cur">удар→сброс карты</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если вы отравлены — <b>+1 рана</b> (яд на палочке-явара).</td></tr>
-<tr><td class="id">20 · Боевой веер</td><td class="cur">статлайн</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Можно выложить <b>закрытой как ловушку-блеф</b> (веер скрывает намерение).</td></tr>
 <tr><td class="id">21 · Сай</td><td class="cur">статлайн</td><td class="mech"><span class="tag">OnGetHit</span></td><td class="enh">Как защита — <b>отражает 1 рану атакующему</b> (парирующий сай).</td></tr>
 <tr><td class="id">22 · Дзюттэ</td><td class="cur">статлайн</td><td class="mech"><span class="tag">OnHit</span></td><td class="enh">Успешная атака — <b>цель теряет стойку</b> (дзюттэ ломает технику).</td></tr>
 <tr><td class="id">23 · Нунти Бо</td><td class="cur">статлайн</td><td class="mech"><span class="tag">Dist</span></td><td class="enh">Дальность <b>растёт с расстоянием</b>, melee→ranged (древковое, «Длинная рука»).</td></tr>
@@ -93,11 +93,10 @@
 </table>
 
 <!-- ░░░░░░░░░░ ЛОВУШКИ ░░░░░░░░░░ -->
-<h2>Ловушки <span class="c">7</span></h2>
+<h2>Ловушки <span class="c">6</span></h2>
 <table>
 <tr><th>Карта</th><th>Сейчас</th><th>Механика</th><th>Усиление</th></tr>
 <tr><td class="id">41 · Силок</td><td class="cur">забрать 2 карты у атакующего</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если перед вами уже есть ловушка — <b>заберите 3 карты</b> (двойной силок).</td></tr>
-<tr><td class="id">42 · Чучело</td><td class="cur">атака мимо, защитник +2 карты</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Можно <b>раскрыть как блеф</b>: объявить «чучело», не имея его, ценой сброса.</td></tr>
 <tr><td class="id">43 · Капкан</td><td class="cur">атакующий 2 раны</td><td class="mech"><span class="tag">Curse</span></td><td class="enh">Атакующий вместо ран получает <b>«перебитую ногу»</b>: −1 к дистанции его атак (штраф вместо урона).</td></tr>
 <tr><td class="id">45 · Поганка</td><td class="cur">яд / если отравлен — 3 раны</td><td class="mech"><span class="tag">OnGetHit</span></td><td class="enh">Пока лежит — <b>любой ваш яд на атакующих усиливается</b> (споры в воздухе) — статус, не урон.</td></tr>
 <tr><td class="id">47 · Оскорбление</td><td class="cur">шутка</td><td class="mech"><span class="tag">Curse</span></td><td class="enh">Атакующий получает <b>«Ярость»</b>: обязан в след. ход атаковать вас (штраф-провокация, одношагово).</td></tr>
@@ -138,7 +137,7 @@
 </table>
 
 <!-- ░░░░░░░░░░ МОДИФИКАТОРЫ ░░░░░░░░░░ -->
-<h2>Модификаторы <span class="c">20</span></h2>
+<h2>Модификаторы <span class="c">19</span></h2>
 <table>
 <tr><th>Карта</th><th>Сейчас</th><th>Механика</th><th>Усиление</th></tr>
 <tr><td class="id">64 · Флакон яда</td><td class="cur">атака накладывает яд</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если вы отравлены — атака <b>переносит 1 яд с вас на цель</b>.</td></tr>
@@ -155,7 +154,6 @@
 <tr><td class="id">75 · Сокрушительный удар</td><td class="cur">сила = HP</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Из стойки — сила = <b>HP + 1</b>.</td></tr>
 <tr><td class="id">76 · Кипящий яд</td><td class="cur">+2 отравленному</td><td class="mech"><span class="tag">Charges</span></td><td class="enh"><b>+1 рана за каждый яд на цели</b> (детонация отравы).</td></tr>
 <tr><td class="id">77 · Длань сёгуна</td><td class="cur">без траты атаки; faction</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если в стойке — <b>также +1 рана</b>.</td></tr>
-<tr><td class="id">78 · Дух сёгуна</td><td class="cur">undefendable (ушло в Удар тени)</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Переосмыслить в <b>«ложный замах»</b>: блеф-объявление атаки без раскрытия силы.</td></tr>
 <tr><td class="id">79 · Пронзительный удар</td><td class="cur">игнор бонусов цели</td><td class="mech"><span class="tag">Charges</span></td><td class="enh"><b>+1 рана за каждый игнорируемый</b> у цели бонус (стойка/эффект).</td></tr>
 <tr><td class="id">80 · Критический удар</td><td class="cur">+2 к силе</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Из стойки — <b>атаку нельзя перенаправить</b> (выверенный удар).</td></tr>
 <tr><td class="id">1081 · Финальный удар</td><td class="cur">сила = недостающему HP цели</td><td class="mech"><span class="tag">LowFull</span></td><td class="enh">Пол по №6: <b>минимум 1 рана</b> по цели с полным HP (иначе мёртвая).</td></tr>
@@ -206,13 +204,13 @@
 </table>
 
 <!-- ░░░░░░░░░░ ДЕЙСТВИЯ ░░░░░░░░░░ -->
-<h2>Действия <span class="c">32</span></h2>
+<h2>Действия <span class="c">29</span></h2>
 <table>
 <tr><th>Карта</th><th>Сейчас</th><th>Механика</th><th>Усиление</th></tr>
 <tr><td class="id">99 · Чаша благовоний</td><td class="cur">снятие эффектов + spare</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если у вас негативные эффекты — <b>снять их и с себя за добор</b>.</td></tr>
 <tr><td class="id">105 · Васаби</td><td class="cur">снять яд + HP + карта</td><td class="mech"><span class="tag">Sel→Ally</span></td><td class="enh">Самураю — <b>можно нацелить на союзника бесплатно</b>.</td></tr>
 <tr><td class="id">106 · Зов предков</td><td class="cur">обмен со сбросом</td><td class="mech"><span class="tag">Faction</span></td><td class="enh">Ниндзя — берёт <b>без ограничения «глубины» сброса</b>.</td></tr>
-<tr><td class="id">107 · Швы</td><td class="cur">лечит 2; low 3</td><td class="mech"><span class="tag">LowFull</span></td><td class="enh">При low HP <b>цели</b> — лечит 3 (отчаянная медицина).</td></tr>
+<tr><td class="id">107 · Перевязка</td><td class="cur">лечит 2; low 3</td><td class="mech"><span class="tag">LowFull</span></td><td class="enh">При low HP <b>цели</b> — лечит 3 (отчаянная медицина).</td></tr>
 <tr><td class="id">108 · Сэппуку</td><td class="cur">ритуальная смерть; ниндзя нет</td><td class="mech"><span class="tag">DR</span></td><td class="enh">Усилить аккорд: союзники-самураи <b>также +1 HP</b> при разборе.</td></tr>
 <tr><td class="id">109 · Саке</td><td class="cur">сброс с другими → добор</td><td class="mech"><span class="tag">TeamSup</span></td><td class="enh">Эталон добровольного <b>коллективного сброса</b> в добор.</td></tr>
 <tr><td class="id">110 · Боевой банан</td><td class="cur">сбить стойку → добор</td><td class="mech"><span class="tag">Faction</span></td><td class="enh">Ниндзя — <b>также сбрасывает ловушку</b> цели.</td></tr>
@@ -220,10 +218,8 @@
 <tr><td class="id">112 · Сапёр</td><td class="cur">обезвредить/украсть; faction</td><td class="mech"><span class="tag">Faction</span></td><td class="enh">Закрыть TODO: убрать «ценой раны», <b>оставить чистый размен</b>.</td></tr>
 <tr><td class="id">113 · Эквилибриум</td><td class="cur">HP = вашему; ниндзя сброс</td><td class="mech"><span class="tag">Spare</span></td><td class="enh">Ниндзя — <b>1 spare card</b> (закрыть TODO).</td></tr>
 <tr><td class="id">114 · Передышка</td><td class="cur">стойкость + добор; full mode</td><td class="mech"><span class="tag">LowFull</span></td><td class="enh">Добавить low-режим: <b>полное восстановление HP</b> и больше ничего.</td></tr>
-<tr><td class="id">115 · Ясновидение</td><td class="cur">показать руку; ниндзя берёт</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Можно <b>блефовать «вижу»</b> без карты, ценой сброса.</td></tr>
 <tr><td class="id">116 · Яд фугу</td><td class="cur">отравить игрока</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если перед вами ловушка — <b>отравить цель и соседа</b> (сеть отравителя).</td></tr>
 <tr><td class="id">117 · Обмен душ</td><td class="cur">поменяться HP; самурай сброс</td><td class="mech"><span class="tag">LowFull</span></td><td class="enh">При low HP — <b>обмен бесплатен</b> (отчаянная мольба).</td></tr>
-<tr><td class="id">118 · Магатама</td><td class="cur">4 карты или VP</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Держать закрытой как <b>«угрозу VP»</b> — давление блефом.</td></tr>
 <tr><td class="id">119 · Переливание крови</td><td class="cur">снять + передать яд</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если вы отравлены — тот, кому передали яд, <b>получает 1 рану</b>.</td></tr>
 <tr><td class="id">120 · Жертва крови</td><td class="cur">сброс HP → карты</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если вы отравлены — <b>2 карты за жетон</b> вместо 1 (отчаяние).</td></tr>
 <tr><td class="id">1121 · Кампо</td><td class="cur">сброс карт → HP</td><td class="mech"><span class="tag">Sel→Ally</span></td><td class="enh">Можно <b>лечить союзника</b> тем же курсом «карта→HP».</td></tr>
@@ -238,13 +234,12 @@
 <tr><td class="id">132 · Кэцу нуги</td><td class="cur">украсть HP</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если вы отравлены — <b>передаёте цели и яд</b> вместе с жетоном.</td></tr>
 <tr><td class="id">133 · Перехват</td><td class="cur">забрать ловушку в руку</td><td class="mech"><span class="tag">Faction</span></td><td class="enh">Отличить от Сапёра: <b>ниндзя-эксклюзив, «в руку»</b> (переиспользуемо).</td></tr>
 <tr><td class="id">1133 · Камикадзе</td><td class="cur">сброс руки → убить</td><td class="mech"><span class="tag">DR</span></td><td class="enh">При вашей гибели от размена — <b>союзники берут по карте</b>.</td></tr>
-<tr><td class="id">1134 · Ва банк</td><td class="cur">обмен рук</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Можно <b>объявить обмен как угрозу</b>-блеф до согласия цели.</td></tr>
 <tr><td class="id">1135 · Ёкай</td><td class="cur">взять тип из сброса</td><td class="mech"><span class="tag">Faction</span></td><td class="enh">Ниндзя — берёт <b>2 карты</b> заданного типа.</td></tr>
 <tr><td class="id">1136 · Укол вслепую</td><td class="cur">обмен тек/недост HP</td><td class="mech"><span class="tag">LowFull</span></td><td class="enh">При low HP — переворот <b>гарантированно выгоден</b> (в полное здоровье).</td></tr>
 </table>
 
 <!-- ░░░░░░░░░░ ВМЕШАТЕЛЬСТВА ░░░░░░░░░░ -->
-<h2>Вмешательства <span class="c">11</span></h2>
+<h2>Вмешательства <span class="c">10</span></h2>
 <table>
 <tr><th>Карта</th><th>Сейчас</th><th>Механика</th><th>Усиление</th></tr>
 <tr><td class="id">85 · Просветление</td><td class="cur">раскрыть ловушки, добор</td><td class="mech"><span class="tag">Charges</span></td><td class="enh"><b>+1 добор за каждую вашу ловушку</b> дополнительно.</td></tr>
@@ -254,18 +249,16 @@
 <tr><td class="id">124 · Удар дракона</td><td class="cur">1 рана любому</td><td class="mech"><span class="tag">SelfState</span></td><td class="enh">Если вы в стойке — <b>2 раны</b> (удар из позиции).</td></tr>
 <tr><td class="id">125 · Подвиг</td><td class="cur">перенаправить на себя; самурай</td><td class="mech"><span class="tag">LowFull</span></td><td class="enh">При full HP — <b>принимаете удар без ран</b> (подвиг легендарен).</td></tr>
 <tr><td class="id">126 · Рука помощи</td><td class="cur">передача карты</td><td class="mech"><span class="tag">TeamSup</span></td><td class="enh">Несколько союзников могут <b>вложиться в одну передачу</b> (усиленная).</td></tr>
-<tr><td class="id">127 · Весточка</td><td class="cur">передача (ушло в Руку помощи)</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Переосмыслить в <b>«ложную весть»</b>: передать закрытой как блеф.</td></tr>
 <tr><td class="id">128 · Симулянт</td><td class="cur">симуляция смерти; ниндзя</td><td class="mech"><span class="tag">Faction</span></td><td class="enh">Ниндзя — <b>на любого союзника</b>; самурай только на себя.</td></tr>
 <tr><td class="id">1029 · Осколки</td><td class="cur">уничтожить оружие, отмена атаки</td><td class="mech"><span class="tag">Spare</span></td><td class="enh">За доп. сброшенную карту — <b>уничтожает второе оружие</b> на столе.</td></tr>
 <tr><td class="id">1030 · Сон Ёкая</td><td class="cur">след. действие = конец хода</td><td class="mech"><span class="tag">Curse</span></td><td class="enh">Оформить как <b>накладываемое проклятие сна</b> (снимается очищением).</td></tr>
 </table>
 
 <!-- ░░░░░░░░░░ ПЕРСОНАЖИ ░░░░░░░░░░ -->
-<h2>Персонажи <span class="c">9</span></h2>
+<h2>Персонажи <span class="c">8</span></h2>
 <table>
 <tr><th>Карта</th><th>Тема</th><th>Механика</th><th>Усиление (один новый слот)</th></tr>
 <tr><td class="id">135 · Усивака</td><td class="cur">налётчик, добор на ранах</td><td class="mech"><span class="tag">OnKill</span></td><td class="enh">При убийстве в свой ход — <b>+1 HP и карта</b> (налётчик пирует).</td></tr>
-<tr><td class="id">136 · Таранага</td><td class="cur">стратег, добор/из сброса</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Раз в ход — <b>объявить блеф о своей руке</b> (стратег вводит в заблуждение).</td></tr>
 <tr><td class="id">137 · Сайго</td><td class="cur">стойки, передача стойки</td><td class="mech"><span class="tag">StanceDR</span></td><td class="enh">При смерти в стойке — <b>стойка переходит союзнику</b> (наследие школы).</td></tr>
 <tr><td class="id">138 · Хандзо</td><td class="cur">синоби, оружие как защита</td><td class="mech"><span class="tag">OnGetHit</span></td><td class="enh">Защищаясь оружием — <b>атакующий теряет стойку</b>.</td></tr>
 <tr><td class="id">139 · Иё</td><td class="cur">ловушки, передача ловушки</td><td class="mech"><span class="tag">OnGetHit</span></td><td class="enh">Удар по Иё, пока у неё ловушка — <b>атакующий отравлен</b>.</td></tr>
@@ -276,7 +269,7 @@
 </table>
 
 <!-- ░░░░░░░░░░ КОМАНДНЫЕ АУРЫ ░░░░░░░░░░ -->
-<h2>Командные ауры <span class="c">13</span></h2>
+<h2>Командные ауры <span class="c">11</span></h2>
 <table>
 <tr><th>Карта</th><th>Сейчас</th><th>Механика</th><th>Усиление</th></tr>
 <tr><td class="id">1200 · Знамя лидера</td><td class="cur">+1 атакам союзников</td><td class="mech"><span class="tag">TeamSup</span></td><td class="enh">Союзник может <b>сбросить оружие → +2</b> на одну атаку (усиленный залп).</td></tr>
@@ -285,13 +278,11 @@
 <tr><td class="id">1203 · Бочка зловония</td><td class="cur">атаки союзников ядовиты</td><td class="mech"><span class="tag">Charges</span></td><td class="enh">Яд атак союзников <b>+1 по уже отравленным</b> врагам.</td></tr>
 <tr><td class="id">1204 · Спина к спине</td><td class="cur">share defense</td><td class="mech"><span class="tag">TeamSup</span></td><td class="enh">Стена щитов: <b>вклад нескольких защит масштабирует блок</b>.</td></tr>
 <tr><td class="id">1205 · Стратег</td><td class="cur">+1 добор всем</td><td class="mech"><span class="tag">Aura</span></td><td class="enh">Держится сбросом: усиленный добор живёт, <b>пока команда платит</b>.</td></tr>
-<tr><td class="id">1206 · Дымовая завеса</td><td class="cur">вне групповых карт врага</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Под завесой союзник может <b>блефовать ловушкой</b>.</td></tr>
 <tr><td class="id">2206 · Облако пыли</td><td class="cur">враги ≤ дистанция 1</td><td class="mech"><span class="tag">Penalty</span></td><td class="enh">Denial → штраф: атака врага дальше 1 <b>стоит сброса</b>, а не запрещена.</td></tr>
 <tr><td class="id">1207 · Присяга</td><td class="cur">перенаправление как Подвиг</td><td class="mech"><span class="tag">OnGetHit</span></td><td class="enh">Принявший удар союзник <b>берёт карту</b> (долг вознаграждён).</td></tr>
 <tr><td class="id">1208 · Полевая медицина</td><td class="cur">иммунитет к яду</td><td class="mech"><span class="tag">DR</span></td><td class="enh">При смерти носителя — <b>союзники снимают все негативные эффекты</b>.</td></tr>
 <tr><td class="id">1209 · Часовой</td><td class="cur">рана атакующим по союзникам</td><td class="mech"><span class="tag">OnHit</span></td><td class="enh">При риске каскада — <b>заменить рану на яд + «Слабость»</b> (статус).</td></tr>
 <tr><td class="id">1210 · Арсенал</td><td class="cur">передача оружия союзникам</td><td class="mech"><span class="tag">TeamSup</span></td><td class="enh">Эталон Team Support: <b>общий арсенал кормит совместные удары</b>.</td></tr>
-<tr><td class="id">1211 · Подпольная сеть</td><td class="cur">обмен картами в закрытую</td><td class="mech"><span class="tag">Bluff</span></td><td class="enh">Под прикрытием сети возможен <b>обмен-блеф</b> (показать не то).</td></tr>
 </table>
 
 </div>

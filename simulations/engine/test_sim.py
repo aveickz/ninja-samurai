@@ -401,20 +401,22 @@ class SimTestCase(unittest.TestCase):
                 self.assertEqual(state["players"][target]["vp"], sim.STARTING_VP - 1)
                 self.assertEqual(state["players"][killer]["vp"], sim.STARTING_VP + case.get("gain", 1))
 
-    def test_group_attack_does_not_award_the_marked_kill_bonus(self):
-        state = self.load(self.new_game(seed=220))
-        state["active"] = 1
-        state["players"][0]["hp"] = 1
-        stance = self.give(state, 1, cr.ASSASSIN_STANCE_ID)
-        sim.move_uid(state, stance, "stance", seat=1)
-        mark = self.give(state, 0, KILLERS_MARK)
-        sim.move_uid(state, mark, "effects", seat=0)
-        storm = self.give(state, 1, 87)
-        ctx = self.ctx(state)
-        sim.start_plan(ctx, 1, {"steps": [{"do": "play", "card": storm}]})
-        sim.apply_op(ctx, {"op": "damage", "seat": 0, "n": 5, "source": "attack", "by": 1})
-        self.assertEqual(state["players"][0]["vp"], sim.STARTING_VP - 1)
-        self.assertEqual(state["players"][1]["vp"], sim.STARTING_VP + 1)
+    def test_group_damage_does_not_award_the_marked_kill_bonus(self):
+        for card_id, source in ((cr.STORM_OF_FIRE_GROUP_ID, "thrust"), (86, "attack")):
+            with self.subTest(card=card_id, source=source):
+                state = self.load(self.new_game(seed=220, include_drafts=True))
+                state["active"] = 1
+                state["players"][0]["hp"] = 1
+                stance = self.give(state, 1, cr.ASSASSIN_STANCE_ID)
+                sim.move_uid(state, stance, "stance", seat=1)
+                mark = self.give(state, 0, KILLERS_MARK)
+                sim.move_uid(state, mark, "effects", seat=0)
+                group = self.give(state, 1, card_id)
+                ctx = self.ctx(state)
+                sim.start_plan(ctx, 1, {"steps": [{"do": "play", "card": group}]})
+                sim.apply_op(ctx, {"op": "damage", "seat": 0, "n": 5, "source": source, "by": 1})
+                self.assertEqual(state["players"][0]["vp"], sim.STARTING_VP - 1)
+                self.assertEqual(state["players"][1]["vp"], sim.STARTING_VP + 1)
 
     def test_marked_kill_transfers_only_the_victims_remaining_vp(self):
         state = self.load(self.new_game(seed=221))
@@ -482,29 +484,67 @@ class SimTestCase(unittest.TestCase):
         self.assertEqual(state["players"][1]["hp"], hp_before - 2)
         self.assertTrue(state["players"][1]["poisoned"])
 
-    def test_shield_blocks_group_throws_and_respects_mixed_batch_metadata(self):
+    def test_shield_requires_explicit_ranged_metadata_for_group_damage(self):
         for mixed in (False, True):
-            with self.subTest(mixed=mixed):
-                state = self.load(self.new_game(seed=311 + mixed, include_drafts=True))
-                shield = self.give(state, 1, SHIELD)
-                sim.move_uid(state, shield, "effects", seat=1)
-                storm = self.give(state, 0, 87)
-                steps = [{"do": "play", "card": storm, "reactors": []}]
-                if mixed:
-                    whirlwind = self.give(state, 0, 86)
-                    steps.append({"do": "play", "card": whirlwind, "reactors": []})
-                steps.append({"do": "replan"})
-                hp_before = state["players"][1]["hp"]
-                ctx = self.ctx(state)
-                sim.start_plan(ctx, 0, {"steps": steps})
-                ranged = {"op": "damage", "seat": 1, "n": 1, "source": "attack", "by": 0}
-                if mixed:
-                    ranged["ranged"] = True
-                ops = [ranged]
-                if mixed:
-                    ops.append({"op": "damage", "seat": 1, "n": 1, "source": "attack", "by": 0, "ranged": False})
-                sim.apply_resolve(ctx, ops)
-                self.assertEqual(state["players"][1]["hp"], hp_before - int(mixed))
+            for source, ranged, blocked in (("attack", None, False), ("attack", True, True),
+                                             ("attack", False, False), ("thrust", True, False)):
+                with self.subTest(mixed=mixed, source=source, ranged=ranged):
+                    state = self.load(self.new_game(seed=311 + mixed, include_drafts=True))
+                    shield = self.give(state, 1, SHIELD)
+                    sim.move_uid(state, shield, "effects", seat=1)
+                    storm = self.give(state, 0, cr.STORM_OF_FIRE_GROUP_ID)
+                    steps = [{"do": "play", "card": storm, "reactors": []}]
+                    if mixed:
+                        whirlwind = self.give(state, 0, 86)
+                        steps.append({"do": "play", "card": whirlwind, "reactors": []})
+                    steps.append({"do": "replan"})
+                    hp_before = state["players"][1]["hp"]
+                    ctx = self.ctx(state)
+                    sim.start_plan(ctx, 0, {"steps": steps})
+                    damage = {"op": "damage", "seat": 1, "n": 1, "source": source, "by": 0}
+                    if ranged is not None:
+                        damage["ranged"] = ranged
+                    sim.apply_resolve(ctx, [damage])
+                    self.assertEqual(state["players"][1]["hp"], hp_before - int(not blocked))
+
+    def test_storm_of_fire_weapon_interventions_deal_thrust_through_shield(self):
+        state = self.load(self.new_game(seed=313, include_drafts=True))
+        shield = self.give(state, 1, SHIELD)
+        sim.move_uid(state, shield, "effects", seat=1)
+        trap = self.give(state, 1, BEAR_TRAP)
+        sim.move_uid(state, trap, "trap", seat=1)
+        target = state["players"][1]
+        safe = CDB.get(cr.MANASE_CHARACTER_ID)
+        target["character"] = safe["id"]
+        target["hp"] = target["max_hp"] = safe["hp"]
+        storm = self.give(state, 0, cr.STORM_OF_FIRE_GROUP_ID)
+        stance = self.give(state, 0, 61)
+        own_weapon = self.give(state, 0, SHURIKEN)
+        ally_weapons = [self.give(state, 2, 35), self.give(state, 2, 6)]
+        for uid in list(state["players"][0]["hand"]):
+            if uid not in {storm, stance, own_weapon}:
+                sim.move_uid(state, uid, "discard")
+        hp_before = target["hp"]
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 0, {"steps": [
+            {"do": "stance", "card": stance},
+            {"do": "play", "card": storm, "reactors": [2],
+             "choice": f"Contribute {own_weapon}; assign all three thrusts to P1"},
+            {"do": "replan"},
+        ]})
+        sim.apply_reaction(ctx, 2, {"action": "intervene", "cards": ally_weapons})
+        sim.apply_resolve(ctx, [
+            {"op": "discard", "seat": 0, "uids": [own_weapon]},
+            {"op": "damage", "seat": 1, "n": 3, "source": "thrust", "by": 0},
+        ], uses_attack=False)
+        self.assertEqual(state["players"][1]["hp"], hp_before - 3)
+        self.assertFalse(state["players"][1]["poisoned"])
+        self.assertEqual(state["players"][0]["attacks_used"], 0)
+        self.assertIn(shield, state["players"][1]["effects"])
+        self.assertEqual(state["players"][1]["trap"]["uid"], trap)
+        self.assertFalse(state["players"][1]["trap"]["face_up"])
+        for uid in [storm, own_weapon, *ally_weapons]:
+            self.assertIn(uid, state["discard"])
 
     def test_kanabo_attack_removes_shield_before_normal_damage(self):
         state = self.load(self.new_game(seed=320, include_drafts=True))

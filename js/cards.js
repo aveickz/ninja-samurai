@@ -1650,10 +1650,10 @@ const CARDS = [
     types: ["aoe"],
     qty: 2,
     group: "aoe",
-    icons: ["charges"],
+    icons: ["thrust", "charges"],
     tags: ["toPrint"],
-    desc: "Тратит попытку атаки. Сбросьте с руки до трёх других карт: каждая — бросок метательным оружием силой 1 во врага, цели распределяете как угодно. От каждого броска защищаются отдельно.",
-    enDesc: "Uses up an attack attempt. Discard up to three other cards from your hand: each one is a thrown attack of power 1 against an enemy, split among targets as you like. Each throw is defended separately.",
+    desc: "Вы и живые союзники можете сыграть с руки суммарно до трёх карт метательного оружия как вмешательства. За каждую сыгранную карту вы наносите 1 рану выпадом выбранному врагу. Цели распределяете как угодно.",
+    enDesc: "You and your living allies may play up to three Weapon cards with a thrown mode from your hands in total as Interventions. For each card played, deal 1 wound as a Thrust to an enemy of your choice. You assign the targets as you like.",
     img: "cards/card_87_shkval_ognya.png"
   },
   {
@@ -2077,8 +2077,8 @@ const CARDS = [
   },
   {
     id: 107,
-    title: "Швы",
-    enTitle: "Stitches",
+    title: "Перевязка",
+    enTitle: "Bandage",
     types: ["action"],
     qty: 4,
     group: "action",
@@ -2486,10 +2486,10 @@ const CARDS = [
     types: ["intervention"],
     qty: 4,
     group: "intervention",
-    icons: [],
-    tags: [],
-    desc: "Сыграйте эту карту, чтобы любой игрок вашей команды передал в закрытую любую карту из своей руки другому игроку команды — карту и получателя он выбирает сам.",
-    enDesc: "Play this card to let any player on your team pass a card from their hand, face down, to another player on the team — they choose both the card and the recipient.",
+    icons: ["charctx"],
+    tags: ["toPrint"],
+    desc: "Любой игрок вашей команды передаёт в закрытую одну карту с руки другому игроку команды — карту и получателя выбирает отдающий.[NL]Если карту играет {Норио}, выполните эффект дважды; для каждой передачи заново выберите отдающего игрока.",
+    enDesc: "A player on your team passes one card from their hand, face down, to another player on the team — the giver chooses the card and recipient.[NL]When {Norio} plays this card, resolve its effect twice, choosing the giver separately for each transfer.",
     img: "cards/card_125_ruka_pomoshchi.png"
   },
   {
@@ -2685,8 +2685,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "У выбранного игрока текущее и недостающее количество жетонов жизни меняются местами. Если жетонов столько же или больше, чем указано в сердце, оставьте игроку ровно 1 жетон жизни.",
-    enDesc: "The chosen player's current and missing life swap places. If they have at least as much life as shown in their heart, leave them with exactly 1 life.",
+    desc: "Если выбранный игрок на пороге смерти, полностью восстановите его здоровье. При полном здоровье оставьте ему ровно 1 жетон жизни. В остальных случаях его текущее и недостающее количество жетонов жизни меняются местами.",
+    enDesc: "If the chosen player is at death's door, restore them to full health. At full health, leave them with exactly 1 life. Otherwise, their current and missing life swap places.",
     img: "cards/card_motusa.png"
   },
   // ── ПЕРСОНАЖИ (стр. 19) ───────────────────────────────────────────

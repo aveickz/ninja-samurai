@@ -2454,9 +2454,9 @@ def _shield_blocks_attack_op(ctx, op):
         return False
     if pending["kind"] == "attack":
         return seat == pending["step"]["target"] and pending["baseline"]["thrown"]
-    steps = [pending["step"]] if pending["kind"] == "card" else pending.get("batch", [])
-    played = [step for step in steps if step and step.get("do") == "play"]
-    return len(played) == 1 and card_id_of(played[0]["card"]) == cr.STORM_OF_FIRE_GROUP_ID
+    # Group/card damage needs explicit ranged metadata from the referee.
+    # Storm of Fire now deals thrusts, not ranged attacks.
+    return False
 
 
 def apply_op(ctx, op):

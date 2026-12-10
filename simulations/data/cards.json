@@ -2431,13 +2431,14 @@
     "group": "aoe",
     "qty": 2,
     "icons": [
+      "thrust",
       "charges"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Uses up an attack attempt. Discard up to three other cards from your hand: each one is a thrown attack of power 1 against an enemy, split among targets as you like. Each throw is defended separately.",
+    "text": "You and your living allies may play up to three Weapon cards with a thrown mode from your hands in total as Interventions. For each card played, deal 1 wound as a Thrust to an enemy of your choice. You assign the targets as you like.",
     "hp": null,
     "subtitle": null
   },
@@ -3028,7 +3029,7 @@
   },
   {
     "id": 107,
-    "name": "Stitches",
+    "name": "Bandage",
     "types": [
       "action"
     ],
@@ -3596,10 +3597,14 @@
     ],
     "group": "intervention",
     "qty": 4,
-    "icons": [],
+    "icons": [
+      "charctx"
+    ],
     "icons_or": null,
-    "tags": [],
-    "text": "Play this card to let any player on your team pass a card from their hand, face down, to another player on the team — they choose both the card and the recipient.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "A player on your team passes one card from their hand, face down, to another player on the team — the giver chooses the card and recipient.\nWhen {Norio} plays this card, resolve its effect twice, choosing the giver separately for each transfer.",
     "hp": null,
     "subtitle": null
   },
@@ -3865,7 +3870,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The chosen player's current and missing life swap places. If they have at least as much life as shown in their heart, leave them with exactly 1 life.",
+    "text": "If the chosen player is at death's door, restore them to full health. At full health, leave them with exactly 1 life. Otherwise, their current and missing life swap places.",
     "hp": null,
     "subtitle": null
   },

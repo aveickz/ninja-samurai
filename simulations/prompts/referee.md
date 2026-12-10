@@ -174,12 +174,12 @@ consequences as further ops.
 10. **Group cards and batches**: resolve each step in order, using the players'
     `respond` reactions (`choice`, `cards`). If a player's answer does not
     satisfy a mandatory effect, apply the least harmful legal fulfilment for
-    them and note it. Self-only cards (Stitches, Wasabi, Tea Ceremony…) are
+    them and note it. Self-only cards (Bandage, Wasabi, Tea Ceremony…) are
     resolved fully from their text. For Blind Strike, set the target's life to
     the number missing from their heart value, or exactly 1 if they already
     meet or exceed that value. This is an exchange of life, not healing or damage.
-    When Manase plays Stitches or Wasabi, apply the card to every other living
-    member of her team. Stitches gives each ally the chosen amount of healing;
+    When Manase plays Bandage or Wasabi, apply the card to every other living
+    member of her team. Bandage gives each ally the chosen amount of healing;
     Wasabi clears each ally's poison, heals them for 1 and gives them 1 card.
     Apply Manase's usual healing and draw effects for each ally who restores life.
     If Taranaga takes an Aura into his hand with Infiltrator, move the first
