@@ -75,6 +75,9 @@ class CombinationsTests(unittest.TestCase):
             {"desc": "Draw - OR - heal."},
             {"desc": "Если у вас одна жизнь, возьмите карту."},
             {"desc": "В стойке Лотоса возьмите карту."},
+            {"desc": "Атакуя сложность 1, вы наносите на 1 рану больше."},
+            {"desc": "Возьмите карту за каждый недостающий жетон жизни."},
+            {"desc": "Либо возьмите карты, либо получите победное очко."},
             {"desc": "TODO: оформить описание."},
             {"desc": ""},
         ]
@@ -88,6 +91,69 @@ class CombinationsTests(unittest.TestCase):
                        desc="Всякий раз, когда вы берёте карты из колоды, берите на одну больше.")
         _, rows = combinations.validate_pairs([pair()], {**self.cards, 2: passive})
         self.assertEqual(len(rows), 1)
+
+    def test_unmarked_reference_blocks_both_endpoints(self):
+        cards = {
+            1: card(1, title="Рассеивание", desc="Снимите Щит с выбранного игрока."),
+            2: card(2, "effect", title="Щит", desc="Метательные атаки по вам не проходят."),
+            3: card(3, title="Посылка"),
+        }
+        registry = combinations.scan_existing_links(cards)
+        self.assertEqual(set(registry["linked_card_ids"]), {1, 2})
+        self.assertEqual([c["id"] for c in combinations.candidate_catalog(cards)], [3])
+        for ids in ((1, 3), (3, 2)):
+            with self.assertRaisesRegex(ValueError, "existing named-card"):
+                combinations.validate_pairs([pair(*ids)], cards)
+
+    def test_declined_names_and_comparison_references_are_scanned(self):
+        cards = {
+            1: card(1, title="Кислотный взрыв", desc="Под аурой Бочки зловония отравите врагов."),
+            2: card(2, "aura", title="Бочка зловония"),
+            3: card(3, "aura", title="Присяга", desc="Примите атаку как Подвиг."),
+            4: card(4, "intervention", title="Подвиг"),
+            5: card(5, title="Промывание", desc="Избавьтесь от Пыли в глазах."),
+            6: card(6, "effect", title="Пыль в глаза"),
+            7: card(7, title="Пир", desc="В паре с Травяным сбором вылечите союзников."),
+            8: card(8, title="Травяной сбор"),
+            9: card(9, title="Прикрытие", desc="Помогите игроку под Беззащитностью."),
+            10: card(10, "effect", title="Беззащитность"),
+        }
+        registry = combinations.scan_existing_links(cards)
+        self.assertEqual(set(registry["linked_card_ids"]), set(cards))
+        self.assertEqual({(ref["source_id"], tuple(ref["target_ids"]))
+                          for ref in registry["references"]},
+                         {(1, (2,)), (3, (4,)), (5, (6,)), (7, (8,)), (9, (10,))})
+
+    def test_generic_type_words_do_not_create_named_links(self):
+        cards = {
+            1: card(1, title="Приказ", desc="Сбросьте карту защиты."),
+            2: card(2, "defense", title="Защита"),
+        }
+        self.assertEqual(combinations.scan_existing_links(cards)["linked_card_ids"], [])
+        cards[1]["desc"] = "Сбросьте карту «Защита»."
+        self.assertEqual(set(combinations.scan_existing_links(cards)["linked_card_ids"]), {1, 2})
+
+    def test_longest_name_wins_over_embedded_short_name(self):
+        cards = {
+            1: card(1, "aura", title="Сеть"),
+            2: card(2, "aura", title="Подпольная сеть"),
+            3: card(3, title="Разрыв", desc="Сбросьте Подпольную сеть."),
+        }
+        registry = combinations.scan_existing_links(cards)
+        self.assertEqual(set(registry["linked_card_ids"]), {2, 3})
+        self.assertEqual(len(registry["references"]), 1)
+
+    def test_self_references_trash_and_same_title_variants(self):
+        cards = {
+            1: card(1, title="Катана", desc="Катана возвращается в руку."),
+            2: card(2, title="Катана", desc="Катана возвращается в руку."),
+            3: card(3, title="Сборщик", desc="Сбросьте Катану."),
+        }
+        registry = combinations.scan_existing_links(cards)
+        self.assertEqual(set(registry["linked_card_ids"]), {1, 2, 3})
+        self.assertEqual(registry["references"][0]["target_ids"], [1, 2])
+        cards[3]["tags"] = ["trash"]
+        self.assertEqual(combinations.scan_existing_links(cards)["linked_card_ids"], [])
 
     def test_persistent_hybrid_cannot_make_passive_pair_active(self):
         cards = {**self.cards, 3: card(3, "aura", types=["aura", "intervention"])}

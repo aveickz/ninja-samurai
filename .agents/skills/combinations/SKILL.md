@@ -24,11 +24,39 @@ If the required tool or configuration is unavailable, report the blocker.
 When your task message explicitly identifies you as the combinations worker,
 continue with the workflow below without spawning another agent.
 
-## Select from the current cards
+## Scan existing combinations first
 
 Repository root is three directories above this skill. Run commands from that root.
 Use **`js/cards.js`** for IDs, names, types, tags, icons and current effects;
 Russian `title` and `desc` are authoritative. Do not select from old idea documents.
+
+Before selecting cards or proposing ideas, create a fresh run directory and run:
+
+```powershell
+py -3 tools/build-combinations.py scan --output tmp/combinations/<YYYYMMDD-HHMMSS>/scan.json
+```
+
+Inspect this inventory of **current** named-card references and combinations.
+Scan every non-trash record, including Weapons, Traps, Modifiers, Characters,
+Roles and drafts: a reference on an otherwise ineligible card still matters.
+Read the Russian descriptions, including unbraced references and declined names;
+context icons are supporting information, never the eligibility definition.
+
+**Exclude BOTH ends of every existing named-card relationship.** Exclude the
+card containing the reference and every card it refers to. A card with a simple
+own description is still excluded when another current card references it.
+This includes comparisons such as «как Подвиг», not just explicit bonuses.
+For example, «Кислотный взрыв → Бочка зловония» excludes both cards.
+
+The script scans names and common inflections and blocks the detected endpoints
+in both `list` and `render`. It is a screening aid, not a complete language parser.
+Audit the complete current descriptions (`list --all`) for missed aliases or
+references, and record any additional blocked endpoints in the run's notes.
+Generic type words such as «карта защиты» are not automatically a reference to
+the specific card «Защита». Resolve the meaning from the actual description.
+Do not start ideation until this scan and semantic review are complete.
+
+## Select from the remaining cards
 
 - **Simple:** the current card has a straightforward effect without special
   context conditionals, alternate `-ИЛИ-` / `-OR-` branches, or equivalent modes.
@@ -36,6 +64,12 @@ Russian `title` and `desc` are authoritative. Do not select from old idea docume
   conditional branches even if their context icon is missing. Ordinary timing
   of a single effect (such as drawing one extra card whenever you draw) is fine.
   Judge the whole description; a short card is not necessarily simple.
+  For example, Всадник's «Атакуя сложность 1, вы наносите на 1 рану больше»
+  excludes it despite its missing context icon. A missing icon is never a waiver.
+- **No existing links:** neither card may participate in any current named-card
+  relationship found in the initial scan, whether as source or referenced target.
+  Any use of another card's name in the effect excludes both endpoints, even
+  without a special context icon or an explicit conditional bonus.
 - **Active:** `action`, `aoe`, `intervention`.
 - **Passive:** an effect that stays on the table: `stance`, `aura`, `effect`.
   Traps fit the conceptual definition but are explicitly excluded below.
@@ -58,8 +92,8 @@ py -3 tools/build-combinations.py list --all
 In this Windows sandbox, if `py -3` reports no installed Python, use
 `C:\Users\aveic\AppData\Local\Programs\Python\Python314\python.exe`.
 
-This is a screening aid. Read every chosen card's full `desc` to catch semantic
-conditions and named-card references that the script cannot reliably recognize.
+Read every chosen card's full `desc` again before generating the final pairs.
+Check it against the initial relationship inventory and semantic exclusions.
 If there are too few suitable pairs, say so rather than relaxing the constraints.
 
 ## Propose new interactions
@@ -115,8 +149,8 @@ the third contains proposed wording and flavor. Generate previews with Python,
 not an image-generation model. Previews show the current cards; proposed changes
 belong only in the idea column. Do not change `js/cards.js`, card art, or rules.
 
-Create a fresh run directory under `tmp/combinations/<YYYYMMDD-HHMMSS>/`
-and save the selected pairs as UTF-8 `pairs.json`:
+Use the same fresh directory under `tmp/combinations/<YYYYMMDD-HHMMSS>/`
+that contains the initial `scan.json`, and save selected pairs as UTF-8 `pairs.json`:
 
 ```json
 {

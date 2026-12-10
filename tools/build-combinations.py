@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """List simple cards, or build a temporary HTML report and text-only chat table.
 
+    py -3 tools/build-combinations.py scan --output tmp/combinations/run/scan.json
     py -3 tools/build-combinations.py list
     py -3 tools/build-combinations.py list --all
     py -3 tools/build-combinations.py render pairs.json --output-dir tmp/combinations/run --count 5
@@ -16,6 +17,7 @@ its images for offline viewing. Stdout contains the link and a short text table.
 
 import argparse
 import base64
+import hashlib
 import html
 import json
 import re
@@ -39,6 +41,20 @@ CONDITION_RE = re.compile(
     r"|\bпосле (?:вашей |своей )?смерти\b",
     re.IGNORECASE,
 )
+EXTRA_CONDITION_RE = re.compile(
+    r"\bатакуя\s+сложност\w*\s+\d|\bнедостающ\w*\s+(?:жетон\w*|жизн\w*)"
+    r"|\bлибо\b.+\bлибо\b", re.IGNORECASE,
+)
+WORD_RE = re.compile(r"[a-zа-яё]+|\d+", re.IGNORECASE)
+# Small, conservative inflection matcher, not a Russian grammar parser.
+# The worker must still audit meaning, aliases and unmarked conditions.
+RUSSIAN_ENDINGS = (
+    "иями", "ией", "иям", "иях", "ого", "его", "ому", "ему", "ыми", "ими",
+    "ами", "ями", "ием", "ия", "ие", "ий", "ая", "яя", "ую", "юю", "ью",
+    "ое", "ее", "ые", "ой", "ых", "их", "ов", "ев", "ей", "ам", "ям",
+    "ах", "ях", "ом", "ем", "ым", "им", "а", "я", "ы", "и", "о", "е", "у", "ю", "ь",
+)
+GENERIC_TITLES = {"защита", "исцеление", "воровство"}
 
 
 def load_cards(root=ROOT):
@@ -75,11 +91,85 @@ def card_kind(card):
     return None
 
 
-def exclusion_reasons(card):
+def word_key(word):
+    word = word.casefold().replace("ё", "е")
+    if len(word) <= 3:
+        return word
+    if word.endswith("й") and len(word) <= 5:
+        return word[:-1]
+    for ending in RUSSIAN_ENDINGS:
+        if word.endswith(ending) and len(word) - len(ending) >= 2:
+            return word[:-len(ending)]
+    return word
+
+
+def named_reference_context(desc, start, end):
+    """Distinguish ambiguous card names from ordinary defense/healing/theft."""
+    before, after = desc[:start], desc[end:]
+    in_braces = before.rfind("{") > before.rfind("}") and "}" in after
+    quoted = before.rstrip().endswith(('«', '„', '“', '"'))
+    explicit_card = (desc[start:start + 1].isupper()
+                     and re.search(r"\bкарт\w*\s+$", before, re.IGNORECASE))
+    return bool(in_braces or quoted or explicit_card)
+
+
+def scan_existing_links(cards):
+    """Scan all non-trash card types, before narrowing the candidate pool."""
+    live = [card for card in cards.values() if "trash" not in card.get("tags", [])]
+    titles = {}
+    for card in live:
+        title_key = card["title"].casefold().replace("ё", "е")
+        entry = titles.setdefault(title_key, {
+            "title": card["title"], "ids": [],
+            "words": tuple(word_key(word) for word in WORD_RE.findall(card["title"])),
+        })
+        entry["ids"].append(card["id"])
+    references, linked_ids = [], set()
+    for card in live:
+        desc = card.get("desc", "")
+        tokens = list(WORD_RE.finditer(desc))
+        keys = tuple(word_key(token.group()) for token in tokens)
+        matches = []
+        for title_key, title in titles.items():
+            words = title["words"]
+            if not words:
+                continue
+            for start in range(len(keys) - len(words) + 1):
+                end = start + len(words)
+                if keys[start:end] != words:
+                    continue
+                char_start, char_end = tokens[start].start(), tokens[end - 1].end()
+                if title_key in GENERIC_TITLES and not named_reference_context(desc, char_start, char_end):
+                    continue
+                matches.append((start, end, char_start, char_end, title_key))
+        occupied, seen = [], set()
+        # Prefer full names: Сон Ёкая should not also match Ёкай inside it.
+        for start, end, char_start, char_end, title_key in sorted(matches, key=lambda m: (-(m[1] - m[0]), m[0])):
+            if any(start < right and end > left for left, right in occupied):
+                continue
+            occupied.append((start, end))
+            if title_key == card["title"].casefold().replace("ё", "е") or title_key in seen:
+                continue
+            seen.add(title_key)
+            target = titles[title_key]
+            references.append({
+                "source_id": card["id"], "source_title": card["title"],
+                "target_ids": target["ids"], "target_title": target["title"],
+                "matched_text": desc[char_start:char_end], "source_desc": desc,
+            })
+            linked_ids.add(card["id"])
+            linked_ids.update(target["ids"])
+    references.sort(key=lambda ref: (ref["source_id"], ref["target_ids"]))
+    return {"references": references, "linked_card_ids": sorted(linked_ids)}
+
+
+def exclusion_reasons(card, linked_ids=()):
     types = set(card.get("types", [])) | {card.get("group")}
     reasons = []
     if "trash" in card.get("tags", []):
         reasons.append("trash")
+    if card["id"] in linked_ids:
+        reasons.append("participates in an existing named-card reference/combination")
     prohibited = sorted(types & EXCLUDED_TYPES)
     if prohibited:
         reasons.append("excluded type: " + ", ".join(prohibited))
@@ -96,17 +186,19 @@ def exclusion_reasons(card):
         reasons.append("empty description")
     if OR_RE.search(desc):
         reasons.append("alternative effect branch")
-    if CONDITION_RE.search(desc):
+    if CONDITION_RE.search(desc) or EXTRA_CONDITION_RE.search(desc):
         reasons.append("context condition in description")
     if "TODO" in desc.upper():
         reasons.append("unfinished description")
     return reasons
 
 
-def candidate_catalog(cards, include_excluded=False):
+def candidate_catalog(cards, include_excluded=False, registry=None):
+    registry = scan_existing_links(cards) if registry is None else registry
+    linked_ids = set(registry["linked_card_ids"])
     catalog = []
     for card in cards.values():
-        reasons = exclusion_reasons(card)
+        reasons = exclusion_reasons(card, linked_ids)
         if reasons and not include_excluded:
             continue
         entry = {key: card.get(key) for key in
@@ -127,6 +219,7 @@ def short_summary(text, limit=160):
 
 
 def validate_pairs(data, cards, expected_count=None):
+    linked_ids = set(scan_existing_links(cards)["linked_card_ids"])
     if isinstance(data, list):
         title, pairs = "Синергии и контрсвязки — черновик", data
     elif isinstance(data, dict):
@@ -160,7 +253,7 @@ def validate_pairs(data, cards, expected_count=None):
         for cid in ids:
             if cid not in cards:
                 raise ValueError(f"{prefix}: unknown card ID {cid}")
-            reasons = exclusion_reasons(cards[cid])
+            reasons = exclusion_reasons(cards[cid], linked_ids)
             if reasons:
                 raise ValueError(f"{prefix}: #{cid} {cards[cid]['title']}: " + "; ".join(reasons))
         if all(card_kind(cards[cid]) == "passive" for cid in ids):
@@ -339,6 +432,8 @@ def positive_int(value):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     subparsers = parser.add_subparsers(dest="command", required=True)
+    scanning = subparsers.add_parser("scan", help="Scan existing named-card links across all live card types")
+    scanning.add_argument("--output", type=Path, help="Save the initial scan as JSON")
     listing = subparsers.add_parser("list", help="List candidates from current js/cards.js as JSON")
     listing.add_argument("--all", action="store_true", help="Also show excluded cards with reasons")
     rendering = subparsers.add_parser("render", help="Build temporary HTML with previews and print a text-only chat table")
@@ -348,6 +443,27 @@ def main():
     args = parser.parse_args()
     try:
         cards = load_cards()
+        if args.command == "scan":
+            registry = scan_existing_links(cards)
+            report = {
+                "source": "js/cards.js",
+                "source_sha256": hashlib.sha256((ROOT / "js/cards.js").read_bytes()).hexdigest(),
+                **registry,
+                "candidates": candidate_catalog(cards, registry=registry),
+                "semantic_review_required": True,
+            }
+            content = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+            if args.output:
+                if args.output.exists():
+                    raise ValueError(f"Scan output already exists: {args.output}. Choose a new run directory.")
+                args.output.parent.mkdir(parents=True, exist_ok=True)
+                args.output.write_text(content, encoding="utf-8")
+                print(f"{len(registry['references'])} references; {len(registry['linked_card_ids'])} linked cards excluded; "
+                      f"{len(report['candidates'])} candidates requiring semantic review.")
+                print(args.output.resolve())
+            else:
+                print(content)
+            return
         if args.command == "list":
             print(json.dumps(candidate_catalog(cards, args.all), ensure_ascii=False, indent=2))
             return
