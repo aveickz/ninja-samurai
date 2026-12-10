@@ -90,7 +90,7 @@ when good examples of both are available; do not pad the requested N.
 
 ### Excellent reference combinations
 
-The user singled out these five as the quality target. Read their live records
+The user singled out these seven as the quality target. Read their live records
 when using them as references; do not mistake old draft extensions for rules.
 
 | Reference | What makes the link good |
@@ -100,6 +100,8 @@ when using them as references; do not mistake old draft extensions for rules.
 | **Сапёр #112 + Капкан #43** | The specialist disarms the trap and can remove its lingering Капкан effect. The answer fits the specific physical threat; do not invent an intervention-at-trigger rule. |
 | **Потасовка #83 + Ровный строй #1202** | A brawl breaks formation: Потасовка specifically discards Ровный строй, including from its own player and Сайго. A thematic active-to-aura counter. |
 | **Плечом к плечу #1139 + Ровный строй #1202** | A coordinated pair becomes a whole formation. Плечом к плечу deals 1 wound and lets one chosen ally join. With a friendly Ровный строй aura, every ally may join. Each participating ally can play one Weapon as an Intervention to add 1 wound to the same target. |
+| **Гонец #1141 + Подпольная сеть #1211** | A courier's delivery becomes a team relay. If the chosen recipient's team has Подпольная сеть, the recipient may immediately pass one of the two drawn cards face down to any other living teammate. The condition checks the recipient's team. |
+| **Боевой крик #90 + Арсенал #1210** | A shared armory lets the team pool weapons under a threat. During Боевой крик, any member of a team with Арсенал may discard Weapons from their own hand toward allies' required payment. This works regardless of who played Боевой крик; it is not limited to the Aura's bearer or one contributed Weapon. |
 
 These are **quality references**, not extra generated rows or exceptions to
 eligibility. Weapons, Traps, and already contextual source cards remain excluded.
