@@ -2470,13 +2470,14 @@
     "qty": 2,
     "icons": [
       "thrust",
-      "charges"
+      "charges",
+      "cardctx"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Each other living player discards two Weapon cards; for each one they don't discard, they take 1 wound.",
+    "text": "Each other living player discards two Weapon cards; for each one they don't discard, they take 1 wound.\n{If a team has an Armory Aura}, any player on that team may discard Weapon cards from their own hand to pay for allies.",
     "hp": null,
     "subtitle": null
   },
@@ -3681,13 +3682,15 @@
     ],
     "group": "intervention",
     "qty": 2,
-    "icons": [],
+    "icons": [
+      "cardctx"
+    ],
     "icons_or": null,
     "tags": [
       "draft",
       "toPrint"
     ],
-    "text": "Play this card to have any player of your choice draw two cards.",
+    "text": "Play this card to have any player of your choice draw two cards.\n{If their team has a Shadow Network Aura}, that player may immediately pass one of those two cards face down to any other living player on their team.",
     "hp": null,
     "subtitle": null
   },

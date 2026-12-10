@@ -1676,10 +1676,10 @@ const CARDS = [
     types: ["aoe"],
     qty: 2,
     group: "aoe",
-    icons: ["thrust", "charges"],
+    icons: ["thrust", "charges", "cardctx"],
     tags: ["toPrint"],
-    desc: "Остальные живые игроки сбрасывают по две карты оружия; за каждую несброшенную — одна рана.",
-    enDesc: "Each other living player discards two Weapon cards; for each one they don't discard, they take 1 wound.",
+    desc: "Остальные живые игроки сбрасывают по две карты оружия; за каждую несброшенную — одна рана.[NL]{Если у команды действует Арсенал}, любой её игрок может сбрасывать оружие с руки в счёт платы союзников.",
+    enDesc: "Each other living player discards two Weapon cards; for each one they don't discard, they take 1 wound.[NL]{If a team has an Armory Aura}, any player on that team may discard Weapon cards from their own hand to pay for allies.",
     img: "cards/card_89_boevoy_krik.png"
   },
   {
@@ -2551,10 +2551,10 @@ const CARDS = [
     types: ["intervention"],
     qty: 2,
     group: "intervention",
-    icons: [],
+    icons: ["cardctx"],
     tags: ["draft", "toPrint"],
-    desc: "Сыграйте эту карту, чтобы любой игрок на ваш выбор взял две карты из колоды.",
-    enDesc: "Play this card to have any player of your choice draw two cards.",
+    desc: "Сыграйте эту карту, чтобы любой игрок на ваш выбор взял две карты из колоды.[NL]{Если у команды выбранного игрока действует Подпольная сеть}, он может сразу передать одну из двух взятых карт любому другому живому игроку своей команды в закрытую.",
+    enDesc: "Play this card to have any player of your choice draw two cards.[NL]{If their team has a Shadow Network Aura}, that player may immediately pass one of those two cards face down to any other living player on their team.",
     img: "cards/card_1141_hikyaku.png"
   },
 
