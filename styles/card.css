@@ -702,10 +702,17 @@
 }
 
 @media screen {
+  .card-item:hover:not(.is-zoomed),
+  .card-item:focus-within:not(.is-zoomed) {
+    z-index: 1;
+  }
+
   .card-art-review {
     position: absolute;
-    bottom: calc(100% + 10px);
-    inset-inline: 5px;
+    bottom: 0;
+    right: calc(100% + 8px);
+    width: 180px;
+    max-width: var(--art-review-max-width, none);
     z-index: 600;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -720,6 +727,40 @@
     cursor: default;
     opacity: 0;
     pointer-events: none;
+  }
+
+  /* Мостик через зазор сохраняет hover по пути к кнопкам. */
+  .card-art-review::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 10px;
+  }
+
+  .card-art-review--right {
+    right: auto;
+    left: calc(100% + 8px);
+  }
+
+  .card-art-review--right::after {
+    left: auto;
+    right: 100%;
+  }
+
+  .card-art-review--below {
+    top: calc(100% + 8px);
+    bottom: auto;
+    right: var(--art-review-offset, 0px);
+  }
+
+  .card-art-review--below::after {
+    top: auto;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 10px;
   }
 
   .card-item:hover .card-art-review,

@@ -82,19 +82,12 @@ $(function () {
   };
 
   // ── Псевдо-группа «Демо» ──────────────────────────────────────────
-  // Копии всех персонажей с альтернативным артом: герой в своём окружении,
-  // а не портрет. Записи в cards.js не трогаем — арт подменяется только
-  // здесь, по id карты; у кого демо-арта ещё нет, копия идёт с обычным.
+  // Оставшиеся альтернативные арты. Версии, уже перенесённые в основную
+  // картотеку, здесь не дублируются.
   var DEMO_ART = {
     135: 'cards/card_135_usivaka.png',
-    136: 'cards/demo/card_136_taranaga.png',
-    137: 'cards/demo/card_137_saigo.png',
     138: 'cards/demo/card_138_hanzo.png',
     139: 'cards/card_140_iyo.png',
-    140: 'cards/card_140_taka.png',
-    142: 'cards/demo/card_142_norio.png',
-    145: 'cards/demo/card_145_manase.png',
-    146: 'cards/demo/card_146_minamoto.png'
   };
 
   // ── Игровые / неигровые карты ────────────────────────────────────
@@ -1156,12 +1149,13 @@ $(function () {
   // помечены data-demo-pseudo="1". Видны только в режиме «Все», в счётчик
   // и в печать не идут.
   var demoCards = CARDS.filter(function (card) {
-    return card.group === 'character' && (card.tags || []).indexOf('trash') === -1;
+    return card.group === 'character' && DEMO_ART[card.id] &&
+      DEMO_ART[card.id] !== card.img && (card.tags || []).indexOf('trash') === -1;
   });
   if (demoCards.length > 0 && !EMBED_ID) {
     $grid.append(buildGroupDivider('demo'));
     $.each(demoCards, function (_, card) {
-      var demoCard = $.extend({}, card, { img: DEMO_ART[card.id] || card.img });
+      var demoCard = $.extend({}, card, { img: DEMO_ART[card.id] });
       $grid.append(buildCard(demoCard).attr('data-demo-pseudo', '1'));
     });
   }

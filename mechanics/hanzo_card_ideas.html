@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Именные бонусы Хандзо — пять существующих карт</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 28px auto; padding: 0 24px 36px; max-width: 1500px; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; color: #222a31; background: #faf9f6; line-height: 1.55; }
+    h1 { margin: 0 0 8px; font-size: clamp(25px, 3vw, 34px); line-height: 1.2; }
+    h2 { margin: 28px 0 10px; font-size: 22px; }
+    p { margin: 0 0 12px; }
+    a { color: #225e7a; text-underline-offset: 3px; }
+    .intro { max-width: 1040px; }
+    .meta { color: #666e73; font-size: 14px; }
+    .context { margin: 20px 0; padding: 16px 20px; background: #eceff0; border-left: 4px solid #285164; border-radius: 0 8px 8px 0; }
+    .table-scroll { overflow-x: auto; border: 1px solid #d8dcde; border-radius: 10px; background: white; }
+    table { width: 100%; min-width: 1120px; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+    col.preview { width: 320px; }
+    col.effect { width: 34%; }
+    col.flavor { width: 25%; }
+    th { padding: 14px 16px; text-align: left; background: #e8edef; font-weight: 600; }
+    td { padding: 18px 16px; border-top: 1px solid #d8dcde; vertical-align: top; }
+    td.card-cell { padding: 12px 9px; text-align: center; background: #f5f5f2; }
+    iframe { display: block; width: 300px; height: 470px; border: 0; margin: 0 auto 10px; background: white; }
+    .card-name { display: block; font-size: 16px; font-weight: 600; }
+    .badge { display: inline-block; margin-bottom: 8px; padding: 3px 9px; border-radius: 12px; background: #e6eef3; color: #1d506e; font-size: 12px; font-weight: 600; }
+    .bonus { margin: 12px 0; padding: 13px 15px; background: #edf4f7; border-left: 3px solid #47758a; }
+    .label { display: block; margin-bottom: 5px; color: #59666d; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    .flavor-text { font-style: italic; color: #41515b; }
+    .small { color: #5e686e; font-size: 13px; }
+    .checks { padding: 18px 22px; background: #edf2eb; border-radius: 10px; }
+    ul { margin: 8px 0 0; padding-left: 22px; }
+    li { margin-bottom: 7px; }
+    .priority { padding: 18px 22px; background: #f5eddb; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header class="intro">
+    <p class="meta">Черновик · 09.12.2026 · <a href="hanzo_card_ideas.md">Текстовая версия</a></p>
+    <h1>Именные бонусы Хандзо</h1>
+    <p>Пять существующих карт: подмена, владение оружием и помощь товарищам. Текущие эффекты сверены с <code>js/cards.js</code>, правила — с <code>rules/content-ru.html</code>.</p>
+    <p class="small">В превью показаны текущие карты; предлагаемая добавка дана справа. Количество копий предлагается сохранить.</p>
+  </header>
+
+  <div class="context">
+    <strong>Опора на персонажа.</strong> Хандзо защищается оружием ценой одной раны, прикрывает союзника оружием за один жетон жизни и может сбросить карту защиты ради двух новых карт. Его существующие именные карты — «Кусаригама» #7 и «Захват» #55.
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <colgroup><col class="preview"><col class="effect"><col class="flavor"><col></colgroup>
+      <thead><tr><th scope="col">Текущая карта</th><th scope="col">Текущий эффект и именной бонус</th><th scope="col">Флавор и родня</th><th scope="col">Границы и баланс</th></tr></thead>
+      <tbody>
+        <tr data-card-id="42">
+          <td class="card-cell">
+            <iframe loading="lazy" src="../app.html?embed=42" title="Текущая карта: Чучело"></iframe>
+            <a class="card-name" href="../app.html?embed=42">Чучело #42</a><span class="small">Ловушка · ×2</span>
+          </td>
+          <td>
+            <span class="badge">Подмена синоби</span>
+            <p><span class="label">Сейчас</span>Атака не проходит, защищающийся берёт две карты.</p>
+            <p class="bonus"><span class="label">Бонус</span>{Хандзо} может сыграть эту карту с руки как защиту от прямой атаки по себе. При успешной защите он берёт одну карту вместо двух.</p>
+            <p class="small">Выбор: заранее выставленная ловушка с двумя картами или внезапная защита с одной.</p>
+          </td>
+          <td>
+            <p class="flavor-text">Клинок рассекает соломенного двойника, который появляется в последний миг.</p>
+            <p>«Вовремя» #51 даёт защиту и карту. Здесь такой режим получает ловушка. «Колокольчик» #1050 подставляет союзную ловушку; здесь Хандзо спасает себя.</p>
+            <p><strong>Ниндзя:</strong> обман и внезапность.</p>
+          </td>
+          <td>
+            <p>Только с руки, только за себя. Запрет защиты действует; добор — после успешной защиты.</p>
+            <p>Тип остаётся «ловушка». Именной режим разрешает сыграть её как защиту, но не сбросить как карту защиты ради свойства Хандзо «взять две».</p>
+          </td>
+        </tr>
+        <tr data-card-id="44">
+          <td class="card-cell">
+            <iframe loading="lazy" src="../app.html?embed=44" title="Текущая карта: Рикошет"></iframe>
+            <a class="card-name" href="../app.html?embed=44">Рикошет #44</a><span class="small">Защита · ×1</span>
+          </td>
+          <td>
+            <span class="badge">Перенаправление</span>
+            <p><span class="label">Сейчас</span>Метательная атака отражается в атакующего с базовой силой оружия; от рикошета можно защититься.</p>
+            <p class="bonus"><span class="label">Бонус</span>{Хандзо} может направить рикошет в любого живого врага вместо атакующего.</p>
+          </td>
+          <td>
+            <p class="flavor-text">Синоби меняет направление летящего клинка одним движением.</p>
+            <p>«Захват» #55 оставляет оружие в руке; этот бонус меняет адресата отражённого удара.</p>
+            <p><strong>Ниндзя:</strong> обращает чужую атаку против выбранной цели.</p>
+          </td>
+          <td>
+            <p>Меняется только цель отражения. Базовая сила, право новой цели защищаться и остальные условия карты сохраняются.</p>
+            <p>Дополнительного урона нет; усиление даёт выбор мишени.</p>
+          </td>
+        </tr>
+        <tr data-card-id="125">
+          <td class="card-cell">
+            <iframe loading="lazy" src="../app.html?embed=125" title="Текущая карта: Подвиг"></iframe>
+            <a class="card-name" href="../app.html?embed=125">Подвиг #125</a><span class="small">Вмешательство · ×1</span>
+          </td>
+          <td>
+            <span class="badge">Телохранитель</span>
+            <p><span class="label">Сейчас</span>Перенаправляет прямую атаку на себя; от неё можно защищаться. На пороге смерти союзники получают по карте; самурай получает на одну рану меньше.</p>
+            <p class="bonus"><span class="label">Бонус</span>Если {Хандзо} выжил после успешной защиты оружием от перенаправленной на себя атаки, это оружие возвращается ему в руку вместо сброса.</p>
+          </td>
+          <td>
+            <p class="flavor-text">Телохранитель вклинивается между клинком и товарищем, парирует и сохраняет своё оружие.</p>
+            <p>«Бумеранг» #36 возвращается после успешной атаки; здесь возвращается оружие успешной защиты. Хандзо сначала принимает атаку на себя.</p>
+            <p><strong>Самурайский:</strong> личный риск ради союзника; доступно Хандзо любой фракции.</p>
+          </td>
+          <td>
+            <p>Рана за защиту оружием сохраняется. Применяется защита себя, а не обычное прикрытие союзника за жетон жизни.</p>
+            <p>Возвращается только оружие успешной защиты от этой атаки. При отмене защиты «Осколками» #1029 возврата нет.</p>
+          </td>
+        </tr>
+        <tr data-card-id="27">
+          <td class="card-cell">
+            <iframe loading="lazy" src="../app.html?embed=27" title="Текущая карта: Манрики"></iframe>
+            <a class="card-name" href="../app.html?embed=27">Манрики #27</a><span class="small">Оружие · ×2</span>
+          </td>
+          <td>
+            <span class="badge">Перехват оружия</span>
+            <p><span class="label">Сейчас</span>Сложность 2, сила 1; при успешной атаке забираете карту из руки врага.</p>
+            <p class="bonus"><span class="label">Бонус</span>{Хандзо}, успешно защитившись Манрики от прямой атаки по себе и оставшись в живых, забирает оружие этой атаки себе в руку.</p>
+          </td>
+          <td>
+            <p class="flavor-text">Цепь обвивает чужой клинок: синоби платит кровью, но выходит из схватки с новым оружием.</p>
+            <p>«Захват» #55 отнимает оружие картой защиты. Здесь Манрики служит оружием или защитой с ценой в одну рану.</p>
+            <p><strong>Ниндзя:</strong> разоружение и присвоение чужого инструмента.</p>
+          </td>
+          <td>
+            <p>Только успешная защита себя; рана за неё сохраняется. Бонус работает и против метательного оружия.</p>
+            <p>При отмене защиты захвата нет. Кража карты с руки за успешную атаку Манрики и свойства захваченного оружия не срабатывают.</p>
+          </td>
+        </tr>
+        <tr data-card-id="126">
+          <td class="card-cell">
+            <iframe loading="lazy" src="../app.html?embed=126" title="Текущая карта: Рука помощи"></iframe>
+            <a class="card-name" href="../app.html?embed=126">Рука помощи #126</a><span class="small">Вмешательство · ×4</span>
+          </td>
+          <td>
+            <span class="badge">Снабжение</span>
+            <p><span class="label">Сейчас</span>Один игрок команды передаёт другому одну карту в закрытую; карту и получателя выбирает отправитель. Норио выполняет передачу дважды, каждый раз заново выбирая отдающего.</p>
+            <p class="bonus"><span class="label">Бонус</span>Если получатель — {Хандзо}, отправитель может передать ему две карты вместо одной. Обе карты он выбирает сам и передаёт в закрытую.</p>
+          </td>
+          <td>
+            <p class="flavor-text">Товарищ снабжает синоби запасным оружием: тот превращает переданные карты в прикрытие команды.</p>
+            <p>Норио увеличивает число передач, Хандзо — число карт в передаче ему. Оружие помогает прикрывать, карты защиты дают Хандзо добор. В отличие от «Воровства» #129, передача добровольная.</p>
+            <p><strong>Нейтральный:</strong> помощь работает в обеих командах.</p>
+          </td>
+          <td>
+            <p>Проверяется в момент передачи. Отправитель выбирает одну или две карты; их тип не объявляется и не проверяется.</p>
+            <p>С бонусом Норио возможны две передачи по две карты Хандзо — до четырёх суммарно. Проверить это сочетание и частоту подпитки картами защиты.</p>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Проверка по мета-правилам</h2>
+  <div class="checks">
+    <ul>
+      <li><strong>№6:</strong> у остальных персонажей сохраняется текущий базовый режим каждой карты.</li>
+      <li><strong>№1, №8 и №10:</strong> условия проверяются в одном розыгрыше, передаче или текущей атаке; связь «Подвига» заканчивается вместе с атакой. Счётчики и память раунда не нужны.</li>
+      <li><strong>№7:</strong> оружие переходит в руку, союзники передают карты, «Чучело» даёт добор. «Подвиг» возвращает сыгранное оружие прямо в руку вместо отправки в сброс.</li>
+      <li><strong>№11:</strong> подмена, перехват оружия, телохранительство и снабжение синоби объясняют механику.</li>
+      <li><strong>№12:</strong> бонус читает непосредственный участник защиты, вмешательства или передачи. Фоновых аур, отложенных обязательств, замедляющего denial и каскадного посмертного урона эти добавки не создают.</li>
+      <li><strong>№15:</strong> количество копий сохраняется — 2 / 1 / 1 / 2 / 4.</li>
+    </ul>
+  </div>
+  <h2>Приоритет для плейтеста</h2>
+  <div class="priority">
+    <p><strong>Чучело</strong> — первый кандидат: узнаваемый трюк синоби и выбор между заранее подготовленной ловушкой и внезапной защитой. <strong>Рикошет</strong> — второй: короткая именная строка создаёт новый выбор цели.</p>
+    <p>«Подвиг» и «Манрики» стоит проверять по одному: оба повышают отдачу защиты оружием. «Руку помощи» — в разных размерах команд, особенно при передаче карт защиты для обмена Хандзо на две.</p>
+  </div>
+</body>
+</html>

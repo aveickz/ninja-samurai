@@ -1136,11 +1136,13 @@
     "qty": 1,
     "icons": [
       "complexity2",
-      "dmg1"
+      "dmg2"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "{Polearm} TODO: capture instead of damage. The intent — it takes a card from the target's hand instead of dealing wounds: the sleeve entangler brought a man down without killing him. Needs separating from the Manriki #27 and the Kyoketsu-shoge #26, which already take a card on a successful attack.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "{Polearm} If your attack is stopped by a Defense card, take that card into your hand. The attack remains blocked.",
     "hp": null,
     "subtitle": null
   },
@@ -1160,7 +1162,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "A shot at an already poisoned player does not use up an attack attempt. TODO: make it faction-bound to the Ninja; Hankyu #329 also lets {Ninja} shoot without using up an attempt.",
+    "text": "A shot at an already poisoned player does not use up an attack attempt.",
     "hp": null,
     "subtitle": null
   },
@@ -1349,7 +1351,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "{Samurai} deal 1 extra wound.\n{Ninja} shoot without using up an attack attempt.\nIn the {Archer} stance, deals 1 extra wound.",
@@ -1420,13 +1421,14 @@
     "qty": 2,
     "icons": [
       "effect8",
+      "cardctx",
       "charctx"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "The attacker takes two wounds from the Trap's owner. Then this card moves onto them as an Effect: attacks against them are always complexity 1 — Armor and other complexity increases do not help.\n{Iyo}'s Trap deals one wound more.",
+    "text": "The attacker takes two wounds from the Trap's owner. Then this card moves onto them as an Effect: attacks against them are always complexity 1 — Armor and other complexity increases do not help.\nThis Effect can be removed with {Sapper}.\n{Iyo}'s Trap deals one wound more.",
     "hp": null,
     "subtitle": null
   },
@@ -1837,7 +1839,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "Your attacks are Poisoned.\n{On killing a player} draw 2 cards.",
+    "text": "You may discard 1 card to Poison your attack.\nWhen attacking an {already Poisoned enemy} or an enemy with {Killer's Mark}, you may discard 2 cards to make that attack undefendable.",
     "hp": null,
     "subtitle": null
   },
@@ -2351,13 +2353,14 @@
     "group": "aoe",
     "qty": 1,
     "icons": [
+      "cardctx",
       "charctx"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Every other living player discards their Stance and Trap.\n{Saigo} stays out of the brawl.",
+    "text": "Every other living player discards their Stance and Trap; {Saigo} keeps his.\nDiscard the {Closed Ranks} Aura from the table, regardless of its owner, including you or Saigo.",
     "hp": null,
     "subtitle": null
   },
@@ -2378,7 +2381,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "You draw 4 cards and each other living player draws 1. -OR- Every living player draws 2 cards.\n{Paired with Fugu Poison} every living enemy is also Poisoned.",
+    "text": "You draw 4 cards and each other living player draws 1. -OR- Every living player draws 2 cards.\n{Paired with Fugu Poison} every living enemy is also Poisoned.\n{Paired with Herbal Remedy} every living ally restores 1 life.",
     "hp": null,
     "subtitle": null
   },
@@ -2686,7 +2689,7 @@
       "draft",
       "toPrint"
     ],
-    "text": "Each of your living {allies} may immediately play one card from their hand — anything but an attack: set up a stance, a trap or an aura, place an effect, play an action. Allies play at the same time, without waiting for each other.",
+    "text": "Each of your living {allies} may immediately play one card from their hand — anything but an attack: set up a stance, a trap or an aura, place an effect, play an action. Allies play at the same time, without waiting for each other. If your team has Strategist, each of your living {allies} first draws 1 card from the deck.",
     "hp": null,
     "subtitle": null
   },
@@ -3127,11 +3130,14 @@
     "group": "action",
     "qty": 3,
     "icons": [
+      "cardctx",
       "charctx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "Disarm any Trap on the table; {Iyo} may take it into her hand instead.\nOr discard two cards with the same name to draw two new ones; a poisoned and a plain version of a weapon count as the same.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Disarm any Trap on the table or remove the {Bear Trap} Effect from any player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
     "hp": null,
     "subtitle": null
   },
@@ -3321,15 +3327,13 @@
     ],
     "group": "action",
     "qty": 1,
-    "icons": [
-      "hpctx"
-    ],
+    "icons": [],
     "icons_or": null,
     "tags": [
       "draft",
       "toPrint"
     ],
-    "text": "Restore 1 life and draw a card.\n{At full health} instead, spend any amount of life, never your last, and draw a card for each.\n{At death's door} instead, discard any number of cards from your hand and restore 1 life for each.",
+    "text": "Draw 1 card for each life you are missing.",
     "hp": null,
     "subtitle": null
   },
@@ -3359,15 +3363,13 @@
     ],
     "group": "action",
     "qty": 1,
-    "icons": [
-      "rolectx"
-    ],
+    "icons": [],
     "icons_or": null,
     "tags": [
       "draft",
       "toPrint"
     ],
-    "text": "Take random cards from a chosen player's hand — one for every two lives they are missing.\n{Ninja} take one card for every missing life, up to three.",
+    "text": "Take random cards from a chosen player's hand — one for each life they are missing.",
     "hp": null,
     "subtitle": null
   },
@@ -3384,6 +3386,7 @@
     ],
     "icons_or": null,
     "tags": [
+      "trash",
       "draft",
       "toPrint"
     ],
@@ -3918,7 +3921,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "You may take a dead player's Stance into your hand. Bare hands deal 2. In the draw phase, +1 card per Stance on the table (up to 3).\n{After your death} your Stance stays, and enemies return their Stances to hand.",
     "hp": 6,
     "subtitle": null
@@ -4018,7 +4023,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Poison costs you no life, and a poison death's point is yours, not the discard's. {If you are poisoned}: your attacks are poisoned, 3 attempts per turn, and whoever wounds you with a direct attack is poisoned. In the draw phase, +1 card per poisoned player (up to 3).\n{After your death} every enemy is poisoned.",
     "hp": 5,
     "subtitle": null

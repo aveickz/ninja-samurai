@@ -152,9 +152,9 @@ ARCHER_STANCE_ID = 1166        # +1 power on thrown attacks
 MUSHIN_STANCE_ID = 1165        # {at death's door} +2 power
 KILLERS_MARK_EFFECT_ID = 91    # +1 power to any attack against the effect's holder
 CURSE_EFFECT_ID = 4104         # +2 to any damage against the effect's holder
-ASSASSIN_STANCE_ID = 63        # attacker may poison the attack, or (discard 2, 1 for a ninja) make it undefendable — a
-                                 # per-attack CHOICE, so it is NOT auto-applied here; the referee grants it from the
-                                 # attacker's declared note/choice.
+ASSASSIN_STANCE_ID = 63        # discard 1 to poison this attack; discard 2 to make it undefendable against an
+                             # already Poisoned enemy or one with Killer's Mark. Each paid ability applies to
+                             # this attack only; the referee checks the choice, condition and discards.
 
 
 # ---------------------------------------------------------------------------

@@ -639,6 +639,11 @@ class SimTestCase(unittest.TestCase):
                 with self.assertRaises(sim.ValidationError):
                     sim.validate_plan(CDB, state, 0, {"steps": steps})
 
+    def test_rejected_treatise_is_not_dealt_even_with_drafts(self):
+        state = self.load(self.new_game(seed=340, include_drafts=True))
+        self.assertIn("trash", CDB.get(1130)["tags"])
+        self.assertFalse(any(sim.card_id_of(uid) == 1130 for uid in state["_all_uids"]))
+
     # -- poison tick / revival --------------------------------------------
 
     def test_poison_tick_at_end_of_turn(self):

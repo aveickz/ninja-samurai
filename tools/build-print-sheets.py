@@ -33,11 +33,13 @@ https://ottisk.com/knowledgebase/requirement/): PDF, CMYK FOGRA39, 300 ppi,
         вылет не нужен. Без пунктира и меток. Скрипт проверяет, что ни у
         одной карты краска не подходит к резу ближе 5 мм.
   sheet — для домашней печати: листы A4 по 9 карт, карты с промежутком
-        GAP (6 мм), по линии реза лица — серый пунктир (50 % K, 0,26 мм) со
-        скруглёнными углами R 3 мм, метки реза и кресты приводки в 100K,
-        подпись листа. Сетка и метки симметричны до пикселя, лист рубашек
-        ложится на любой лист лиц при перевороте по длинной стороне —
-        скрипт проверяет и это. Страница = A4 + 5 мм вылета, TrimBox = A4.
+        GAP (6 мм), по линии реза лица — точечная рамка (точки 0,35 мм через
+        1 мм, 70 % K) со скруглёнными углами R 3 мм, у рубашек рамки нет;
+        метки реза и кресты приводки в 100K, подпись листа. Сетка и метки
+        симметричны до пикселя, лист рубашек ложится на любой лист лиц при
+        перевороте по длинной стороне — скрипт проверяет и это. Страница =
+        A4 + 5 мм вылета, TrimBox = A4. --combined кладёт лица и рубашки в
+        один PDF вперемежку (лист лиц, лист рубашек, …) — под дуплекс.
 
     py -3 tools/build-print-sheets.py                         # тест: EN, по 5 разных названий из группы
     py -3 tools/build-print-sheets.py --lang ru --per-group 0 # вся колода, по карте каждого вида
@@ -45,11 +47,15 @@ https://ottisk.com/knowledgebase/requirement/): PDF, CMYK FOGRA39, 300 ppi,
     py -3 tools/build-print-sheets.py --ids 1 49 57           # конкретные карты
     py -3 tools/build-print-sheets.py --per-group 0 --qty --drafts --exclude 319 321   # с черновиками, без недоделанных
     py -3 tools/build-print-sheets.py --layout sheet          # листы A4 3×3 для домашней печати
+    py -3 tools/build-print-sheets.py --layout sheet --combined --safe-mm 0 --back media/backs/role.png \
+        --back-scale 1 --ids 200 200 200 200 201 201 201 201 --name roles   # роли: один PDF, рамка в натуральную величину
     py -3 tools/build-print-sheets.py --preview DIR           # + PNG soft-proof
     py -3 tools/build-print-sheets.py --split print/X.pdf     # порезать готовый PDF на части до 20 МБ под почту
 
 Пишет print/cards_<lang>[_test<N>]_<дата>_faces.pdf и …_back.pdf
-(раскладка sheet — print/sheets_…_faces.pdf и …_backs.pdf).
+(раскладка sheet — print/sheets_…_faces.pdf и …_backs.pdf, с --combined —
+print/<name>.pdf). --safe-mm 0 — рамка карты в натуральную величину, белое
+поле 2,1 мм до реза (первый вариант, до требования ottisk).
 """
 import argparse, datetime, io, math, os, re, sys, zlib
 
@@ -81,9 +87,9 @@ MARK_OFF_MM = 2.0        # метка реза — не ближе 2 мм к к�
 LINE_MM = 0.2            # минимум ottisk для одноцветной линии
 GAP_MM = 6.0             # белый промежуток между картами
 RADIUS_MM = 3.0          # скругление углов карты, как у игральных карт
-OUTLINE_MM = 25.4 / 96   # пунктир по линии реза: 1 CSS-пиксель = 0,26 мм
-OUTLINE_K = 0.5          # …серый, 50 % K
-DASH_MM, DASH_GAP_MM = 1.5, 1.0
+DOT_MM = 0.35            # рамка по линии реза — точки этого диаметра…
+DOT_PITCH_MM = 1.0       # …с этим шагом
+OUTLINE_K = 0.7          # …серые, 70 % K: точки реже штрихов, светлее — теряются
 
 # Печатный режим картотеки, приколоченный к пикселю: карта в (0,0),
 # ширина 611/300 дюйма, без пунктира-направляющей из print.css.
@@ -109,16 +115,18 @@ class CardGeom:
     так, чтобы до реза оставалось не меньше CUT_SAFE_MM. Остатки по обеим
     осям чётные: рамка стоит ровно по центру."""
 
-    def __init__(self, k):
+    def __init__(self, k, safe_mm=CUT_SAFE_MM):
         self.k = k
         self.px_mm = 300 * k / 25.4
+        self.safe_mm = safe_mm
         self.tw, self.th = TRIM[0] * k, TRIM[1] * k
-        safe = math.ceil(CUT_SAFE_MM * self.px_mm)
-        self.cw = self.tw - 2 * safe
+        safe = math.ceil(safe_mm * self.px_mm)
+        cw = min(self.tw - 2 * safe, CARD[0] * k)          # крупнее натуральной величины не делаем
+        self.cw = cw - (self.tw - cw) % 2
         ch = round(CARD[1] * self.cw / CARD[0])
         self.ch = ch - (self.th - ch) % 2
         self.ox, self.oy = (self.tw - self.cw) // 2, (self.th - self.ch) // 2
-        assert self.oy >= safe
+        assert self.ox >= safe and self.oy >= safe
         self.scale = self.cw / (CARD[0] * k)
 
     def mm(self, px):
@@ -215,11 +223,11 @@ def back_box(geom, scale):
     return (geom.cw - w) // 2, (geom.ch - h) // 2, w, h
 
 
-def back_image(geom, scale):
+def back_image(geom, scale, path=BACK):
     """Рубашка в рамке cw×ch: рисунок из media/backs уменьшен до scale и
     стоит по центру, вокруг — белое. Вырез из исходника — в пропорции
     рисунка, так что уменьшение изотропное."""
-    im = Image.open(BACK).convert('RGB')
+    im = Image.open(path).convert('RGB')
     # Фон рисунка — 252–254, а не 255: после профиля это 1–2 % краски
     # сплошным прямоугольником с жёстким краем вокруг рисунка. Это бумага,
     # а не тон, поэтому белая точка поднимается до 250.
@@ -285,10 +293,10 @@ class Sheet:
         return sheet
 
     def outline(self):
-        """L-маска одной ячейки: пунктир по линии реза со скруглёнными
-        углами. Центр линии — на границе обрезного формата; штрих стоит
-        по центру каждого угла, шаг подогнан, чтобы контур замкнулся без
-        обрубка. Рисуется в 4× и ужимается — края сглажены."""
+        """L-маска одной ячейки: точечная рамка по линии реза со
+        скруглёнными углами. Центры точек — на границе обрезного формата;
+        первая точка — в середине левого верхнего угла, шаг подогнан, чтобы
+        контур замкнулся ровно. Рисуется в 4× и ужимается — края сглажены."""
         if self._outline is not None:
             return self._outline
         ss = 4
@@ -310,21 +318,18 @@ class Sheet:
         path = []
         for i, c in enumerate(corners):
             path += c + seg(c[-1], corners[(i + 1) % 4][0])
-        pts = np.array(path + path)                         # дважды — штрих может перейти через начало
+        pts = np.array(path + path[:1])                    # замкнуть контур
         cum = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(pts, axis=0).T))])
-        per = cum[len(path)]
-        n = max(16, round(per / ((DASH_MM + DASH_GAP_MM) * s)))
-        period = per / n
-        dash = period * DASH_MM / (DASH_MM + DASH_GAP_MM)
-        start = R * math.pi / 4 - dash / 2                   # первый штрих — по центру левого верхнего угла
+        per = cum[-1]
+        n = max(16, round(per / (DOT_PITCH_MM * s)))
+        start = R * math.pi / 4                              # первая точка — середина левого верхнего угла
         m = Image.new('L', (self.cw * ss, self.ch * ss), 0)
         d = ImageDraw.Draw(m)
-        width = round(OUTLINE_MM * s)
+        r = DOT_MM * s / 2
         for j in range(n):
-            a, b = start + j * period, start + j * period + dash
-            sel = pts[(cum >= a) & (cum <= b)]
-            if len(sel) > 1:
-                d.line([tuple(q) for q in sel], fill=255, width=width, joint='curve')
+            t = (start + j * per / n) % per
+            x, y = np.interp(t, cum, pts[:, 0]), np.interp(t, cum, pts[:, 1])
+            d.ellipse((x - r, y - r, x + r, y + r), fill=255)
         self._outline = m.resize((self.cw, self.ch), Image.BOX)
         return self._outline
 
@@ -587,15 +592,15 @@ def check_pdf(path, rasters, k, trim_mm=None, page_mm=None):
 
 
 def check_cut_safe(pages, geom, names):
-    """Ни у одной карты краска не подходит к резу ближе CUT_SAFE_MM.
+    """Ни у одной карты краска не подходит к резу ближе geom.safe_mm.
     Возвращает наименьшее поле в мм."""
-    safe = math.ceil(CUT_SAFE_MM * geom.px_mm)
+    safe = math.ceil(geom.safe_mm * geom.px_mm)
     worst = None
     for im, name in zip(pages, names):
         a = np.array(im).max(axis=2) > 0
         ys, xs = np.nonzero(a)
         m = min(xs.min(), ys.min(), a.shape[1] - 1 - xs.max(), a.shape[0] - 1 - ys.max())
-        assert m >= safe, f'{name}: краска в {geom.mm(m):.2f} мм от реза, нужно не меньше {CUT_SAFE_MM:g}'
+        assert m >= safe, f'{name}: краска в {geom.mm(m):.2f} мм от реза, нужно не меньше {geom.safe_mm:g}'
         worst = m if worst is None else min(worst, m)
     return geom.mm(worst)
 
@@ -693,6 +698,10 @@ def main():
     ap.add_argument('--drafts', action='store_true', help='печатать и черновики (тег draft)')
     ap.add_argument('--dpi', type=int, choices=(300, 600), default=300)
     ap.add_argument('--back-scale', type=float, default=BACK_SCALE, help='размер рисунка рубашки от кадра')
+    ap.add_argument('--back', default=BACK, help='файл рубашки (роли — media/backs/role.png, персонажи — character.png)')
+    ap.add_argument('--safe-mm', type=float, default=CUT_SAFE_MM,
+                    help='от рамки до реза не меньше, мм; 0 — рамка в натуральную величину (поле 2,1 мм)')
+    ap.add_argument('--combined', action='store_true', help='sheet: лица и рубашки в одном PDF вперемежку')
     ap.add_argument('--sheet-bleed', type=float, default=5.0, help='sheet: белый вылет листа, мм (ottisk: 5)')
     ap.add_argument('--gap', type=float, default=GAP_MM, help='sheet: промежуток между картами, мм')
     ap.add_argument('--radius', type=float, default=RADIUS_MM, help='sheet: радиус скругления углов пунктира, мм')
@@ -731,12 +740,14 @@ def main():
     else:
         print(f'{len(picked)} карт -> {-(-len(picked) // (COLS * ROWS))} лист(ов) A4, {a.dpi} ppi, {a.lang.upper()}')
 
-    geom = CardGeom(k)
+    if a.combined and a.layout != 'sheet':
+        sys.exit('--combined — только для --layout sheet')
+    geom = CardGeom(k, a.safe_mm)
     shots = render(picked, a.lang, geom)
     to_cmyk_t = ImageCms.buildTransform(ImageCms.createProfile('sRGB'), ImageCms.getOpenProfile(ICC),
                                         'RGB', 'CMYK', renderingIntent=ImageCms.Intent.PERCEPTUAL)
     canvases = {cid: geom.canvas(im) for cid, im in shots.items()}
-    back_canvas = geom.canvas(back_image(geom, a.back_scale))
+    back_canvas = geom.canvas(back_image(geom, a.back_scale, a.back))
     os.makedirs(a.out, exist_ok=True)
     f_pdf = os.path.join(a.out, f'{name}_faces.pdf')
 
@@ -755,7 +766,7 @@ def main():
               f'рамка уменьшена до {geom.scale:.3f}: {geom.mm(geom.cw):.1f} x {geom.mm(geom.ch):.1f} мм, '
               f'поля {geom.mm(geom.ox):.2f} / {geom.mm(geom.oy):.2f} мм')
         print(f'проверка: одна CMYK-картинка на страницу, ни шрифтов, ни векторов; '
-              f'краска не ближе {least:.2f} мм к резу (нужно {CUT_SAFE_MM:g}) — OK')
+              f'краска не ближе {least:.2f} мм к резу (нужно {geom.safe_mm:g}) — OK')
         if a.preview:
             os.makedirs(a.preview, exist_ok=True)
             contact_sheet(list(cmyk.values()), 220, 9).save(os.path.join(a.preview, f'{name}_faces.png'))
@@ -771,14 +782,20 @@ def main():
             face_cards.append([canvases[c['id']] for c in chunk])
             cmyk = burn_k(to_cmyk(sheet.compose(face_cards[-1]), to_cmyk_t), marks)
             cmyk = burn_gray(cmyk, sheet.outlines(len(chunk)))
-            label = f'Samurai vs Ninja · {a.lang.upper()} · faces {n}/{len(chunks)} · {today}'
+            label = f'Samurai vs Ninja · {a.lang.upper()} · {a.name or "faces"} {n}/{len(chunks)} · {today}'
             faces.append(burn_k(cmyk, draw_label(sheet, label)))
         back = burn_k(to_cmyk(sheet.compose([back_canvas] * per), to_cmyk_t), marks)
-        b_pdf = os.path.join(a.out, f'{name}_backs.pdf')
-        write_pdf(f_pdf, faces, k, f'Samurai vs Ninja — faces ({a.lang.upper()})', trim_mm=A4_MM)
-        write_pdf(b_pdf, [back], k, 'Samurai vs Ninja — backs', trim_mm=A4_MM)
-        check_pdf(f_pdf, faces, k, A4_MM)
-        check_pdf(b_pdf, [back], k, A4_MM)
+        if a.combined:                                     # лист лиц, лист рубашек, … — под дуплекс
+            f_pdf = b_pdf = os.path.join(a.out, f'{name}.pdf')
+            pages = [pg for f in faces for pg in (f, back)]
+            write_pdf(f_pdf, pages, k, f'Samurai vs Ninja — {name} ({a.lang.upper()})', trim_mm=A4_MM)
+            check_pdf(f_pdf, pages, k, A4_MM)
+        else:
+            b_pdf = os.path.join(a.out, f'{name}_backs.pdf')
+            write_pdf(f_pdf, faces, k, f'Samurai vs Ninja — faces ({a.lang.upper()})', trim_mm=A4_MM)
+            write_pdf(b_pdf, [back], k, 'Samurai vs Ninja — backs', trim_mm=A4_MM)
+            check_pdf(f_pdf, faces, k, A4_MM)
+            check_pdf(b_pdf, [back], k, A4_MM)
         check_registration(faces, back, sheet, marks, face_cards, back_canvas, to_cmyk_t)
         check_back_white(to_cmyk(back_canvas, to_cmyk_t), geom, a.back_scale)
         mm = lambda v: v / sheet.px_mm
@@ -799,7 +816,8 @@ def main():
             light.save(os.path.join(a.preview, f'{name}_registration.png'))
 
     print(f_pdf)
-    print(b_pdf)
+    if b_pdf != f_pdf:
+        print(b_pdf)
 
 
 if __name__ == '__main__':
