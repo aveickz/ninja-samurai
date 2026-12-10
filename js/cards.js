@@ -1780,10 +1780,10 @@ const CARDS = [
     types: ["aoe"],
     qty: 1,
     group: "aoe",
-    icons: ["thrust", "charges"],
-    tags: [],
-    desc: "Вы наносите 1 рану.[NL]Каждый союзник может сыграть карту оружия как вмешательство, добавив ещё 1 рану — не более одной карты с игрока.",
-    enDesc: "You deal 1 wound.[NL]Each ally may play a weapon card as an Intervention to add 1 more wound - at most one card per player.",
+    icons: ["thrust", "charges", "cardctx"],
+    tags: ["toPrint"],
+    desc: "Вы наносите выбранному игроку 1 рану. Один выбранный вами союзник может сыграть оружие как вмешательство, добавив ещё 1 рану.[NL]{Под союзной аурой Ровный строй} присоединиться может каждый союзник.[NL]Не более одной карты оружия с союзника.",
+    enDesc: "Deal 1 wound to a chosen player. One ally of your choice may play a Weapon as an Intervention to add 1 more wound.[NL]{Under your team's Closed Ranks Aura} every ally may join.[NL]At most one Weapon per ally.",
     img: "cards/card_shoulder_to_shoulder.png"
   },
   {

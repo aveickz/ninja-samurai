@@ -2621,11 +2621,14 @@
     "qty": 1,
     "icons": [
       "thrust",
-      "charges"
+      "charges",
+      "cardctx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "You deal 1 wound.\nEach ally may play a weapon card as an Intervention to add 1 more wound - at most one card per player.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Deal 1 wound to a chosen player. One ally of your choice may play a Weapon as an Intervention to add 1 more wound.\n{Under your team's Closed Ranks Aura} every ally may join.\nAt most one Weapon per ally.",
     "hp": null,
     "subtitle": null
   },

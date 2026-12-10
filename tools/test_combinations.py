@@ -1,8 +1,10 @@
 """Run with: python -m unittest discover -s tools -p test_combinations.py"""
 
+import base64
 import importlib.util
 import tempfile
 import unittest
+from html.parser import HTMLParser
 from pathlib import Path
 
 
@@ -99,6 +101,7 @@ class CombinationsTests(unittest.TestCase):
             [{"cards": [1], "idea": "X"}],
             [{"cards": [1, 2, 3], "idea": "X"}],
             [pair(), pair(2, 1)], [pair(idea="  ")], [pair(kind="other")],
+            [pair(summary=123)], [pair(summary="  ")],
         ]
         for rows in invalid:
             with self.subTest(rows=rows):
@@ -107,20 +110,68 @@ class CombinationsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Expected 5 pairs"):
             combinations.validate_pairs([pair()], self.cards, expected_count=5)
 
-    def test_markdown_contains_local_images_and_literal_idea(self):
-        title, pairs = combinations.validate_pairs(
-            [pair(idea="Текст | с разделителем\n<script>не разметка</script>")], self.cards,
+    def test_markdown_contains_report_link_and_text_only_summary(self):
+        _, pairs = combinations.validate_pairs(
+            [pair(idea="Полное предложение и длинное объяснение.",
+                  summary="Коротко | без картинок.")], self.cards,
         )
-        directory = Path(tempfile.gettempdir()) / "combinations preview"
-        previews = {cid: {"full": directory / f"{cid}.png",
-                          "thumbnail": directory / f"{cid}.webp"} for cid in (1, 2)}
-        output = combinations.build_markdown(title, pairs, self.cards, previews)
+        report = Path(tempfile.gettempdir()) / "combinations report" / "index.html"
+        output = combinations.build_markdown(pairs, self.cards, report)
         self.assertIn("| Card 1 | Card 2 | Synergy Idea |", output)
-        self.assertEqual(output.count("!["), 2)
-        self.assertIn((directory / "1.webp").resolve().as_posix(), output)
-        self.assertIn("\\| с разделителем<br>&lt;script&gt;", output)
-        self.assertNotIn("<script>", output)
-        self.assertNotIn(".html", output)
+        self.assertIn(report.resolve().as_posix(), output)
+        self.assertIn("Коротко \\| без картинок.", output)
+        self.assertNotIn("![", output)
+        self.assertNotIn("<img", output)
+        self.assertNotIn("Полное предложение", output)
+
+    def test_summary_is_short_single_line_with_old_input_fallback(self):
+        _, pairs = combinations.validate_pairs(
+            [pair(idea="Старая идея.\nОбъяснение для HTML.")], self.cards,
+        )
+        self.assertEqual(pairs[0]["summary"], "Старая идея.")
+        _, pairs = combinations.validate_pairs(
+            [pair(summary="  Короткая\nсвязь.  " + "длинное объяснение " * 30)], self.cards,
+        )
+        self.assertLessEqual(len(pairs[0]["summary"]), 160)
+        self.assertNotIn("\n", pairs[0]["summary"])
+        self.assertTrue(pairs[0]["summary"].endswith("…"))
+
+    def test_html_embeds_images_and_escapes_full_proposals(self):
+        class ReportParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.images = []
+                self.scripts = 0
+
+            def handle_starttag(self, tag, attrs):
+                if tag == "img":
+                    self.images.append(dict(attrs)["src"])
+                if tag == "script":
+                    self.scripts += 1
+
+        title, pairs = combinations.validate_pairs(
+            {"title": "Тест <b>заголовка</b>",
+             "pairs": [pair(idea="Текст | с разделителем\n<script>не разметка</script>")]}, self.cards,
+        )
+        pixel = base64.b64decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jwV0AAAAASUVORK5CYII="
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            previews = {}
+            for cid in (1, 2):
+                previews[cid] = Path(directory) / f"{cid}.png"
+                previews[cid].write_bytes(pixel)
+            output = combinations.build_html(title, pairs, self.cards, previews)
+        parsed = ReportParser()
+        parsed.feed(output)
+        self.assertEqual(len(parsed.images), 2)
+        for source in parsed.images:
+            self.assertTrue(source.startswith("data:image/png;base64,"))
+            self.assertEqual(base64.b64decode(source.split(",", 1)[1]), pixel)
+        self.assertEqual(parsed.scripts, 0)
+        self.assertIn("&lt;script&gt;не разметка&lt;/script&gt;", output)
+        self.assertIn("&lt;b&gt;заголовка&lt;/b&gt;", output)
+        self.assertNotIn('src="http', output)
 
 
 if __name__ == "__main__":

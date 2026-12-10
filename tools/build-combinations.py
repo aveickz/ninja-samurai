@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""List simple cards, or print a chat table with Python-generated card previews.
+"""List simple cards, or build a temporary HTML report and text-only chat table.
 
     py -3 tools/build-combinations.py list
     py -3 tools/build-combinations.py list --all
-    py -3 tools/build-combinations.py render pairs.json --output-dir output/combinations/run --count 5
+    py -3 tools/build-combinations.py render pairs.json --output-dir tmp/combinations/run --count 5
 
 Input: {"title": "...", "pairs": [{"cards": [106, 59], "kind": "synergy",
-"idea": "Draft interaction, proposed wording and flavor."}]}
+"idea": "Draft interaction, proposed wording and flavor.",
+"summary": "One short sentence for the chat table."}]}
 `kind` is synergy (default) or counter. A bare list of pairs is also accepted.
-Python 3 and Node.js are required; rendering also needs Playwright, Pillow and
-Chrome. Markdown goes to stdout, PNG/WebP previews to --output-dir. No HTML.
+Python 3 and Node.js are required; rendering also needs Playwright and Chrome.
+The output directory contains index.html and full PNG previews. The HTML embeds
+its images for offline viewing. Stdout contains the link and a short text table.
 """
 
 import argparse
+import base64
 import html
 import json
 import re
@@ -115,6 +118,14 @@ def candidate_catalog(cards, include_excluded=False):
     return catalog
 
 
+def short_summary(text, limit=160):
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    cut = text.rfind(" ", 0, limit - 1)
+    return text[:cut if cut > 0 else limit - 1].rstrip() + "…"
+
+
 def validate_pairs(data, cards, expected_count=None):
     if isinstance(data, list):
         title, pairs = "Синергии и контрсвязки — черновик", data
@@ -160,20 +171,23 @@ def validate_pairs(data, cards, expected_count=None):
         idea = pair.get("idea")
         if not isinstance(idea, str) or not idea.strip():
             raise ValueError(f"{prefix}: 'idea' must be nonempty text")
+        summary = pair.get("summary", idea.strip().splitlines()[0])
+        if not isinstance(summary, str) or not summary.strip():
+            raise ValueError(f"{prefix}: 'summary' must be nonempty text when supplied")
         # The active card is always on the left for active + passive pairs.
         if card_kind(cards[ids[0]]) == "passive":
             ids = list(reversed(ids))
-        validated.append({"cards": ids, "kind": kind, "idea": idea.strip()})
+        validated.append({"cards": ids, "kind": kind, "idea": idea.strip(),
+                          "summary": short_summary(summary)})
     return title.strip(), validated
 
 
 def render_previews(cards, output_dir, root=ROOT):
     """Capture the existing app's full cards, including type icons and text."""
     try:
-        from PIL import Image
         from playwright.sync_api import Error as PlaywrightError, sync_playwright
     except ImportError as error:
-        raise ValueError("Preview rendering requires 'playwright', 'Pillow' and Google Chrome") from error
+        raise ValueError("Preview rendering requires 'playwright' and Google Chrome") from error
 
     previews = {}
     jquery = root / "tools" / "vendor" / "jquery-3.7.1.min.js"
@@ -202,11 +216,7 @@ def render_previews(cards, output_dir, root=ROOT):
                     .every(img => img.complete && img.naturalWidth > 0)""")
                 destination = output_dir / f"{cid}.png"
                 card.screenshot(path=str(destination), animations="disabled")
-                thumbnail = output_dir / f"{cid}.webp"
-                with Image.open(destination) as image:
-                    image.thumbnail((220, 352), Image.Resampling.LANCZOS)
-                    image.save(thumbnail, "WEBP", quality=90, method=6)
-                previews[cid] = {"full": destination, "thumbnail": thumbnail}
+                previews[cid] = destination
                 print(f"Preview #{cid}: {destination}", file=sys.stderr, flush=True)
         except PlaywrightError as error:
             raise ValueError(f"Could not render card previews: {error}") from error
@@ -223,23 +233,99 @@ def markdown_text(text):
     return text.replace("\r\n", "\n").replace("\r", "\n").replace("\n", "<br>")
 
 
-def build_markdown(title, pairs, cards, previews):
+def build_html(title, pairs, cards, previews):
+    """Self-contained review page; input text is always escaped."""
+    encoded = {cid: base64.b64encode(path.read_bytes()).decode("ascii")
+               for cid, path in previews.items()}
+
     def card_cell(cid):
         card = cards[cid]
-        name = markdown_text(card["title"])
-        full = previews[cid]["full"].resolve().as_posix()
-        thumbnail = previews[cid]["thumbnail"].resolve().as_posix()
+        name = html.escape(card["title"])
         draft = " · draft" if "draft" in card.get("tags", []) else ""
-        return f'**[{name} · #{cid}](<{full}>)**{draft}<br>![{name}](<{thumbnail}>)'
+        metadata = f'#{cid} · {card_kind(card).upper()} · ' + ", ".join(card["types"]) + draft
+        return (f'<td class="card-cell"><figure><figcaption><strong>{name}</strong>'
+                f'<span class="meta">{html.escape(metadata)}</span></figcaption>'
+                f'<img src="data:image/png;base64,{encoded[cid]}" alt="{name} — #{cid}" '
+                'width="280" loading="lazy"></figure></td>')
 
-    lines = [f"**{markdown_text(title)}**", "",
-             "Превью — текущие карты. Идеи — предложения для обсуждения и плейтеста.", "",
+    rows = []
+    for number, pair in enumerate(pairs, 1):
+        label = "Синергия" if pair["kind"] == "synergy" else "Контрсвязка"
+        paragraphs = [line.strip() for line in pair["idea"].splitlines() if line.strip()]
+        proposal = f'<p class="proposal">{html.escape(paragraphs[0])}</p>'
+        flavor = ''.join(f'<p class="flavor">{html.escape(line)}</p>' for line in paragraphs[1:])
+        left, right = pair["cards"]
+        rows.append(f'<tr id="pair-{number}">{card_cell(left)}{card_cell(right)}'
+                    f'<td class="idea-cell"><span class="badge {pair["kind"]}">{number}. {label}</span>'
+                    f'{proposal}{flavor}</td></tr>')
+
+    return f'''<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{html.escape(title)}</title>
+  <style>
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 28px auto; padding: 0 24px; max-width: 1360px; background: #fff;
+      color: #262626; font: 15px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; }}
+    h1 {{ margin: 0 0 8px; font-size: 28px; font-weight: 600; }}
+    .note {{ margin: 0 0 24px; max-width: 920px; color: #5c5c5c; }}
+    .table-wrap {{ overflow-x: auto; }}
+    table {{ width: 100%; min-width: 980px; border-collapse: collapse; table-layout: fixed; }}
+    col.card-col {{ width: 304px; }}
+    th, td {{ border: 1px solid #e0dcd3; padding: 18px; text-align: left; vertical-align: top; }}
+    th {{ background: #f5f3ee; font-weight: 600; }}
+    .card-cell {{ padding: 12px; text-align: center; background: #fafafa; }}
+    figure {{ margin: 0; }}
+    figcaption {{ margin-bottom: 12px; }}
+    figcaption strong {{ display: block; font-size: 16px; font-weight: 600; }}
+    .meta {{ display: block; margin-top: 3px; font-size: 12px; color: #666; }}
+    figure img {{ display: block; width: 280px; max-width: 100%; height: auto; margin: 0 auto; }}
+    .badge {{ display: inline-block; padding: 3px 9px; border-radius: 5px;
+      margin-bottom: 14px; font-size: 12px; font-weight: 600; }}
+    .synergy {{ background: #e6f1e8; color: #295c3a; }}
+    .counter {{ background: #f8e9e1; color: #8b4327; }}
+    .proposal {{ margin: 0; overflow-wrap: anywhere; }}
+    .flavor {{ margin: 16px 0 0; color: #5c5c5c; overflow-wrap: anywhere; }}
+    @media print {{
+      body {{ margin: 0; padding: 0; max-width: none; font-size: 11px; }}
+      .table-wrap {{ overflow: visible; }}
+      table {{ min-width: 0; }}
+      col.card-col {{ width: 27%; }}
+      th, td {{ padding: 8px; }}
+      tr {{ break-inside: avoid; }}
+      .badge {{ print-color-adjust: exact; }}
+    }}
+  </style>
+</head>
+<body>
+  <h1>{html.escape(title)}</h1>
+  <p class="note">{len(pairs)} пар. Превью показывают текущие карты.
+    Текст справа — черновые предложения для обсуждения и плейтеста.</p>
+  <div class="table-wrap"><table>
+    <colgroup><col class="card-col"><col class="card-col"><col></colgroup>
+    <thead><tr><th scope="col">Card 1</th><th scope="col">Card 2</th><th scope="col">Synergy Idea</th></tr></thead>
+    <tbody>{''.join(rows)}</tbody>
+  </table></div>
+</body>
+</html>
+'''
+
+
+def build_markdown(pairs, cards, report_path):
+    def card_name(cid):
+        card = cards[cid]
+        draft = " · draft" if "draft" in card.get("tags", []) else ""
+        return f'{markdown_text(card["title"])} #{cid}{draft}'
+
+    lines = [f'[Открыть подборку с превью](<{report_path.resolve().as_posix()}>)', "",
              "| Card 1 | Card 2 | Synergy Idea |", "|---|---|---|"]
     for number, pair in enumerate(pairs, 1):
         label = "Синергия" if pair["kind"] == "synergy" else "Контрсвязка"
         left, right = pair["cards"]
-        lines.append(f'| {card_cell(left)} | {card_cell(right)} | '
-                     f'**{number}. {label}**<br>{markdown_text(pair["idea"])} |')
+        lines.append(f'| {card_name(left)} | {card_name(right)} | '
+                     f'**{number}. {label}:** {markdown_text(pair["summary"])} |')
     return "\n".join(lines) + "\n"
 
 
@@ -255,9 +341,9 @@ def main():
     subparsers = parser.add_subparsers(dest="command", required=True)
     listing = subparsers.add_parser("list", help="List candidates from current js/cards.js as JSON")
     listing.add_argument("--all", action="store_true", help="Also show excluded cards with reasons")
-    rendering = subparsers.add_parser("render", help="Generate card images and print a Markdown table for chat")
+    rendering = subparsers.add_parser("render", help="Build temporary HTML with previews and print a text-only chat table")
     rendering.add_argument("input", type=Path, help="JSON file containing card ID pairs and draft ideas")
-    rendering.add_argument("--output-dir", type=Path, help="Preview directory (default: input stem + _previews)")
+    rendering.add_argument("--output-dir", type=Path, help="Report directory (default: input stem + _report)")
     rendering.add_argument("--count", type=positive_int, help="Require exactly N pair examples")
     args = parser.parse_args()
     try:
@@ -267,13 +353,18 @@ def main():
             return
         data = json.loads(args.input.read_text(encoding="utf-8-sig"))
         title, pairs = validate_pairs(data, cards, args.count)
-        preview_dir = (args.output_dir or args.input.with_name(args.input.stem + "_previews")).resolve()
+        output_dir = (args.output_dir or args.input.with_name(args.input.stem + "_report")).resolve()
+        report_path = output_dir / "index.html"
+        preview_dir = output_dir / "previews"
+        if report_path.exists():
+            raise ValueError(f"Output already exists: {report_path}. Choose a new output directory.")
         if preview_dir.exists() and (not preview_dir.is_dir() or any(preview_dir.iterdir())):
             raise ValueError(f"Output already exists: {preview_dir}. Choose a new output directory.")
         preview_dir.mkdir(parents=True, exist_ok=True)
         ids = dict.fromkeys(cid for pair in pairs for cid in pair["cards"])
         previews = render_previews(ids, preview_dir)
-        print(build_markdown(title, pairs, cards, previews))
+        report_path.write_text(build_html(title, pairs, cards, previews), encoding="utf-8")
+        print(build_markdown(pairs, cards, report_path))
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Error: {error}\n")
 
