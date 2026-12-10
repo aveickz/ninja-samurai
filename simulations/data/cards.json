@@ -1890,7 +1890,7 @@
       "draft",
       "toPrint"
     ],
-    "text": "TODO: finalize the wording.\n{Samurai} Your attacks with Katana, Wakizashi and Nodachi deal +1 wound.\n{Ninja} Your attacks with Kunai, Shuriken and Shuko deal +1 wound.",
+    "text": "{Samurai} Your attacks with Katana, Wakizashi and Nodachi deal +1 wound.\n{Ninja} Your attacks with Kunai, Shuriken and Shuko deal +1 wound.",
     "hp": null,
     "subtitle": null
   },

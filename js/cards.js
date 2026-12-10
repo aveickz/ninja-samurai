@@ -1256,8 +1256,8 @@ const CARDS = [
     group: "stance",
     icons: ["rolectx"],
     tags: ["draft", "toPrint"],
-    desc: "TODO: оформить описание.[NL]{Самурай} Ваши атаки Катаной, Вакидзаси и Нодати наносят +1 рану.[NL]{Ниндзя} Ваши атаки Кунаем, Сюрикеном и Сюко наносят +1 рану.",
-    enDesc: "TODO: finalize the wording.[NL]{Samurai} Your attacks with Katana, Wakizashi and Nodachi deal +1 wound.[NL]{Ninja} Your attacks with Kunai, Shuriken and Shuko deal +1 wound.",
+    desc: "{Самурай} Ваши атаки Катаной, Вакидзаси и Нодати наносят +1 рану.[NL]{Ниндзя} Ваши атаки Кунаем, Сюрикеном и Сюко наносят +1 рану.",
+    enDesc: "{Samurai} Your attacks with Katana, Wakizashi and Nodachi deal +1 wound.[NL]{Ninja} Your attacks with Kunai, Shuriken and Shuko deal +1 wound.",
     img: "cards/card_1167_voin_klana.png",
   },
   // ── МОДИФИКАТОРЫ (стр. 10–11) ─────────────────────────────────────
