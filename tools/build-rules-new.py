@@ -77,6 +77,7 @@ CH = {
  'interventions': dict(layout='fan', icons=[[('ic','intervention')]], cards=[124, 121]),   # веером, «Удар дракона» слева
  'auras':         dict(icons=[[('ic','aura')]],                        cards=[1209, 1206], fig=('banner-fig', 16, 2, 0, 10)),   # «Часовой» внутри, «Дымовая завеса» сверху; фигурка знамени тушью — в углу, чуть ниже последнего абзаца
  'conditional':   dict(layout='fan', icons=[[('ic','rolectx'),('ic','hpctx'),('ic','charges'),('ic','charctx')]], cards=[125, 3094, 112]),   # веером: фракция, здоровье, «Сапёр» — условие по имени (Иё)
+ 'characters':    dict(icons=[[('ic','character')]], cards={0: [145]}),   # подробности способностей и приёмы; на карте персонажа остаётся главное
  'order':         dict(icons=[],                                        cards=[]),
 }
 
@@ -101,7 +102,11 @@ PAGES = [
     ['traps', 'stances', 'effects'],   # ловушки, стойки, групповые действия
     ['poison', 'auras'],                   # яд и ауры — фигурки на столе
     ['interventions', 'order'],            # вмешательства и порядок расчёта — о чужом ходе
-    ['conditional', 'players'],            # условия коротко; неравные команды — редкость, в самый конец
+    ['conditional'],                       # общие условия — перед пояснениями к персонажам
+    [('characters', 0, 6)],                 # Манасэ: лечение, состояния здоровья, обмен и перенос
+    [('characters', 6, 15)],                # Манасэ: команда; Усивака, Таранага, Сайго
+    [('characters', 15, None)],             # Хандзо, Норио, Иё, Така, Минамото
+    ['players'],                           # неравные команды — редкость, в самый конец
     ['__end__'],                    # «Конец» — задняя обложка, одна по центру
 ]
 
@@ -366,7 +371,7 @@ def build(lang):
     t = L[lang]
     src = open(t['src'], encoding='utf-8').read()
     chapters = {cid: (mark, title, body) for cid, mark, title, body in sec_re.findall(src)}
-    assert len(chapters) == 17, (lang, len(chapters))
+    assert len(chapters) == 18, (lang, len(chapters))
     # глава «Стол во время партии» собирается из table_fig: h4 там становится заголовком главы
     tsec = table_fig.section(lang)
     ttitle = re.search(r'<h4>([^<]*)</h4>', tsec).group(1)

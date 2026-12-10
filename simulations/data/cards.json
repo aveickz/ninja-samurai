@@ -3964,8 +3964,10 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
-    "text": "Your healing cures poison and goes 1 life above the limit; for cards and markers the limit is unchanged. Whenever a teammate heals, draw a card, however much was restored.\n{After your death} allies restore 1 life and are cured of poison.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.\n{After your death} allies restore 1 life and are cured of poison.",
     "hp": 5,
     "subtitle": null
   },
