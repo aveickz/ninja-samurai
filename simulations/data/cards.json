@@ -3808,7 +3808,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "You swap your entire hand, face down, with the chosen living player.",
     "hp": null,
     "subtitle": null
@@ -3857,7 +3859,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Draw a card for every wound you take. Death's door for you: 1 or 2 life.\n{After your death} enemies take 1 wound.",
     "hp": 5,
     "subtitle": null
@@ -3872,7 +3876,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "In the draw phase, +1 card. When robbed, stunned or hit by a group action, you give a card of your choice. You may play an Aura in front of any player.\n{After your death} pass your Aura to a living ally.",
     "hp": 5,
     "subtitle": null
@@ -3919,7 +3925,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Instead of an attack attempt, draw 2 cards or restore 1 life to anyone. Once per turn, you may move any Effect on the table. A {Polearm} may block an attack as an Intervention.\n{After your death} each ally may remove an Effect from themselves.",
     "hp": 5,
     "subtitle": null
@@ -3934,7 +3942,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Once per turn, move your Trap to an ally without one, or swap any two Traps on the table unseen. Your Trap triggers on thrown attacks too. In the draw phase, +1 card per Trap on the table (up to 3).\n{After your death} enemy Traps are revealed.",
     "hp": 5,
     "subtitle": null
@@ -3949,7 +3959,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Once per turn: take a card of a player's choice from them, or give them one of yours. Once per turn: discard 2 cards to draw 3.\n{After your death} you may give allies a card each, face down.",
     "hp": 5,
     "subtitle": null
@@ -4218,19 +4230,17 @@
     "id": 1213,
     "name": "Yokai's Slumber",
     "types": [
-      "aura",
       "intervention"
     ],
-    "group": "aura",
+    "group": "intervention",
     "qty": 1,
-    "icons": [
-      "intervention"
-    ],
+    "icons": [],
     "icons_or": null,
     "tags": [
-      "draft"
+      "draft",
+      "toPrint"
     ],
-    "text": "May be played in front of you at any moment. The {Bearer}'s hand lies face up in front of them. {Allies} may play these cards as their own.",
+    "text": "Cancel a chosen Intervention: discard it without effect.",
     "hp": null,
     "subtitle": null
   }
