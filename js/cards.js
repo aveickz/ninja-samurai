@@ -241,9 +241,9 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity1", "dmg1"],
-    tags: ["draft"],
-    desc: "Атакуемый игрок скидывает случайную карту в случае успешной атаки. TODO: полный близнец Явары #19 — развести или убрать (в черновике с 18.09.2026).",
-    enDesc: "On a successful attack, the target discards a random card. TODO: exact twin of Yawara #19 — differentiate or remove (draft since 18.09.2026).",
+    tags: ["draft", "toPrint"],
+    desc: "Атакуемый игрок скидывает случайную карту в случае успешной атаки.",
+    enDesc: "On a successful attack, the target discards a random card.",
     img: "cards/card_10_tonfa.png"
   },
   {
@@ -385,9 +385,9 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity1", "dmg1"],
-    tags: ["draft"],
-    desc: "Атакуемый игрок скидывает случайную карту в случае успешной атаки. TODO: полный близнец Тонфы #10 — развести или убрать (в черновике с 18.09.2026).",
-    enDesc: "On a successful attack, the target discards a random card. TODO: exact twin of Tonfa #10 — differentiate or remove (draft since 18.09.2026).",
+    tags: ["trash", "toPrint"],
+    desc: "Атакуемый игрок скидывает случайную карту в случае успешной атаки.",
+    enDesc: "On a successful attack, the target discards a random card.",
     img: "cards/card_23_yavara.png"
   },
   {
@@ -755,10 +755,10 @@ const CARDS = [
     types: ["weapon"],
     qty: 1,
     group: "weapon",
-    icons: ["complexity1", "dmg0"],
-    tags: [],
-    desc: "TODO: это не оружие. Сила атаки 0 — ударить им нельзя вообще. Задумано, что жезл распоряжается: задаёт, кто берёт карты или ходит следующим. Решить, остаётся ли карта в группе оружия или уезжает в действия.",
-    enDesc: "TODO: this is not a weapon. Attack power 0 — it cannot strike at all. The intent is that the baton commands: it decides who draws cards or who acts next. Decide whether the card stays in the weapon group or moves to actions.",
+    icons: ["complexity_none", "dmg0"],
+    tags: ["toPrint"],
+    desc: "Потратьте одну свою попытку атаки: выбранный {союзник} немедленно атакует оружием со своей руки вне своего хода.[NL]Атакующим считается союзник. Модификаторы к Сайхаю не применяются.",
+    enDesc: "Spend one of your attack attempts: a chosen {ally} immediately makes a weapon attack from their own hand, outside their turn.[NL]The ally is the attacker. Modifiers do not apply to Saihai.",
     img: "cards/card_321_saihai.png"
   },
   {

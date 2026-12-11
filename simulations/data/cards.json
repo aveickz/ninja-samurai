@@ -344,9 +344,10 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft"
+      "draft",
+      "toPrint"
     ],
-    "text": "On a successful attack, the target discards a random card. TODO: exact twin of Yawara #19 — differentiate or remove (draft since 18.09.2026).",
+    "text": "On a successful attack, the target discards a random card.",
     "hp": null,
     "subtitle": null
   },
@@ -568,9 +569,10 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft"
+      "trash",
+      "toPrint"
     ],
-    "text": "On a successful attack, the target discards a random card. TODO: exact twin of Tonfa #10 — differentiate or remove (draft since 18.09.2026).",
+    "text": "On a successful attack, the target discards a random card.",
     "hp": null,
     "subtitle": null
   },
@@ -1175,12 +1177,14 @@
     "group": "weapon",
     "qty": 1,
     "icons": [
-      "complexity1",
+      "complexity_none",
       "dmg0"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "TODO: this is not a weapon. Attack power 0 — it cannot strike at all. The intent is that the baton commands: it decides who draws cards or who acts next. Decide whether the card stays in the weapon group or moves to actions.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Spend one of your attack attempts: a chosen {ally} immediately makes a weapon attack from their own hand, outside their turn.\nThe ally is the attacker. Modifiers do not apply to Saihai.",
     "hp": null,
     "subtitle": null
   },

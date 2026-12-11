@@ -191,6 +191,20 @@ class SimTestCase(unittest.TestCase):
         with self.assertRaises(sim.ValidationError):
             sim.validate_plan(CDB, state, 0, plan2)
 
+    def test_saihai_cannot_be_used_as_a_direct_attack(self):
+        state = self.load(self.new_game(seed=4))
+        weapon = self.give(state, 0, 321)
+        modifier = self.give(state, 0, cr.HACHIMAKI_MODIFIER_ID)
+        for attached_modifier in (None, modifier):
+            with self.subTest(modifier=attached_modifier):
+                attack = {"do": "attack", "mode": "main", "card": weapon, "target": 1}
+                if attached_modifier:
+                    attack["modifier"] = attached_modifier
+                with self.assertRaisesRegex(sim.ValidationError, "no direct attack"):
+                    sim.validate_plan(CDB, state, 0, {"steps": [attack]})
+                with self.assertRaisesRegex(sim.ValidationError, "no direct attack"):
+                    sim.compute_baseline(CDB, state, 0, 1, weapon, "main", attached_modifier)
+
     def test_validate_rejects_third_attack(self):
         gid = self.new_game(seed=4)
         state = self.load(gid)

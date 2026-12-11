@@ -521,6 +521,8 @@ def compute_baseline(cdb, state, attacker_seat, target_seat, weapon_uid, mode, m
     instant_kill = modifier_id == cr.SHOGUN_WRATH_MODIFIER_ID
 
     icons = weapon["icons_or"] if mode == "or" else weapon["icons"]
+    if "complexity_none" in (icons or []):
+        raise ValidationError("Weapon has no direct attack; resolve its card effect instead")
     icon_complexity = None
     dmg = 0
     thrown = False
@@ -1675,6 +1677,9 @@ def _validate_step(cdb, state, sim, i, step, errors):
             icons = c["icons_or"] if mode == "or" else c["icons"]
             if mode == "or" and not c.get("icons_or"):
                 errors.append(f"step {i}: weapon {uid} has no 'or' mode")
+                return
+            if "complexity_none" in (icons or []):
+                errors.append(f"step {i}: weapon {uid} has no direct attack; resolve its card effect instead")
                 return
             if c["id"] in cr.WEAPON_REQUIRES_MODIFIER and not step.get("modifier"):
                 errors.append(f"step {i}: {uid} fires only together with a Modifier")
