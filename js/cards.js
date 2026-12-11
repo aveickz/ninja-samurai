@@ -174,7 +174,7 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity2", "dmg1", "rolectx"],
-    tags: [],
+    tags: ["toPrint"],
     desc: "В стойке {ассасина} наносит на одну рану больше.[NL]От удара {ниндзи} нельзя защититься, и он игнорирует ловушки.",
     enDesc: "In the {Assassin} stance, deals 1 extra wound.[NL]A {Ninja}'s strike cannot be defended and ignores Traps.",
     img: "cards/card_5_kinzhal_predatelya.png"
