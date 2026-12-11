@@ -65,6 +65,7 @@ CH = {
  'turn':          dict(layout={0: 'fan', 2: 'fan'}, icons=[],
                        cards={0: [109, 84], 2: ['back', 'back']}),   # у хода — действие «Саке» и групповое «Чайная церемония» сверху; у «Набора карт» — две рубашки
  'death':         dict(icons=[],                                        cards=[]),
+ 'timed-mode':    dict(icons=[],                                        cards=[]),
  'players':       dict(icons=[],                                        cards=[]),
  'weapons':       dict(layout={0: 'stack', 10: 'fan'}, icons=[[('ic','weapon'),('ic','modifier')]],
                        cards={0: [1, 32, 29], 10: [70, 64]}),   # меч, сюрикен и яри с двумя режимами; у подраздела «Модификатор» — два модификатора
@@ -106,7 +107,7 @@ PAGES = [
     [('characters', 0, 6)],                 # Манасэ: лечение, состояния здоровья, обмен и перенос
     [('characters', 6, 15)],                # Манасэ: команда; Усивака, Таранага, Сайго
     [('characters', 15, None)],             # Хандзо, Норио, Иё, Така, Минамото
-    ['players'],                           # неравные команды — редкость, в самый конец
+    ['timed-mode', 'players'],             # необязательные режимы — в самый конец
     ['__end__'],                    # «Конец» — задняя обложка, одна по центру
 ]
 
@@ -279,7 +280,7 @@ SCRIPT = '''<script>
   })();
 </script>'''
 
-sec_re = re.compile(r'<section class="chapter" id="(\w+)">\s*<h2 class="chapter-title" data-mark="([^"]+)">([^<]+)</h2>(.*?)</section>', re.S)
+sec_re = re.compile(r'<section class="chapter" id="([\w-]+)">\s*<h2 class="chapter-title" data-mark="([^"]+)">([^<]+)</h2>(.*?)</section>', re.S)
 
 
 def chapter_html(lang, cid, mark, title, body, a=0, b=None):
@@ -371,7 +372,7 @@ def build(lang):
     t = L[lang]
     src = open(t['src'], encoding='utf-8').read()
     chapters = {cid: (mark, title, body) for cid, mark, title, body in sec_re.findall(src)}
-    assert len(chapters) == 18, (lang, len(chapters))
+    assert len(chapters) == 19, (lang, len(chapters))
     # глава «Стол во время партии» собирается из table_fig: h4 там становится заголовком главы
     tsec = table_fig.section(lang)
     ttitle = re.search(r'<h4>([^<]*)</h4>', tsec).group(1)
