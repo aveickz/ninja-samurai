@@ -189,8 +189,8 @@ const CARDS = [
     icons: ["complexity1", "dmg2", "poison", "charctx"],
     iconsOr: ["ranged", "dmg1", "poison"],
     tags: ["poison", "toPrint"],
-    desc: "Атаковать им могут только женские персонажи.[NL]Любимое оружие {Манасэ}.",
-    enDesc: "Only female characters can attack with it.[NL]Favourite weapon of {Manase}.",
+    desc: "Атаковать им могут только {женские} персонажи.[NL]Любимое оружие {Манасэ}.",
+    enDesc: "Only {female} characters can attack with it.[NL]Favourite weapon of {Manase}.",
     img: "cards/card_20_boevoy_veer_yad.png"
   },
   {
@@ -400,8 +400,8 @@ const CARDS = [
     icons: ["ranged", "dmg1", "poison", "charctx"],
     iconsOr: ["complexity1", "dmg2", "poison"],
     tags: ["poison", "toPrint", "trash"],
-    desc: "Атаковать им могут только женские персонажи.",
-    enDesc: "Only female characters can attack with it.",
+    desc: "Атаковать им могут только {женские} персонажи.",
+    enDesc: "Only {female} characters can attack with it.",
     img: "cards/card_20_boevoy_veer_yad.png"
   },
   {
@@ -463,10 +463,10 @@ const CARDS = [
     types: ["weapon"],
     qty: 2,
     group: "weapon",
-    icons: ["complexity2", "dmg3"],
-    tags: [],
-    desc: "",
-    enDesc: "",
+    icons: ["complexity2", "dmg3", "charctx"],
+    tags: ["toPrint"],
+    desc: "Атаковать им могут только {мужские} персонажи.",
+    enDesc: "Only {male} characters can attack with it.",
     img: "cards/card_25_nodati.png"
   },
   {
@@ -768,10 +768,10 @@ const CARDS = [
     types: ["weapon"],
     qty: 1,
     group: "weapon",
-    icons: ["complexity1", "dmg3"],
+    icons: ["complexity1", "dmg3", "charctx"],
     tags: ["draft", "toPrint"],
-    desc: "Бьёт только первой попыткой атаки за ход.",
-    enDesc: "Strikes only as your first attack of the turn.",
+    desc: "Атаковать им могут только {мужские} персонажи.[NL]Бьёт только первой попыткой атаки за ход.",
+    enDesc: "Only {male} characters can attack with it.[NL]Strikes only as your first attack of the turn.",
     img: "cards/card_322_otsuchi.png"
   },
   {
@@ -822,8 +822,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg1", "poison", "charctx"],
     tags: ["poison", "draft", "toPrint"],
-    desc: "Атаковать им могут только женские персонажи.[NL]В случае успешной атаки по уже отравленному вы берёте карту из колоды.[NL]Любимое оружие {Минамото}.",
-    enDesc: "Only female characters can attack with it.[NL]On a successful attack against an already poisoned player, you draw a card.[NL]Favourite weapon of {Minamoto}.",
+    desc: "Атаковать им могут только {женские} персонажи.[NL]В случае успешной атаки по уже отравленному вы берёте карту из колоды.[NL]Любимое оружие {Минамото}.",
+    enDesc: "Only {female} characters can attack with it.[NL]On a successful attack against an already poisoned player, you draw a card.[NL]Favourite weapon of {Minamoto}.",
     img: "cards/card_326_kanzashi.png"
   },
   {

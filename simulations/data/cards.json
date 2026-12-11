@@ -261,7 +261,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "Only female characters can attack with it.\nFavourite weapon of {Manase}.",
+    "text": "Only {female} characters can attack with it.\nFavourite weapon of {Manase}.",
     "hp": null,
     "subtitle": null
   },
@@ -600,7 +600,7 @@
       "toPrint",
       "trash"
     ],
-    "text": "Only female characters can attack with it.",
+    "text": "Only {female} characters can attack with it.",
     "hp": null,
     "subtitle": null
   },
@@ -693,11 +693,14 @@
     "qty": 2,
     "icons": [
       "complexity2",
-      "dmg3"
+      "dmg3",
+      "charctx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Only {male} characters can attack with it.",
     "hp": null,
     "subtitle": null
   },
@@ -1198,14 +1201,15 @@
     "qty": 1,
     "icons": [
       "complexity1",
-      "dmg3"
+      "dmg3",
+      "charctx"
     ],
     "icons_or": null,
     "tags": [
       "draft",
       "toPrint"
     ],
-    "text": "Strikes only as your first attack of the turn.",
+    "text": "Only {male} characters can attack with it.\nStrikes only as your first attack of the turn.",
     "hp": null,
     "subtitle": null
   },
@@ -1293,7 +1297,7 @@
       "draft",
       "toPrint"
     ],
-    "text": "Only female characters can attack with it.\nOn a successful attack against an already poisoned player, you draw a card.\nFavourite weapon of {Minamoto}.",
+    "text": "Only {female} characters can attack with it.\nOn a successful attack against an already poisoned player, you draw a card.\nFavourite weapon of {Minamoto}.",
     "hp": null,
     "subtitle": null
   },
