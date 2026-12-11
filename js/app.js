@@ -469,6 +469,13 @@ $(function () {
 
     $wrap.css('top', topPct.toFixed(3) + '%');
 
+    // У оптически выровненного оружия центр свободного поля поднимается
+    // на половину высоты, которую длинный текст забрал выше обычных 82%.
+    // Проценты от высоты арта сохраняют поправку при масштабировании карты;
+    // остальные арты эту CSS-переменную не используют.
+    $card[0].style.setProperty('--art-label-offset',
+      ((topPct - 82) * cardH / (2 * artH)).toFixed(3) + '%');
+
     var $iconsOr = $card.find('.card-icons-or');
     if ($iconsOr.length) {
       $iconsOr.css('bottom', (100 - topPct).toFixed(3) + '%');

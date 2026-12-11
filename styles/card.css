@@ -102,6 +102,30 @@
   z-index: 2;
 }
 
+/* Оптическая центровка оружия с прозрачными полями в PNG.
+   transform меняет только рисунок: исходный бокс арта сохраняет позицию
+   плашки описания в positionDescWrap, в том числе при печати.
+   --art-label-offset поднимает центр вслед за высокой плашкой текста. */
+.card-item[data-card-id="2"] .card-art { /* Сюко */
+  transform: translate(2%, calc(-6% + var(--art-label-offset, 0px))) scale(0.88);
+}
+
+.card-item[data-card-id="11"] .card-art { /* Кама */
+  transform: translate(5%, 3%) scale(1.25);
+}
+
+.card-item[data-card-id="14"] .card-art { /* Нунчаки */
+  transform: translate(0, calc(-8% + var(--art-label-offset, 0px))) scale(0.84);
+}
+
+.card-item[data-card-id="3"] .card-art { /* Канабо */
+  transform: translate(-1%, calc(0.5% + var(--art-label-offset, 0px))) scale(0.82);
+}
+
+.card-item[data-card-id="15"] .card-art { /* Танто */
+  transform: translate(1.5%, -1%) scale(1.45);
+}
+
 /* hover управляется через .card-item:hover .card-art */
 
 /* Слой 2: иконки — вертикальный стек в левом верхнем углу зоны арта */

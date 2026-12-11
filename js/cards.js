@@ -135,7 +135,7 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity1", "dmg1", "charctx"],
-    tags: [],
+    tags: ["toPrint"],
     desc: "Любимое оружие {Усивака}.",
     enDesc: "Favourite weapon of {Ushiwaka}.",
     img: "cards/card_1_syuko.png"
