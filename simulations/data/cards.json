@@ -3875,7 +3875,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.\n{After your death} allies restore 1 life and are cured of poison.",
+    "text": "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.\n{After your death} all living allies fully heal and are cured of poison.",
     "hp": 5,
     "subtitle": null
   },

@@ -2734,8 +2734,8 @@ const CARDS = [
     group: "character",
     icons: [],
     tags: ["toPrint"],
-    desc: "Ваше лечение снимает яд и может дать 1 жизнь сверх максимума. Когда кто-то в команде лечится, берите карту.[NL]{После вашей смерти} союзники восстанавливают 1 жетон и исцеляются от яда.",
-    enDesc: "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.[NL]{After your death} allies restore 1 life and are cured of poison.",
+    desc: "Ваше лечение снимает яд и может дать 1 жизнь сверх максимума. Когда кто-то в команде лечится, берите карту.[NL]{После вашей смерти} все живые союзники полностью восстанавливают здоровье и исцеляются от яда.",
+    enDesc: "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.[NL]{After your death} all living allies fully heal and are cured of poison.",
     img: "cards/card_145_manase.png"
   },
   {
