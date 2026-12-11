@@ -173,7 +173,9 @@
       "charctx"
     ],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Favourite weapon of {Ushiwaka}.",
     "hp": null,
     "subtitle": null
@@ -233,7 +235,9 @@
       "rolectx"
     ],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "In the {Assassin} stance, deals 1 extra wound.\nA {Ninja}'s strike cannot be defended and ignores Traps.",
     "hp": null,
     "subtitle": null
@@ -294,7 +298,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 2,
+    "qty": 3,
     "icons": [
       "complexity1",
       "dmg2",
@@ -1200,7 +1204,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "ranged",
       "dmg1",
@@ -1769,7 +1773,7 @@
       "draft",
       "toPrint"
     ],
-    "text": "{Samurai} Your attacks with Katana, Wakizashi and Nodachi deal +1 wound.\n{Ninja} Your attacks with Kunai, Shuriken and Shuko deal +1 wound.",
+    "text": "Attacks with clan weapons are more effective.\n{Samurai} Katana and Wakizashi: +1 wound.\n{Ninja} Kunai and Shuriken: +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -3139,7 +3143,9 @@
       "charctx"
     ],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Play this card and draw a new card for every life you spend (never your last, no more than three). {Ushiwaka} may play it at any moment, even on another player's turn.",
     "hp": null,
     "subtitle": null
@@ -4090,7 +4096,9 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "Once per turn any {ally} may swap cards face down with a comrade, by mutual consent.",
     "hp": null,
     "subtitle": null
