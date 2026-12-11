@@ -126,6 +126,18 @@
   transform: translate(1.5%, -1%) scale(1.45);
 }
 
+.card-item[data-card-id="324"] .card-art { /* Кодати */
+  transform: translate(-2%, calc(-0.5% + var(--art-label-offset, 0px))) scale(0.86);
+}
+
+.card-item[data-card-id="325"] .card-art { /* Кабурая */
+  transform: translate(2%, calc(-8% + var(--art-label-offset, 0px))) scale(0.65);
+}
+
+.card-item[data-card-id="326"] .card-art { /* Кансаси */
+  transform: translate(-2.5%, calc(1.5% + var(--art-label-offset, 0px))) scale(0.92);
+}
+
 /* hover управляется через .card-item:hover .card-art */
 
 /* Слой 2: иконки — вертикальный стек в левом верхнем углу зоны арта */
