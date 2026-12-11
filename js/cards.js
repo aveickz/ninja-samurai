@@ -1016,10 +1016,10 @@ const CARDS = [
     types: ["defense"],
     qty: 1,
     group: "defense",
-    icons: [],
+    icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Только от метательной атаки: она не проходит и летит обратно в атакующего с базовой силой оружия. Атакующий может защититься от рикошета.",
-    enDesc: "Thrown attacks only: the attack fails and flies back at the attacker at the weapon's base power. The attacker may defend against the ricochet.",
+    desc: "Только от метательной атаки: она не проходит и летит обратно в атакующего с базовой силой оружия. От рикошета можно защититься.[NL]{Хандзо} может направить рикошет в любого живого врага вместо атакующего.",
+    enDesc: "Thrown attacks only: the attack fails and flies back at the attacker at the weapon's base power. The target may defend against the ricochet.[NL]{Hanzo} may redirect the ricochet to any living enemy instead of the attacker.",
     img: "cards/card_44_rikoshet.png"
   },
   {

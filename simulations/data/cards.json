@@ -1534,12 +1534,14 @@
     ],
     "group": "defense",
     "qty": 1,
-    "icons": [],
+    "icons": [
+      "charctx"
+    ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Thrown attacks only: the attack fails and flies back at the attacker at the weapon's base power. The attacker may defend against the ricochet.",
+    "text": "Thrown attacks only: the attack fails and flies back at the attacker at the weapon's base power. The target may defend against the ricochet.\n{Hanzo} may redirect the ricochet to any living enemy instead of the attacker.",
     "hp": null,
     "subtitle": null
   },
