@@ -577,57 +577,6 @@
     "subtitle": null
   },
   {
-    "id": 20,
-    "name": "War Fan",
-    "types": [
-      "weapon"
-    ],
-    "group": "weapon",
-    "qty": 2,
-    "icons": [
-      "ranged",
-      "dmg1",
-      "poison",
-      "charctx"
-    ],
-    "icons_or": [
-      "complexity1",
-      "dmg2",
-      "poison"
-    ],
-    "tags": [
-      "poison",
-      "toPrint",
-      "trash"
-    ],
-    "text": "Only {female} characters can attack with it.",
-    "hp": null,
-    "subtitle": null
-  },
-  {
-    "id": 21,
-    "name": "Sai",
-    "types": [
-      "weapon"
-    ],
-    "group": "weapon",
-    "qty": 2,
-    "icons": [
-      "ranged",
-      "dmg1",
-      "poison"
-    ],
-    "icons_or": null,
-    "tags": [
-      "poison",
-      "toPrint",
-      "trash"
-    ],
-    "text": "",
-    "hp": null,
-    "subtitle": null
-  },
-  {
     "id": 22,
     "name": "Jutte",
     "types": [
@@ -813,33 +762,6 @@
     "subtitle": null
   },
   {
-    "id": 31,
-    "name": "Yari",
-    "types": [
-      "weapon"
-    ],
-    "group": "weapon",
-    "qty": 2,
-    "icons": [
-      "complexity2",
-      "dmg1",
-      "poison"
-    ],
-    "icons_or": [
-      "ranged",
-      "dmg1",
-      "poison"
-    ],
-    "tags": [
-      "poison",
-      "toPrint",
-      "trash"
-    ],
-    "text": "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
-    "hp": null,
-    "subtitle": null
-  },
-  {
     "id": 32,
     "name": "Shuriken",
     "types": [
@@ -930,29 +852,6 @@
     "subtitle": null
   },
   {
-    "id": 34,
-    "name": "Shuriken",
-    "types": [
-      "weapon"
-    ],
-    "group": "weapon",
-    "qty": 1,
-    "icons": [
-      "ranged",
-      "dmg1",
-      "poison"
-    ],
-    "icons_or": null,
-    "tags": [
-      "poison",
-      "toPrint",
-      "trash"
-    ],
-    "text": "{With a Trap in play} deals one wound more.",
-    "hp": null,
-    "subtitle": null
-  },
-  {
     "id": 331,
     "name": "Shuriken",
     "types": [
@@ -1019,29 +918,6 @@
     "subtitle": null
   },
   {
-    "id": 37,
-    "name": "Daikyu",
-    "types": [
-      "weapon"
-    ],
-    "group": "weapon",
-    "qty": 2,
-    "icons": [
-      "ranged",
-      "dmg2",
-      "poison"
-    ],
-    "icons_or": null,
-    "tags": [
-      "poison",
-      "toPrint",
-      "trash"
-    ],
-    "text": "In the {Archer} stance, deals 1 extra wound.",
-    "hp": null,
-    "subtitle": null
-  },
-  {
     "id": 38,
     "name": "Makibishi",
     "types": [
@@ -1083,33 +959,6 @@
       "poison"
     ],
     "text": "This attack ignores Traps and Defense, and you draw a card.\n{Minamoto} deals two wounds with it.",
-    "hp": null,
-    "subtitle": null
-  },
-  {
-    "id": 40,
-    "name": "Kunai",
-    "types": [
-      "weapon"
-    ],
-    "group": "weapon",
-    "qty": 2,
-    "icons": [
-      "ranged",
-      "dmg1",
-      "poison"
-    ],
-    "icons_or": [
-      "complexity1",
-      "dmg2",
-      "poison"
-    ],
-    "tags": [
-      "poison",
-      "toPrint",
-      "trash"
-    ],
-    "text": "",
     "hp": null,
     "subtitle": null
   },

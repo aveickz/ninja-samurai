@@ -391,33 +391,6 @@ const CARDS = [
     img: "cards/card_23_yavara.png"
   },
   {
-    id: 20,
-    title: "Боевой веер",
-    enTitle: "War Fan",
-    types: ["weapon"],
-    qty: 2,
-    group: "weapon",
-    icons: ["ranged", "dmg1", "poison", "charctx"],
-    iconsOr: ["complexity1", "dmg2", "poison"],
-    tags: ["poison", "toPrint", "trash"],
-    desc: "Атаковать им могут только {женские} персонажи.",
-    enDesc: "Only {female} characters can attack with it.",
-    img: "cards/card_20_boevoy_veer_yad.png"
-  },
-  {
-    id: 21,
-    title: "Сай",
-    enTitle: "Sai",
-    types: ["weapon"],
-    qty: 2,
-    group: "weapon",
-    icons: ["ranged", "dmg1", "poison"],
-    tags: ["poison", "toPrint", "trash"],
-    desc: "",
-    enDesc: "",
-    img: "cards/card_21_say_yad.png"
-  },
-  {
     id: 22,
     title: "Дзюттэ",
     enTitle: "Jutte",
@@ -536,20 +509,6 @@ const CARDS = [
     img: "cards/card_30_kamayari.png"
   },
   {
-    id: 31,
-    title: "Яри",
-    enTitle: "Yari",
-    types: ["weapon"],
-    qty: 2,
-    group: "weapon",
-    icons: ["complexity2", "dmg1", "poison"],
-    iconsOr: ["ranged", "dmg1", "poison"],
-    tags: ["poison", "toPrint", "trash"],
-    desc: "{Древковое} В стойке {всадника} наносит на одну рану больше.",
-    enDesc: "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
-    img: "cards/card_31_yari_yad.png"
-  },
-  {
     id: 32,
     title: "Сюрикен",
     enTitle: "Shuriken",
@@ -604,19 +563,6 @@ const CARDS = [
     img: "cards/card_teppo_umi.png"
   },
   {
-    id: 34,
-    title: "Сюрикен",
-    enTitle: "Shuriken",
-    types: ["weapon"],
-    qty: 1,
-    group: "weapon",
-    icons: ["ranged", "dmg1", "poison"],
-    tags: ["poison", "toPrint", "trash"],
-    desc: "{При наличии ловушки} наносит на одну рану больше.",
-    enDesc: "{With a Trap in play} deals one wound more.",
-    img: "cards/card_34_syuriken_dzyumondzi.png"
-  },
-  {
     id: 331,
     title: "Сюрикен",
     enTitle: "Shuriken",
@@ -657,19 +603,6 @@ const CARDS = [
     img: "cards/card_37_bumerang.png"
   },
   {
-    id: 37,
-    title: "Дайкю",
-    enTitle: "Daikyu",
-    types: ["weapon"],
-    qty: 2,
-    group: "weapon",
-    icons: ["ranged", "dmg2", "poison"],
-    tags: ["poison", "toPrint", "trash"],
-    desc: "В стойке {лучника} наносит на одну рану больше.",
-    enDesc: "In the {Archer} stance, deals 1 extra wound.",
-    img: "cards/card_37_dayku_yad.png"
-  },
-  {
     id: 38,
     title: "Макибиши",
     enTitle: "Makibishi",
@@ -694,20 +627,6 @@ const CARDS = [
     desc: "Атака игнорирует ловушки и защиту, и вы берёте карту из колоды.[NL]{Минамото} наносит им две раны.",
     enDesc: "This attack ignores Traps and Defense, and you draw a card.[NL]{Minamoto} deals two wounds with it.",
     img: "cards/card_39_drotik_s_yadom.png"
-  },
-  {
-    id: 40,
-    title: "Кунай",
-    enTitle: "Kunai",
-    types: ["weapon"],
-    qty: 2,
-    group: "weapon",
-    icons: ["ranged", "dmg1", "poison"],
-    iconsOr: ["complexity1", "dmg2", "poison"],
-    tags: ["poison", "toPrint", "trash"],
-    desc: "",
-    enDesc: "",
-    img: "cards/card_40_kunay_yad.png"
   },
   {
     id: 318,
