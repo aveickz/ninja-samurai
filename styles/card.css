@@ -122,6 +122,10 @@
   transform: translate(-1%, calc(0.5% + var(--art-label-offset, 0px))) scale(0.82);
 }
 
+.card-item[data-card-id="9"] .card-art { /* Шипастый щит */
+  transform: translate(5%, var(--art-label-offset, 0px));
+}
+
 .card-item[data-card-id="15"] .card-art { /* Танто */
   transform: translate(1.5%, -1%) scale(1.45);
 }
