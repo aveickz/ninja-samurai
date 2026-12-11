@@ -2912,10 +2912,10 @@ const CARDS = [
     qty: 1,
     group: "aura",
     icons: [],
-    tags: [],
+    tags: ["toPrint"],
     desc: "Раз в свой ход любой {союзник} может обменяться с соратником в закрытую по согласию картами.",
     enDesc: "Once per turn any {ally} may swap cards face down with a comrade, by mutual consent.",
-    img: "cards/card_discreete_deal.png"
+    img: "cards/card_1211_podpolnaya_set.png"
   },
   {
     id: 1212,
