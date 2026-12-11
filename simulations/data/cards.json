@@ -2186,7 +2186,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Fully restore your life and clear every Effect and Poison from yourself; each other living player gains 1 life. -OR- Every living player gains 2 life and clears Poison.",
+    "text": "Every living player restores 1 life. -OR- Every living player clears Poison.",
     "hp": null,
     "subtitle": null
   },
