@@ -1778,10 +1778,10 @@ const CARDS = [
     types: ["effect"],
     qty: 1,
     group: "effect",
-    icons: ["charctx"],
+    icons: ["poison", "charctx"],
     tags: ["toPrint"],
-    desc: "Каждое лечение по игроку снижается на единицу. Также все негативные эффекты от отравления удваиваются. Пока вы отравлены, вы не можете пользоваться бонусами стойки.[NL]На {Минамото} не действует.",
-    enDesc: "Every point of healing on this player is reduced by 1, and every penalty from Poison is doubled. While you are Poisoned, you cannot use Stance bonuses.[NL]Has no effect on {Minamoto}.",
+    desc: "При наложении вы отравляетесь. Яд в конце вашего хода отнимает 3 жизни вместо 2. Каждое лечение восстанавливает вам на 1 жизнь меньше (минимум 0). Отравленные атаки по вам наносят дополнительно 1 рану.[NL]На {Минамото} не действует.",
+    enDesc: "When this effect is placed on you, you become Poisoned. At the end of your turn, Poison costs you 3 lives instead of 2. Each healing effect restores 1 fewer life (minimum 0). Poisoned attacks against you deal 1 extra wound.[NL]Has no effect on {Minamoto}.",
     img: "cards/card_92_ukus_zmeyi.png"
   },
   {

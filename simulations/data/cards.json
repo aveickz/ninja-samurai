@@ -2603,13 +2603,14 @@
     "group": "effect",
     "qty": 1,
     "icons": [
+      "poison",
       "charctx"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Every point of healing on this player is reduced by 1, and every penalty from Poison is doubled. While you are Poisoned, you cannot use Stance bonuses.\nHas no effect on {Minamoto}.",
+    "text": "When this effect is placed on you, you become Poisoned. At the end of your turn, Poison costs you 3 lives instead of 2. Each healing effect restores 1 fewer life (minimum 0). Poisoned attacks against you deal 1 extra wound.\nHas no effect on {Minamoto}.",
     "hp": null,
     "subtitle": null
   },
