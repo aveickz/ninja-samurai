@@ -1977,7 +1977,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Turns your weapon into a thrown weapon with base power 1.",
+    "text": "Your attack becomes a thrown attack with power 1.",
     "hp": null,
     "subtitle": null
   },

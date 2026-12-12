@@ -1336,8 +1336,8 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "Меняет ваше оружие на метательное с базовой силой атаки 1.",
-    enDesc: "Turns your weapon into a thrown weapon with base power 1.",
+    desc: "Ваша атака становится метательной с силой 1.",
+    enDesc: "Your attack becomes a thrown attack with power 1.",
     img: "cards/card_75_brosok.png"
   },
   {
