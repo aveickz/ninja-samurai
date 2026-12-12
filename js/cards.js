@@ -2784,7 +2784,7 @@ const CARDS = [
     tags: ["draft", "toPrint"],
     desc: "При розыгрыше подложите под ауру карту защиты из руки. {Союзники} получают на 1 рану меньше от прямых атак (не менее 1).[NL]В свой ход союзник может подложить одну защиту. Каждые две дополнительные защиты отводят ещё 1 рану, всего до трёх.",
     enDesc: "To play this Aura, tuck a Defense card from your hand under it. {Allies} take 1 wound less from direct attacks (minimum 1).[NL]On their turn, an ally may tuck one Defense card. Every two additional Defense cards prevent 1 more wound, up to 3 in total.",
-    img: "cards/card_rare.png"
+    img: "cards/card_1201_zakrytyy_tyl.png"
   },
   {
     id: 1202,
