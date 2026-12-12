@@ -1246,12 +1246,15 @@
     ],
     "group": "trap",
     "qty": 2,
-    "icons": [],
+    "icons": [
+      "effect8",
+      "cardctx"
+    ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Take three cards from the attacker.",
+    "text": "Take three cards from the attacker. Then this card moves onto them as an Effect: attacks against them are always complexity 1 — Armor and other complexity increases do not help.\nThis Effect can be removed with {Sapper}.",
     "hp": null,
     "subtitle": null
   },
@@ -3001,7 +3004,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Disarm any Trap on the table or remove the {Bear Trap} Effect from any player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
+    "text": "Disarm any Trap on the table or remove the {Snare} or {Bear Trap} Effect from any player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
     "hp": null,
     "subtitle": null
   },

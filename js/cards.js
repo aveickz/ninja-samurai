@@ -806,10 +806,10 @@ const CARDS = [
     types: ["trap"],
     qty: 2,
     group: "trap",
-    icons: [],
+    icons: ["effect8","cardctx"],
     tags: ["toPrint"],
-    desc: "Вы забираете у атакующего три карты.",
-    enDesc: "Take three cards from the attacker.",
+    desc: "Вы забираете у атакующего три карты. Затем эта карта переходит на него эффектом: сложность атак по нему всегда равна 1 — Доспех и другие повышения сложности не спасают.[NL]Этот эффект можно снять {Сапёром}.",
+    enDesc: "Take three cards from the attacker. Then this card moves onto them as an Effect: attacks against them are always complexity 1 — Armor and other complexity increases do not help.[NL]This Effect can be removed with {Sapper}.",
     img: "cards/card_41_silok.png"
   },
   {
@@ -2068,8 +2068,8 @@ const CARDS = [
     group: "action",
     icons: ["cardctx", "charctx"],
     tags: ["toPrint"],
-    desc: "Обезвредьте любую ловушку на столе или снимите с любого игрока эффект {Капкана}. {Иё} вместо обезвреживания может забрать ловушку себе в руку. -ИЛИ- Сбросьте эту карту и возьмите две карты из колоды.",
-    enDesc: "Disarm any Trap on the table or remove the {Bear Trap} Effect from any player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
+    desc: "Обезвредьте любую ловушку на столе или снимите с любого игрока эффект {Силка} или {Капкана}. {Иё} вместо обезвреживания может забрать ловушку себе в руку. -ИЛИ- Сбросьте эту карту и возьмите две карты из колоды.",
+    enDesc: "Disarm any Trap on the table or remove the {Snare} or {Bear Trap} Effect from any player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
     img: "cards/card_111_sapyor.png"
   },
   {
