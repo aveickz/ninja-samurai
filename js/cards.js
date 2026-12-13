@@ -2383,7 +2383,7 @@ const CARDS = [
     tags: ["toPrint"],
     desc: "Сыграйте эту карту, чтобы нанести одну рану любому выбранному игроку. Можете сыграть её в паре с {Яри} с руки — тогда ран две.",
     enDesc: "Play this card to deal one wound to any player of your choice. You may play it paired with a {Yari} from your hand — then it deals two wounds.",
-    img: "cards/card_123_udar_drakona.png"
+    img: "cards/card_124_udar_drakona.png"
   },
   {
     id: 125,
