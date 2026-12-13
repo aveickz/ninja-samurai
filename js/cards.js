@@ -2357,7 +2357,7 @@ const CARDS = [
     tags: ["toPrint"],
     desc: "Сыграйте эту карту, чтобы нанести две раны отравленному ядом игроку.[NL]По {Минамото} — одна рана в любом случае и ещё одна, если она отравлена.",
     enDesc: "Play this card to deal two wounds to a Poisoned player.[NL]Against {Minamoto}: one wound in any case, plus one more if she is Poisoned.",
-    img: "cards/card_121_smert_ot_fugu.png"
+    img: "cards/card_122_smert_ot_fugu.png"
   },
   {
     id: 123,
