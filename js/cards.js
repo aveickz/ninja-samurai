@@ -2406,10 +2406,10 @@ const CARDS = [
     qty: 1,
     group: "intervention",
     icons: [],
-    tags: [],
+    tags: ["toPrint"],
     desc: "Передвиньте активную ауру от одного {союзника} к другому — по согласию обоих. Один из них может быть вами.",
     enDesc: "Move an active Aura from one {ally} to another, with the consent of both. Either of them may be you.",
-    img: "cards/card_baton.png"
+    img: "cards/card_1125_estafeta.png"
   },
   {
     id: 1126,
