@@ -2539,7 +2539,7 @@ const CARDS = [
     tags: ["toPrint"],
     desc: "Сбросьте оружие атаки и её модификатор (если есть). Атака отменяется без траты попытки. -ИЛИ- Сбросьте оружие, которым Хандзо защищает себя. Защита отменяется, рана за неё остаётся. Хандзо больше не может сам защищаться от этой атаки. Союзники могут его защитить.",
     enDesc: "Discard the attacking Weapon and its Modifier (if any). Cancel the attack without spending an attempt. -OR- Discard the Weapon Hanzo used to defend himself. Cancel his defense, but he still takes its wound. Hanzo cannot defend himself again against this attack. Allies may still defend him.",
-    img: "cards/card_shards.png"
+    img: "cards/card_1029_oskolki.png"
   },
   {
     id: 1030,
