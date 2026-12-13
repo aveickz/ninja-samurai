@@ -134,6 +134,10 @@
   transform: translate(1.5%, -1%) scale(1.45);
 }
 
+.card-item[data-card-id="39"] .card-art { /* Дротик с ядом */
+  transform: translate(4%, calc(-5.5% + var(--art-label-offset, 0px))) scale(0.84);
+}
+
 .card-item[data-card-id="324"] .card-art { /* Кодати */
   transform: translate(-2%, calc(-0.5% + var(--art-label-offset, 0px))) scale(0.86);
 }
