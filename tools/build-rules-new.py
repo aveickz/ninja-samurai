@@ -187,7 +187,7 @@ def card_fan(ids, lang, layout='fan'):
 INLINE = {
  'ru': [
   ('weapons', 'наибольшая <b>сложность</b>, которую оно берёт, и сила атаки.', 'наибольшая <b>сложность</b>, которую оно берёт ' + ic('mk','icons/complexity1.svg') + ', и сила атаки ' + ic('mk','icons/dmg2.svg') + '.'),
-  ('weapons', 'Метательное оружие берёт любую сложность.', 'Метательное оружие ' + ic('mk','ranged.png') + ' берёт любую сложность.'),
+  ('weapons', 'Метательное оружие берёт любую сложность.', 'Метательное оружие ' + ic('mk','icons/ranged.svg') + ' берёт любую сложность.'),
   ('weapons', 'либо отбивает атаку картой защиты', 'либо отбивает атаку картой защиты ' + ic('ic','defense')),
   ('weapons', 'Оружие также может быть усилено ядом.', 'Оружие также может быть усилено ядом ' + ic('ic','poison') + '.'),
   ('weapons', 'картой-модификатором с красной плашкой;', 'картой-модификатором ' + ic('ic','modifier') + ' с красной плашкой;'),
@@ -201,7 +201,7 @@ INLINE = {
  ],
  'en': [
   ('weapons', 'the highest <b>complexity</b> it can handle and its attack power.', 'the highest <b>complexity</b> it can handle ' + ic('mk','icons/complexity1.svg') + ' and its attack power ' + ic('mk','icons/dmg2.svg') + '.'),
-  ('weapons', 'Thrown weapons handle any complexity.', 'Thrown weapons ' + ic('mk','ranged.png') + ' handle any complexity.'),
+  ('weapons', 'Thrown weapons handle any complexity.', 'Thrown weapons ' + ic('mk','icons/ranged.svg') + ' handle any complexity.'),
   ('weapons', 'or blocks the attack with a Defense card', 'or blocks the attack with a Defense card ' + ic('ic','defense')),
   ('weapons', 'Weapons can also be strengthened with poison.', 'Weapons can also be strengthened with poison ' + ic('ic','poison') + '.'),
   ('weapons', 'Modifier card with a red title bar;', 'Modifier card ' + ic('ic','modifier') + ' with a red title bar;'),
