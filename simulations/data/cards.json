@@ -169,7 +169,7 @@
     "qty": 2,
     "icons": [
       "complexity1",
-      "dmg1",
+      "dmg2",
       "charctx"
     ],
     "icons_or": null,
@@ -249,20 +249,17 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 4,
+    "qty": 2,
     "icons": [
       "complexity1",
       "dmg2",
-      "poison",
       "charctx"
     ],
     "icons_or": [
       "ranged",
-      "dmg1",
-      "poison"
+      "dmg1"
     ],
     "tags": [
-      "poison",
       "toPrint"
     ],
     "text": "Only {female} characters can attack with it.\nFavourite weapon of {Manase}.",
@@ -348,7 +345,7 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
+      "trash",
       "toPrint"
     ],
     "text": "On a successful attack, the target discards a random card.",
@@ -521,20 +518,14 @@
       "defense"
     ],
     "group": "weapon",
-    "qty": 4,
+    "qty": 2,
     "icons": [
       "complexity1",
       "dmg2",
-      "poison",
       "defense"
     ],
-    "icons_or": [
-      "ranged",
-      "dmg1",
-      "poison"
-    ],
+    "icons_or": null,
     "tags": [
-      "poison",
       "toPrint"
     ],
     "text": "This weapon may be played as a Defense.",
@@ -577,6 +568,58 @@
       "toPrint"
     ],
     "text": "On a successful attack, the target discards a random card.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
+    "id": 20,
+    "name": "War Fan",
+    "types": [
+      "weapon"
+    ],
+    "group": "weapon",
+    "qty": 1,
+    "icons": [
+      "ranged",
+      "dmg1",
+      "poison",
+      "charctx"
+    ],
+    "icons_or": [
+      "complexity1",
+      "dmg2",
+      "poison"
+    ],
+    "tags": [
+      "poison",
+      "toPrint"
+    ],
+    "text": "Only {female} characters can attack with it.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
+    "id": 21,
+    "name": "Sai",
+    "types": [
+      "weapon",
+      "defense"
+    ],
+    "group": "weapon",
+    "qty": 2,
+    "icons": [
+      "complexity1",
+      "dmg2",
+      "poison",
+      "defense"
+    ],
+    "icons_or": null,
+    "tags": [
+      "poison",
+      "trash",
+      "toPrint"
+    ],
+    "text": "This weapon may be played as a Defense.",
     "hp": null,
     "subtitle": null
   },
@@ -726,19 +769,16 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 4,
+    "qty": 2,
     "icons": [
       "complexity2",
-      "dmg1",
-      "poison"
+      "dmg1"
     ],
     "icons_or": [
       "ranged",
-      "dmg0",
-      "poison"
+      "dmg1"
     ],
     "tags": [
-      "poison",
       "toPrint"
     ],
     "text": "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
@@ -766,25 +806,45 @@
     "subtitle": null
   },
   {
+    "id": 31,
+    "name": "Yari",
+    "types": [
+      "weapon"
+    ],
+    "group": "weapon",
+    "qty": 1,
+    "icons": [
+      "complexity2",
+      "dmg1",
+      "poison"
+    ],
+    "icons_or": [
+      "ranged",
+      "dmg1",
+      "poison"
+    ],
+    "tags": [
+      "poison",
+      "toPrint"
+    ],
+    "text": "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
     "id": 32,
     "name": "Shuriken",
     "types": [
       "weapon"
     ],
     "group": "weapon",
-    "qty": 2,
+    "qty": 1,
     "icons": [
       "ranged",
-      "dmg1",
-      "poison"
+      "dmg1"
     ],
-    "icons_or": [
-      "ranged",
-      "dmg0",
-      "poison"
-    ],
+    "icons_or": null,
     "tags": [
-      "poison",
       "toPrint"
     ],
     "text": "{With a Trap in play} deals one wound more.",
@@ -812,25 +872,39 @@
     "subtitle": null
   },
   {
+    "id": 337,
+    "name": "Shuriken",
+    "types": [
+      "weapon"
+    ],
+    "group": "weapon",
+    "qty": 1,
+    "icons": [
+      "ranged",
+      "dmg1"
+    ],
+    "icons_or": null,
+    "tags": [
+      "toPrint"
+    ],
+    "text": "{With a Trap in play} deals one wound more.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
     "id": 33,
     "name": "Daikyu",
     "types": [
       "weapon"
     ],
     "group": "weapon",
-    "qty": 4,
+    "qty": 2,
     "icons": [
       "ranged",
-      "dmg2",
-      "poison"
+      "dmg2"
     ],
-    "icons_or": [
-      "ranged",
-      "dmg1",
-      "poison"
-    ],
+    "icons_or": null,
     "tags": [
-      "poison",
       "toPrint"
     ],
     "text": "In the {Archer} stance, deals 1 extra wound.",
@@ -852,6 +926,28 @@
     "icons_or": null,
     "tags": [],
     "text": "Fires only together with a Modifier.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
+    "id": 34,
+    "name": "Shuriken",
+    "types": [
+      "weapon"
+    ],
+    "group": "weapon",
+    "qty": 1,
+    "icons": [
+      "ranged",
+      "dmg1",
+      "poison"
+    ],
+    "icons_or": null,
+    "tags": [
+      "poison",
+      "toPrint"
+    ],
+    "text": "{With a Trap in play} deals one wound more.",
     "hp": null,
     "subtitle": null
   },
@@ -884,19 +980,16 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 4,
+    "qty": 2,
     "icons": [
-      "complexity2",
-      "dmg2",
-      "poison"
+      "ranged",
+      "dmg1"
     ],
     "icons_or": [
-      "ranged",
-      "dmg1",
-      "poison"
+      "complexity2",
+      "dmg2"
     ],
     "tags": [
-      "poison",
       "toPrint"
     ],
     "text": "",
@@ -918,6 +1011,28 @@
     "icons_or": null,
     "tags": [],
     "text": "On a successful attack, this weapon returns to your hand.",
+    "hp": null,
+    "subtitle": null
+  },
+  {
+    "id": 37,
+    "name": "Daikyu",
+    "types": [
+      "weapon"
+    ],
+    "group": "weapon",
+    "qty": 1,
+    "icons": [
+      "ranged",
+      "dmg2",
+      "poison"
+    ],
+    "icons_or": null,
+    "tags": [
+      "poison",
+      "toPrint"
+    ],
+    "text": "In the {Archer} stance, deals 1 extra wound.",
     "hp": null,
     "subtitle": null
   },
@@ -967,8 +1082,8 @@
     "subtitle": null
   },
   {
-    "id": 318,
-    "name": "Uchine",
+    "id": 40,
+    "name": "Kunai",
     "types": [
       "weapon"
     ],
@@ -976,10 +1091,38 @@
     "qty": 1,
     "icons": [
       "ranged",
+      "dmg1",
+      "poison"
+    ],
+    "icons_or": [
+      "complexity1",
+      "dmg2",
+      "poison"
+    ],
+    "tags": [
+      "poison",
+      "toPrint"
+    ],
+    "text": "",
+    "hp": null,
+    "subtitle": null
+  },
+  {
+    "id": 318,
+    "name": "Uchine",
+    "types": [
+      "weapon"
+    ],
+    "group": "weapon",
+    "qty": 2,
+    "icons": [
+      "ranged",
       "dmg1"
     ],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "If your attack is stopped by a Defense, the weapon comes back to your hand along its cord.",
     "hp": null,
     "subtitle": null
@@ -991,7 +1134,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "complexity2",
       "dmg2"
@@ -1011,7 +1154,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "ranged",
       "dmg1"
@@ -1031,7 +1174,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "complexity_none",
       "dmg0"
@@ -1051,7 +1194,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "complexity1",
       "dmg3",
@@ -1073,7 +1216,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "complexity2",
       "dmg2"
@@ -1094,7 +1237,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "complexity1",
       "dmg2"
@@ -1115,7 +1258,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "ranged",
       "dmg1",
@@ -1137,7 +1280,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "complexity1",
       "dmg1",
@@ -1225,7 +1368,7 @@
       "weapon"
     ],
     "group": "weapon",
-    "qty": 1,
+    "qty": 2,
     "icons": [
       "ranged",
       "dmg4"
@@ -1488,7 +1631,9 @@
     "qty": 2,
     "icons": [],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "You also take a random card from the attacker.",
     "hp": null,
     "subtitle": null
@@ -1740,7 +1885,9 @@
       "hpctx"
     ],
     "icons_or": null,
-    "tags": [],
+    "tags": [
+      "toPrint"
+    ],
     "text": "{At full health} draw 2 cards when you make a direct attack.\n{At death's door} your attacks deal 2 extra wounds.",
     "hp": null,
     "subtitle": null
@@ -2943,7 +3090,7 @@
       "action"
     ],
     "group": "action",
-    "qty": 4,
+    "qty": 1,
     "icons": [],
     "icons_or": null,
     "tags": [

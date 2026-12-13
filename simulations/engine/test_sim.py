@@ -30,7 +30,7 @@ PARRY = 48
 MAGATAMA = 118
 SNAKEBITE = 93
 BOKKEN = 4  # complexity1 dmg0 weapon, harmless for setup attacks
-SHUKO = 2          # Ushiwaka's favourite weapon: complexity1 dmg1
+SHUKO = 2          # Ushiwaka's favourite weapon: complexity1 dmg2
 KANABO = 3         # complexity1 dmg3
 NAGINATA = 28      # complexity_any dmg2, not thrown
 SHURIKEN = 32      # ranged dmg1 (thrown)
@@ -169,6 +169,32 @@ class SimTestCase(unittest.TestCase):
         self.assertEqual([p["character"] for p in s1["players"]], [p["character"] for p in s2["players"]])
         self.assertEqual([p["hand"] for p in s1["players"]], [p["hand"] for p in s2["players"]])
 
+    def test_clan_warrior_has_eight_weapons_per_faction(self):
+        state = sim.new_game_state(42, 4, 10, True, CDB)
+        cards = [sim.card_of(CDB, uid) for uid in state["_all_uids"]]
+        for faction, names in (("Samurai", ("Katana", "Wakizashi")),
+                               ("Ninja", ("Kunai", "Shuriken"))):
+            with self.subTest(faction=faction):
+                matches = [c for c in cards if c["group"] == "weapon" and c["name"] in names]
+                self.assertEqual(len(matches), 8)
+
+    def test_plain_and_poisoned_weapon_counts(self):
+        state = sim.new_game_state(42, 4, 10, False, CDB)
+        cards = [sim.card_of(CDB, uid) for uid in state["_all_uids"]]
+        counts = {
+            "War Fan": (2, 1), "Sai": (2, 0), "Yari": (2, 1),
+            "Shuriken": (3, 2), "Daikyu": (2, 1), "Kunai": (2, 1),
+        }
+        for name, (plain, poisoned) in counts.items():
+            with self.subTest(weapon=name):
+                copies = [c for c in cards if c["name"] == name]
+                self.assertEqual(len(copies), plain + poisoned)
+                self.assertEqual(sum("poison" in c["tags"] for c in copies), poisoned)
+                for card in copies:
+                    for icons in (card["icons"], card["icons_or"]):
+                        if icons:
+                            self.assertEqual("poison" in icons, "poison" in card["tags"])
+
     # -- plan validation ---------------------------------------------------
 
     def test_validate_rejects_card_not_in_hand(self):
@@ -190,6 +216,22 @@ class SimTestCase(unittest.TestCase):
         plan2 = {"steps": [{"do": "attack", "mode": "main", "card": uid, "target": 1}]}
         with self.assertRaises(sim.ValidationError):
             sim.validate_plan(CDB, state, 0, plan2)
+
+    def test_sai_defends_and_has_one_unpoisoned_attack_mode(self):
+        state = self.load(self.new_game(seed=4))
+        self.avoid_hanzo(state, 0)
+        self.strip_reactivity(state, [0])
+        self.assertFalse(sim.can_defend(CDB, state, 0))
+        sai = self.give(state, 0, 18)
+        self.assertTrue(sim.can_defend(CDB, state, 0))
+        attack = sim.compute_baseline(CDB, state, 0, 1, sai, "main", None)
+        self.assertEqual(attack["handles"], 1)
+        self.assertEqual(attack["dmg_base"], 2)
+        self.assertFalse(attack["thrown"])
+        self.assertFalse(attack["poisoned"])
+        alternate = {"do": "attack", "mode": "or", "card": sai, "target": 1}
+        with self.assertRaisesRegex(sim.ValidationError, "has no 'or' mode"):
+            sim.validate_plan(CDB, state, 0, {"steps": [alternate]})
 
     def test_saihai_cannot_be_used_as_a_direct_attack(self):
         state = self.load(self.new_game(seed=4))
@@ -450,7 +492,8 @@ class SimTestCase(unittest.TestCase):
 
     def test_shield_blocks_ranged_attacks_including_poison_and_throw(self):
         cases = [(SHURIKEN, "main", None), (39, "main", None),
-                 (KANABO, "main", cr.THROW_MODIFIER_ID), (35, "or", None)]
+                 (KANABO, "main", cr.THROW_MODIFIER_ID), (35, "main", None),
+                 (31, "or", None)]  # Kunai is thrown by default, poisoned Yari in its alternate mode.
         for index, (weapon_id, mode, modifier_id) in enumerate(cases):
             with self.subTest(weapon=weapon_id, mode=mode):
                 state = self.load(self.new_game(seed=300 + index, include_drafts=True))
@@ -653,22 +696,31 @@ class SimTestCase(unittest.TestCase):
                 with self.assertRaises(sim.ValidationError):
                     sim.validate_plan(CDB, state, 0, {"steps": steps})
 
-    def test_rejected_treatise_is_not_dealt_even_with_drafts(self):
+    def test_retired_cards_are_not_dealt_even_with_drafts(self):
         state = self.load(self.new_game(seed=340, include_drafts=True))
-        self.assertIn("trash", CDB.get(1130)["tags"])
-        self.assertFalse(any(sim.card_id_of(uid) == 1130 for uid in state["_all_uids"]))
+        dealt_ids = {sim.card_id_of(uid) for uid in state["_all_uids"]}
+        for card_id in (1130, 10):  # Treatise, Tonfa
+            with self.subTest(card_id=card_id):
+                self.assertIn("trash", CDB.get(card_id)["tags"])
+                self.assertNotIn(card_id, dealt_ids)
 
     # -- poison tick / revival --------------------------------------------
 
     def test_poison_tick_at_end_of_turn(self):
-        gid = self.new_game(seed=11)
-        state = self.load(gid)
-        state["players"][0]["poisoned"] = True
-        state["players"][0]["hp"] = state["players"][0]["max_hp"]
-        ctx = self.ctx(state)
-        sim.end_of_turn(ctx)
-        p0 = sim.find_player(ctx.state, 0)
-        self.assertEqual(p0["hp"], p0["max_hp"] - cr.POISON_TICK_BASE)
+        # Deck size affects the character shuffle. Cover immunity explicitly.
+        for character, loss in ((cr.SAIGO_CHARACTER_ID, cr.POISON_TICK_BASE),
+                                (cr.MINAMOTO_CHARACTER_ID, 0)):
+            with self.subTest(character=character):
+                state = self.load(self.new_game(seed=11))
+                player = state["players"][0]
+                hp = CDB.get(character)["hp"]
+                player.update(character=character, hp=hp, max_hp=hp, poisoned=True)
+                ctx = self.ctx(state)
+                sim.end_of_turn(ctx)
+                self.assertEqual(player["hp"], hp - loss)
+                kinds = [e["kind"] for e in ctx.events]
+                self.assertEqual(kinds.count("end_turn_poison"), 1 if loss else 0)
+                self.assertNotIn("poison", kinds)
 
     def test_revival_at_next_turn(self):
         gid = self.new_game(seed=12)
@@ -923,7 +975,7 @@ class SimTestCase(unittest.TestCase):
         with self.assertRaises(sim.ValidationError):
             sim.validate_plan(CDB, state, 0, plan2)
 
-    def test_transaction_closed_and_end_turn_poison_events_logged(self):
+    def test_transaction_closed_event_logged(self):
         gid = self.new_game(seed=107)
         state = self.load(gid)
         weapon = self.give(state, 0, BOKKEN)
@@ -935,15 +987,6 @@ class SimTestCase(unittest.TestCase):
         sim.apply_resolve(ctx, [{"op": "note", "text": "whiff"}])
         kinds = [e["kind"] for e in ctx.events]
         self.assertIn("transaction_closed", kinds)
-
-        gid2 = self.new_game(seed=108)
-        state2 = self.load(gid2)
-        state2["players"][0]["poisoned"] = True
-        ctx2 = self.ctx(state2)
-        sim.end_of_turn(ctx2)
-        kinds2 = [e["kind"] for e in ctx2.events]
-        self.assertIn("end_turn_poison", kinds2)
-        self.assertNotIn("poison", kinds2)
 
     def test_second_attack_on_dead_target_is_skipped(self):
         gid = self.new_game(seed=109)
@@ -984,6 +1027,7 @@ class SimTestCase(unittest.TestCase):
         ctx = self.ctx(state)
         plan = {"steps": [{"do": "attack", "mode": "main", "card": shuko, "target": 1}]}
         sim.start_plan(ctx, 0, plan)
+        self.assertEqual(ctx.state["pending"]["baseline"]["dmg_base"], 2)
         self.assertEqual(ctx.state["pending"]["reactions"]["1"]["action"], "take")
         self.assertNotIn(1, ctx.state["pending"]["reactors_all"])
         self.assertNotIn(3, ctx.state["pending"]["reactors_all"])
