@@ -1162,10 +1162,10 @@ const CARDS = [
     qty: 1,
     group: "stance",
     icons: ["hpctx"],
-    tags: [],
+    tags: ["toPrint"],
     desc: "{При полном здоровье} совершая прямые атаки вы берёте 2 карты из колоды.[NL]{На пороге смерти} ваши атаки наносят дополнительно 2 раны.",
     enDesc: "{At full health} draw 2 cards when you make a direct attack.[NL]{At death's door} your attacks deal 2 extra wounds.",
-    img: "cards/card_musin.png",
+    img: "cards/card_1165_musin.png",
   },
   {
     id: 1166,
