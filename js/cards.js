@@ -978,7 +978,7 @@ const CARDS = [
     qty: 2,
     group: "defense",
     icons: [],
-    tags: [],
+    tags: ["toPrint"],
     desc: "Вы также забираете у атакующего случайную карту.",
     enDesc: "You also take a random card from the attacker.",
     img: "cards/card_51_karmannik.png"
