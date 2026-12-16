@@ -109,7 +109,7 @@
 | `corel/` | Исходники полиграфии: CorelDRAW `.cdr` и `.cpt` |
 | `3d/` | Фигурки и штампы: `.max`, `.glb`, `.3mf` (Bambu), `.dxf`; `preview/` — рендеры моделей заливкой и сеткой (`tools/render-glb.py`) |
 | `copyright.md` | Авторские права: реквизиты произведения, состав PDF для депонирования (nris.ru), журнал депонирований. Собирает `tools/build-copyright-deposit.py` |
-| `printing.md` | Печать колоды в типографии (ottisk.com): требования, принятый формат файлов, сборка, проверки перед заказом, журнал заказов; шаблон письма-ТЗ — `print/zakaz-template.md` |
+| `printing.md` | Печать в ottisk.com — три пары PDF для игровых карт, персонажей и ролей, проверка макетов и журнал заказов. Шаблон письма — `print/zakaz-template.md` |
 | `ref/` | Референсы: оружие, образы, фото |
 | `simulation.md`, `simulations/` | Симуляция партий LLM-агентами: манифест протокола (`simulation.md`), движок-арбитр `simulations/engine/sim.py` (Python + SQLite), промпты игроков и судьи, оркестратор `simulations/workflow/play.js`, живой вьюер истории `simulations/viewer.html` (GSAP из `simulations/vendor/`, стол-фото, анимация каждого шага; вьюер, движок и отчёт правятся в чате, субагенты — только чтобы играть партии). Вход — только `enDesc` из `js/cards.js` и `rules/content-en.html`; весь стек на английском. Модели фиксированы: игроки Haiku, судья Sonnet |
 
@@ -176,7 +176,7 @@ diff'у мучительно. Место дешевле времени.
 | Арт карты (`cards/*.png`)                | **только по явной просьбе** — см. ниже |
 | Депонирование (PDF для nris.ru)          | Реквизиты и состав — `copyright.md`; `py -3 tools/build-copyright-deposit.py part …` рисует куски параллельно в `print/copyright_deposit_parts/`, `assemble` склеивает; превью 3D-моделей — `tools/render-glb.py` → `3d/preview/`, 3MF → GLB — `tools/mf2glb.py` |
 | Матрица аспектов (словарь, покрытие пар, идеи на пустых парах) | Словарь — `mechanics/aspects.md` (строка ``- `ключ` — описание``, новому ключу нужен детектор в `DETECT` скрипта); идеи — `mechanics/aspect_matrix_card_ideas.toml`; затем `py -3 tools/build-aspect-matrix.py` (`--list` — какие карты нашёл каждый детектор). Пересобирать и после правок `js/cards.js` |
-| Печать в типографии (ottisk.com): карты 56×87, CMYK Fogra39 | `py -3 tools/build-print-sheets.py --per-group 0 --qty --drafts` → `print/cards_<lang>…_faces.pdf` (страница = одна карта ровно 56×87 мм, повторы по `qty` подряд) и `…_back.pdf` (одна рубашка). Спуск на SRA3 делает типография. Каждая страница — одна CMYK-картинка 300 ppi (ни шрифтов, ни векторов), без пунктира и меток; рамка карты уменьшена до 0,885, чтобы от неё до реза было не меньше 5 мм (требование ottisk: погрешность резки 1–2 мм) — скрипт проверяет это сам. `--exclude ID…` убирает недоделанные карты из сборки, `--layout sheet` — листы A4 3×3 с пунктиром и метками для домашней печати, `--split` режет PDF под лимит почты. Карты снимаются с картотеки в печатном режиме. Порядок, проверки перед заказом и журнал заказов — `printing.md`, шаблон письма — `print/zakaz-template.md` |
+| Печать в типографии (ottisk.com) | `py -3 tools/build-print-sheets.py --deck all --drafts` → **шесть PDF в `print/`**. У `cards` (игровые), `chars` (персонажи) и `roles` (роли) свои файлы `…_faces.pdf` по `qty` и `…_back.pdf` на одну страницу. Только персонажи — `py -3 tools/build-print-chars.py`, только роли — `py -3 tools/build-print-roles.py`. В PDF ролей вместо заглушки #203 печатаем ещё одного обычного самурая #201. Размер **56 × 87 мм**, белое поле **1,5 мм внутри реза**, кадр **53 × 84 мм**. В `app.html` и PDF описания и метки игровых карт **11 pt**, персонажей **10 pt**. CMYK FOGRA39, 300 ppi, масштаб 100 %, без вылетов и меток реза. При смещении реза на 2 мм возможен срез края рамки. Сборка и история — `printing.md`, письмо — `print/zakaz-template.md` |
 | Симуляция партий (сыграть, посмотреть историю, отчёт по картам) | `simulation.md` §10–11: `node simulations/engine/export_cards.mjs` после правки `js/cards.js`, `py -3 simulations/engine/sim.py new/export/report`, партии играет Workflow `simulations/workflow/play.js` |
 
 ## Арт карт заменяется только по явной просьбе
@@ -442,7 +442,7 @@ cardboard/                    # корень репозитория = корен
 ├── styles/
 │   ├── main.css                # Общая страница: шапка, фильтры, статистика, секции
 │   ├── card.css                # Сетка карточек, .card-item, слои арта, теги типов, разделители групп
-│   ├── print.css               # Стили для печати (@media print) — сетка 3×3 на А4, без теней, пунктирная рамка
+│   ├── print.css               # Печать A4 3×3, 56 × 87 мм с белым полем 1,5 мм, пунктир по резу
 │   ├── proof-cmyk.css          # CMYK soft-proof через @color-profile (spec-based, экспериментально)
 │   └── proof-cmyk-baked.css    # CMYK soft-proof через предпосчёт ICC (работает везде, по дефолту)
 ├── profiles/
@@ -663,7 +663,7 @@ Naginata). Порядок полей в файле фиксированный �
       span.card-title     — шрифт Han Zi
     .card-desc-wrap       — нижняя жёлтая плашка (#FEDF86 → #F6F6C9)
       img.card-delimiter  — delimiter.png, выступает на 3px влево
-      .card-desc          — шрифт Salma Pro Med Narrow
+      .card-desc          — Salma Pro Med Narrow, 11 pt у игровых карт и 10 pt у персонажей, метки наследуют кегль
   .card-footer
     .card-types           — теги типов с --tag-color
     .card-qty             — «×N»

@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""PDF колоды для печати в типографии: лица и рубашка отдельными файлами.
+"""PDF для типографии. Игровые карты, персонажи и роли получают по паре
+файлов — все лица по порядку и одна страница с общей для них рубашкой.
 
 Требования ottisk.com (общие для открыток, листовок и визиток,
 https://ottisk.com/knowledgebase/requirement/): PDF, CMYK FOGRA39, 300 ppi,
 все слои сведены в один Background, эффекты растрированы, шрифты в кривых,
-без рамок по периметру, линии не тоньше 0,2 мм. Ответ менеджера 20.10.2026:
-спуск на листы SRA3 типография делает сама, поэтому нужны отдельные файлы
-«в размер карты 56 × 87 мм» — лица и одна рубашка; пунктир не нужен (он
-пропечатается); безопасное поле от рамки до реза — не меньше 5 мм, иначе
-при погрешности резки 1–2 мм рамки выйдут несимметричными. Отсюда:
+линии не тоньше 0,2 мм. Типография сама делает спуск на SRA3.
+С 16.12.2026 используем белое поле 1,5 мм внутри обрезного формата.
+В октябре менеджер рекомендовал 5 мм из-за погрешности резки 1–2 мм.
+Узкое поле может выйти неравномерным, возможен срез края тушевой рамки.
 
   • Каждая страница PDF — ОДНА CMYK-картинка и больше ничего: ни шрифтов,
     ни кривых, ни прозрачности. «Свести в один слой» выполнено буквально.
@@ -16,12 +16,10 @@ https://ottisk.com/knowledgebase/requirement/): PDF, CMYK FOGRA39, 300 ppi,
     печатном режиме — под @media print, как при печати из картотеки:
     шрифты карты заданы в pt, и экранная карта шириной 240 px разложила бы
     текст иначе, чем бумажная.
-  • Обрезной формат карты TRIM — 661×1028 px = 56 × 87 мм. Рамка карты
-    (mask_*.png, 611×978 px) уменьшена так, чтобы от неё до реза было не
-    меньше CUT_SAFE_MM (5 мм) со всех сторон: ≈ 0,885, рамка 45,8 × 73,3 мм,
-    поля 5,1 мм по бокам и 6,9 мм сверху и снизу. Снимается сразу в этом
-    размере (device scale хрома), а не ужимается потом, — текст чётче.
-  • Рисунок рубашки — BACK_SCALE (90 %) того же кадра, по центру.
+  • Внутри карты 56 × 87 мм браузер сразу верстает рамку 53 × 84 мм.
+    Описания и метки — 11 pt у игровых карт, 10 pt у персонажей.
+    Масштаб браузера зависит только от ppi.
+  • Рубашка занимает тот же кадр по центру, без дополнительного уменьшения.
   • sRGB → FOGRA39 тем же профилем и интентом (perceptual), что
     CMYK-превью картотеки (tools/bake-cmyk-css.py).
 
@@ -30,8 +28,8 @@ https://ottisk.com/knowledgebase/requirement/): PDF, CMYK FOGRA39, 300 ppi,
   card  (по умолчанию) — под типографию: страница = карта 56 × 87 мм, одна
         карта на странице, с --qty повторы идут подряд; рубашка — файл из
         одной страницы того же размера. TrimBox = MediaBox: поля карты белые,
-        вылет не нужен. Без пунктира и меток. Скрипт проверяет, что ни у
-        одной карты краска не подходит к резу ближе 5 мм.
+        вылет не нужен. Без пунктира и меток. Скрипт проверяет кегль,
+        физический размер рамки и белое поле каждой карты.
   sheet — для домашней печати: листы A4 по 9 карт, карты с промежутком
         GAP (6 мм), по линии реза лица — точечная рамка (точки 0,35 мм через
         1 мм, 70 % K) со скруглёнными углами R 3 мм, у рубашек рамки нет;
@@ -41,21 +39,23 @@ https://ottisk.com/knowledgebase/requirement/): PDF, CMYK FOGRA39, 300 ppi,
         A4 + 5 мм вылета, TrimBox = A4. --combined кладёт лица и рубашки в
         один PDF вперемежку (лист лиц, лист рубашек, …) — под дуплекс.
 
+    py -3 tools/build-print-sheets.py --deck all --drafts     # шесть PDF, три разных оборота
+    py -3 tools/build-print-sheets.py --deck cards --drafts   # только игровые карты, с повторами
+    py -3 tools/build-print-chars.py                          # персонажи и их рубашка
+    py -3 tools/build-print-roles.py                          # роли и их рубашка
     py -3 tools/build-print-sheets.py                         # тест: EN, по 5 разных названий из группы
     py -3 tools/build-print-sheets.py --lang ru --per-group 0 # вся колода, по карте каждого вида
-    py -3 tools/build-print-sheets.py --per-group 0 --qty     # вся колода в количестве qty
+    py -3 tools/build-print-sheets.py --per-group 0 --qty --drafts  # полный тираж
     py -3 tools/build-print-sheets.py --ids 1 49 57           # конкретные карты
-    py -3 tools/build-print-sheets.py --per-group 0 --qty --drafts --exclude 319 321   # с черновиками, без недоделанных
     py -3 tools/build-print-sheets.py --layout sheet          # листы A4 3×3 для домашней печати
-    py -3 tools/build-print-sheets.py --layout sheet --combined --safe-mm 0 --back media/backs/role.png \
-        --back-scale 1 --ids 200 200 200 200 201 201 201 201 --name roles   # роли: один PDF, рамка в натуральную величину
+    py -3 tools/build-print-roles.py --layout sheet --combined --name roles_home
     py -3 tools/build-print-sheets.py --preview DIR           # + PNG soft-proof
     py -3 tools/build-print-sheets.py --split print/X.pdf     # порезать готовый PDF на части до 20 МБ под почту
 
-Пишет print/cards_<lang>[_test<N>]_<дата>_faces.pdf и …_back.pdf
+Пишет print/<cards|chars|roles>_<lang>[_test<N>]_<дата>_faces.pdf и …_back.pdf
 (раскладка sheet — print/sheets_…_faces.pdf и …_backs.pdf, с --combined —
-print/<name>.pdf). --safe-mm 0 — рамка карты в натуральную величину, белое
-поле 2,1 мм до реза (первый вариант, до требования ottisk).
+print/<name>.pdf). --safe-mm 0 сохраняет прежний режим 611 × 978 px
+при 300 ppi с белым полем около 2,1 мм.
 """
 import argparse, datetime, io, math, os, re, sys, zlib
 
@@ -68,17 +68,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 CHROME = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
 ICC = 'profiles/Coated_Fogra39L_VIGC_300.icc'
-BACK = 'media/backs/default.png'
+BACKS = {'cards': 'media/backs/default.png', 'chars': 'media/backs/character.png', 'roles': 'media/backs/role.png'}
 LABEL_FONT = r'C:\Windows\Fonts\segoeui.ttf'
 
-NON_PLAYABLE = ('role', 'character')
+META_DECKS = {'character': 'chars', 'role': 'roles'}
 
-# Все размеры — в пикселях при 300 ppi; при --dpi 600 умножаются на k=2.
-CARD = (611, 978)        # рамка карты = mask_*.png, 51,73 × 82,80 мм в натуральную величину
-TRIM = (661, 1028)       # обрезной формат карты в px, 55,96 × 87,04 мм ≈ 56 × 87
-TRIM_MM = (56.0, 87.0)   # …а страница PDF раскладки card — ровно 56 × 87 мм
-CUT_SAFE_MM = 5.0        # от рамки до реза — не меньше (ottisk: погрешность резки 1–2 мм)
-BACK_SCALE = 0.9         # рисунок рубашки — 90 % кадра, по центру
+# Физические размеры сохраняются при 300 и 600 ppi.
+CARD = (611, 978)        # натуральный размер маски для --safe-mm 0
+TRIM_MM = (56.0, 87.0)   # размер готовой карты
+CUT_SAFE_MM = 1.5        # белое поле внутри линии реза, с каждой стороны
+DESC_PT = {'cards': 11, 'chars': 10}  # у ролей только заголовок
+BACK_SCALE = 1.0         # доля кадра под рисунок рубашки
 # раскладка sheet
 COLS, ROWS = 3, 3
 A4_MM = (210.0, 297.0)
@@ -91,14 +91,13 @@ DOT_MM = 0.35            # рамка по линии реза — точки э
 DOT_PITCH_MM = 1.0       # …с этим шагом
 OUTLINE_K = 0.7          # …серые, 70 % K: точки реже штрихов, светлее — теряются
 
-# Печатный режим картотеки, приколоченный к пикселю: карта в (0,0),
-# ширина 611/300 дюйма, без пунктира-направляющей из print.css.
+# Снимаем саму рамку в (0,0). Белое поле добавляет CardGeom.canvas.
 PRINT_CSS = """
 body.embed-mode { padding: 0 !important; margin: 0 !important; display: block !important; min-height: 0 !important; }
 body.embed-mode .card-item:not(.card--hidden) {
   position: fixed !important; left: 0 !important; top: 0 !important; margin: 0 !important;
-  width: calc(611in / 300) !important; outline: none !important; }
-body.embed-mode .card-item .card { width: calc(611in / 300) !important; box-shadow: none !important; border-radius: 0 !important; }
+  width: %.8fmm !important; height: %.8fmm !important; padding: 0 !important; outline: none !important; }
+body.embed-mode .card-item .card { width: 100%% !important; height: 100%% !important; box-shadow: none !important; border-radius: 0 !important; }
 """
 INIT_JS = ("document.addEventListener('DOMContentLoaded', function () {"
            " var s = document.createElement('style'); s.textContent = %r;"
@@ -111,26 +110,27 @@ READY_JS = """() => document.fonts.status === 'loaded'
 
 # ── Геометрия карты ───────────────────────────────────────────────────
 class CardGeom:
-    """Обрезной формат tw×th, внутри по центру — рамка cw×ch, уменьшенная
-    так, чтобы до реза оставалось не меньше CUT_SAFE_MM. Остатки по обеим
-    осям чётные: рамка стоит ровно по центру."""
+    """Сначала задаём физический кадр, затем округляем до пикселей.
+    Рамка и поля симметричны при любом разрешении."""
 
     def __init__(self, k, safe_mm=CUT_SAFE_MM):
+        if not 0 <= safe_mm < min(TRIM_MM) / 2:
+            raise ValueError('--safe-mm должен быть от 0 до 28 мм, не включая 28')
         self.k = k
         self.px_mm = 300 * k / 25.4
         self.safe_mm = safe_mm
-        self.tw, self.th = TRIM[0] * k, TRIM[1] * k
-        safe = math.ceil(safe_mm * self.px_mm)
-        cw = min(self.tw - 2 * safe, CARD[0] * k)          # крупнее натуральной величины не делаем
-        self.cw = cw - (self.tw - cw) % 2
-        ch = round(CARD[1] * self.cw / CARD[0])
-        self.ch = ch - (self.th - ch) % 2
-        self.ox, self.oy = (self.tw - self.cw) // 2, (self.th - self.ch) // 2
-        assert self.ox >= safe and self.oy >= safe
-        self.scale = self.cw / (CARD[0] * k)
-
-    def mm(self, px):
-        return px / self.px_mm
+        self.frame_mm = (tuple(n - 2 * safe_mm for n in TRIM_MM) if safe_mm
+                         else tuple(px * 25.4 / 300 for px in CARD))
+        self.margins_mm = tuple((t - f) / 2 for t, f in zip(TRIM_MM, self.frame_mm))
+        self.cw, self.ch = (round(n * self.px_mm) for n in self.frame_mm)
+        if not self.cw:
+            raise ValueError('--safe-mm оставляет меньше пикселя под карту')
+        self.ox, self.oy = (round(n * self.px_mm) for n in self.margins_mm)
+        self.tw, self.th = self.cw + 2 * self.ox, self.ch + 2 * self.oy
+        # 1,5 мм при 300 ppi — 17,72 пикселя. В PDF ставим растр так, чтобы
+        # рамка заняла ровно 53 × 84 мм. Округление касается только белого.
+        self.raster_mm = (self.tw * self.frame_mm[0] / self.cw,
+                          self.th * self.frame_mm[1] / self.ch)
 
     def canvas(self, content):
         """Рамка cw×ch (RGB) → карта tw×th на белом."""
@@ -142,22 +142,29 @@ class CardGeom:
 
 # ── Отбор карт ────────────────────────────────────────────────────────
 def group_order():
-    src = open('js/app.js', encoding='utf-8').read()
+    with open('js/app.js', encoding='utf-8') as f:
+        src = f.read()
     return re.findall(r"'(\w+)'", re.search(r'GROUP_ORDER\s*=\s*\[(.*?)\]', src, re.S).group(1))
 
 
-def select(cards, lang, per_group, ids, qty, exclude=(), drafts=False):
+def deck_for(card):
+    return META_DECKS.get(card['group'], 'cards')
+
+
+def select(cards, lang, per_group, ids, qty, exclude=(), drafts=False, deck='cards'):
+    by_id = {c['id']: c for c in cards}
     if ids:
-        by_id = {c['id']: c for c in cards}
         missing = [i for i in ids if i not in by_id]
         if missing:
             sys.exit(f'нет таких карт: {missing}')
+        if any(deck_for(by_id[i]) != deck for i in ids):
+            sys.exit(f'--ids: для {deck} нельзя брать карты с другой рубашкой')
         picked = [by_id[i] for i in ids]
     else:
         title = (lambda c: c.get('enTitle') or c['title']) if lang == 'en' else (lambda c: c['title'])
         picked = []
         for g in group_order():
-            if g in NON_PLAYABLE:
+            if META_DECKS.get(g, 'cards') != deck:
                 continue
             # в тестовой выборке — разные названия (5 вариантов Катаны тест
             # не украшают); во всей колоде — каждый вид, хоть и тёзка
@@ -166,43 +173,67 @@ def select(cards, lang, per_group, ids, qty, exclude=(), drafts=False):
                 tags = c.get('tags') or []
                 if c.get('group') != g or 'trash' in tags or ('draft' in tags and not drafts):
                     continue
-                if per_group and title(c) in seen:
+                if deck == 'cards' and per_group and title(c) in seen:
                     continue
-                if per_group and len(seen) >= per_group:
+                if deck == 'cards' and per_group and len(seen) >= per_group:
                     break
                 seen.add(title(c))
                 picked.append(c)
-    picked = [c for c in picked if c['id'] not in exclude]
+    picked = [c for c in picked if c['id'] not in exclude and 'trash' not in (c.get('tags') or [])]
     if qty:
         picked = [c for c in picked for _ in range(max(1, c.get('qty') or 1))]
+    # Только в тираже ролей пустой слот #203 даёт ещё одну копию #201.
+    # Подмена после qty, чтобы сохранить ровно одну карту первого игрока.
+    if deck == 'roles' and any(c['id'] == 203 and c.get('img') == 'cards/card_todo_white.png' for c in picked):
+        samurai = by_id.get(201)
+        if not samurai or samurai['group'] != 'role' or 'trash' in (samurai.get('tags') or []):
+            sys.exit('нельзя заменить заглушку #203: проверьте роль #201')
+        picked = [samurai if c['id'] == 203 else c for c in picked]
+        picked = [c for c in picked if c['id'] not in exclude]
+        if not ids:
+            order = {cid: i for i, cid in enumerate(by_id)}
+            picked.sort(key=lambda c: order[c['id']])
     return picked
 
 
 # ── Рендер карт headless-хромом ──────────────────────────────────────
 def render(cards_wanted, lang, geom):
-    """{id: RGB Image cw×ch} — рамка карты, снятая сразу в уменьшенном
-    размере: device scale = 300/96·k·scale, ширина карты в CSS та же."""
+    """{id: RGB Image cw×ch} — снимок печатной вёрстки без масштабирования текста."""
     from playwright.sync_api import sync_playwright
-    dsf = 300 / 96 * geom.k * geom.scale
-    w_css, h_css = CARD[0] / 3.125, CARD[1] / 3.125
+    dsf = 300 / 96 * geom.k
+    w_css, h_css = (n * 96 / 25.4 for n in geom.frame_mm)
     out = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=CHROME)
         ctx = browser.new_context(viewport={'width': 400, 'height': 500}, device_scale_factor=dsf)
-        ctx.add_init_script(INIT_JS % PRINT_CSS)
+        # Печатать можно и офлайн со старой app.html, где jQuery подключён с CDN.
+        ctx.route('https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js',
+                  lambda route: route.fulfill(path='tools/vendor/jquery-3.7.1.min.js', content_type='application/javascript'))
+        ctx.add_init_script(INIT_JS % (PRINT_CSS % geom.frame_mm))
         page = ctx.new_page()
         page.emulate_media(media='print')
-        for n, cid in enumerate(dict.fromkeys(c['id'] for c in cards_wanted), 1):
+        for n, (cid, card) in enumerate({c['id']: c for c in cards_wanted}.items(), 1):
             url = f'file:///{ROOT.replace(os.sep, "/")}/app.html?embed={cid}' + ('&lang=en' if lang == 'en' else '')
             page.goto(url, wait_until='load')
             page.wait_for_function(READY_JS, timeout=20000)
-            # positionDescWrap досчитывает в requestAnimationFrame — пара кадров тишины
+            # layoutCardArt досчитывает в requestAnimationFrame — пара кадров тишины
             page.evaluate('() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))')
             page.wait_for_timeout(150)
-            r = page.evaluate("""() => { const b = document.querySelector('.card-item:not(.card--hidden) .card')
-                                          .getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; }""")
-            if abs(r[0]) > 1e-3 or abs(r[1]) > 1e-3 or abs(r[2] - w_css) > 0.01 or abs(r[3] - h_css) > 0.05:
+            r, sizes, missing = page.evaluate("""() => {
+                const card = document.querySelector('.card-item:not(.card--hidden) .card');
+                const b = card.getBoundingClientRect();
+                const text = card.querySelectorAll('.card-desc, .card-desc-label, .card-desc-part, .card-block-types, .card-block-thrust, .card-desc-prefix');
+                return [[b.x, b.y, b.width, b.height],
+                        Array.from(text, el => parseFloat(getComputedStyle(el).fontSize) * 72 / 96),
+                        [...card.querySelectorAll('img')].filter(el => !el.naturalWidth).map(el => el.src)];
+            }""")
+            if missing:
+                raise RuntimeError(f'карта {cid}: не загрузились изображения {missing}')
+            if abs(r[0]) > 1e-3 or abs(r[1]) > 1e-3 or abs(r[2] - w_css) > 0.02 or abs(r[3] - h_css) > 0.02:
                 raise RuntimeError(f'карта {cid}: кадр {r}, ждал (0, 0, {w_css:.2f}, {h_css:.2f})')
+            expected = DESC_PT.get(deck_for(card))
+            if expected and any(abs(pt - expected) > 0.01 for pt in sizes):
+                raise RuntimeError(f'карта {cid}: кегль описания {sizes}, нужен {expected} pt')
             # clip Playwright округляет до целых CSS-пикселей, поэтому
             # снимаем весь вьюпорт и режем в device-пикселях от угла
             png = page.screenshot()
@@ -223,7 +254,7 @@ def back_box(geom, scale):
     return (geom.cw - w) // 2, (geom.ch - h) // 2, w, h
 
 
-def back_image(geom, scale, path=BACK):
+def back_image(geom, scale, path=BACKS['cards']):
     """Рубашка в рамке cw×ch: рисунок из media/backs уменьшен до scale и
     стоит по центру, вокруг — белое. Вырез из исходника — в пропорции
     рисунка, так что уменьшение изотропное."""
@@ -425,12 +456,12 @@ def pdf_str(s):
     return '(' + s.replace('\\', '\\\\').replace('(', '\\(').replace(')', '\\)') + ')'
 
 
-def write_pdf(path, pages, k, title, trim_mm=None, page_mm=None):
+def write_pdf(path, pages, k, title, trim_mm=None, page_mm=None, raster_mm=None):
     """pages: CMYK Image страницы, одинаковые объекты кладутся в файл
     один раз. trim_mm — обрезной формат по центру страницы (лист A4);
-    None — TrimBox = вся страница (карта в размер). page_mm — размер
-    страницы ровно в мм (картинка растягивается на неё: 661×1028 px в
-    56×87 мм — это 299,8 × 300,1 ppi); None — страница по пикселям, 300·k ppi."""
+    None — TrimBox = вся страница (карта в размер). page_mm задаёт страницу,
+    raster_mm — размер растра по центру страницы. По умолчанию растр
+    занимает всю страницу, размер страницы определяется по пикселям."""
     cache, raw = {}, []
     s = 72 / (300 * k)
     for im in pages:
@@ -444,13 +475,15 @@ def write_pdf(path, pages, k, title, trim_mm=None, page_mm=None):
             trim = ((wpt - tw) / 2, (hpt - th) / 2, (wpt + tw) / 2, (hpt + th) / 2)
         else:
             trim = (0, 0, wpt, hpt)
-        raw.append(dict(data=cache[id(im)], w=w, h=h, media=(0, 0, wpt, hpt), trim=trim))
+        rw, rh = (tuple(n * 72 / 25.4 for n in raster_mm) if raster_mm else (wpt, hpt))
+        raw.append(dict(data=cache[id(im)], w=w, h=h, media=(0, 0, wpt, hpt), trim=trim,
+                        matrix=(rw, 0, 0, rh, (wpt - rw) / 2, (hpt - rh) / 2)))
     write_pdf_raw(path, raw, title)
 
 
 def write_pdf_raw(path, pages, title):
     """pages: dict(data — Flate-поток CMYK-картинки, w, h — её пиксели,
-    media, trim — прямоугольники в pt). Одинаковые data (один объект)
+    media, trim — прямоугольники в pt, matrix — размещение растра). Одинаковые data (один объект)
     кладутся в файл один раз. OutputIntent — зарегистрированное условие
     FOGRA39 без вшитого профиля (8 МБ): для DeviceCMYK этого достаточно,
     профиль у типографии свой."""
@@ -471,8 +504,8 @@ def write_pdf_raw(path, pages, title):
             img_ref[id(pg['data'])] = add(stream(
                 f'/Type /XObject /Subtype /Image /Width {pg["w"]} /Height {pg["h"]} '
                 f'/ColorSpace /DeviceCMYK /BitsPerComponent 8 /Filter /FlateDecode', pg['data']))
-        x0, y0, x1, y1 = pg['media']
-        content = add(stream('', f'q {num(x1 - x0)} 0 0 {num(y1 - y0)} {num(x0)} {num(y0)} cm /Im0 Do Q'.encode()))
+        matrix = ' '.join(num(v) for v in pg['matrix'])
+        content = add(stream('', f'q {matrix} cm /Im0 Do Q'.encode()))
         kids.append(add(f'<< /Type /Page /Parent 2 0 R /MediaBox {arr(pg["media"])} /BleedBox {arr(pg["media"])} '
                         f'/TrimBox {arr(pg["trim"])} '
                         f'/Resources << /XObject << /Im0 {img_ref[id(pg["data"])]} 0 R >> >> '
@@ -516,8 +549,11 @@ def split_pdf(path, limit_mb):
         x = p.get_images(full=True)[0][0]
         if x not in streams:                               # повторы карт — один поток, как в исходнике
             streams[x] = src.xref_stream_raw(x)
+        # Сохраняем размещение картинки, включая дробную поправку белых полей.
+        rect = fitz.Rect(p.get_image_info()[0]['bbox']) * ~p.transformation_matrix
         pages.append(dict(data=streams[x], w=int(src.xref_get_key(x, 'Width')[1]),
                           h=int(src.xref_get_key(x, 'Height')[1]),
+                          matrix=(rect.width, 0, 0, rect.height, rect.x0, rect.y0),
                           media=nums('MediaBox', p.xref), trim=nums('TrimBox', p.xref)))
     title = src.metadata.get('title') or ''
     limit = limit_mb * 1e6 - 100_000                      # запас на обвязку PDF
@@ -543,6 +579,8 @@ def split_pdf(path, limit_mb):
             x = pp.get_images(full=True)[0][0]
             assert d.xref_stream_raw(x) == pages[i]['data'], f'{part}: стр. {i + 1} не совпала с исходником'
             assert abs(pp.trimbox.width - src[i].trimbox.width) < 0.01, f'{part}: TrimBox стр. {i + 1}'
+            rect = fitz.Rect(pp.get_image_info()[0]['bbox'])
+            assert abs(rect - fitz.Rect(src[i].get_image_info()[0]['bbox'])) < 0.01, f'{part}: размещение стр. {i + 1}'
         d.close()
         mb = os.path.getsize(part) / 1e6
         assert mb <= limit_mb or len(g) == 1, f'{part}: {mb:.1f} МБ'
@@ -552,7 +590,7 @@ def split_pdf(path, limit_mb):
 
 
 # ── Самопроверка ──────────────────────────────────────────────────────
-def check_pdf(path, rasters, k, trim_mm=None, page_mm=None):
+def check_pdf(path, rasters, k, trim_mm=None, page_mm=None, raster_mm=None):
     """Перечитывает PDF: размер страницы (page_mm, если задан), TrimBox
     (trim_mm по центру или вся страница), на странице ровно одна
     CMYK-картинка 300·k ppi (при page_mm — в пределах 0,5 %), ни шрифтов,
@@ -578,7 +616,13 @@ def check_pdf(path, rasters, k, trim_mm=None, page_mm=None):
                 f'{where}: страница {pr.width / 72 * 25.4:.2f}×{pr.height / 72 * 25.4:.2f} мм, ждал {page_mm}'
         xref, _, w, h, bpc, cs = imgs[0][:6]
         assert cs == 'DeviceCMYK' and bpc == 8 and (w, h) == im.size, f'{where}: {cs} {bpc} {w}×{h}'
-        for ppi in (w / (pr.width / 72), h / (pr.height / 72)):
+        rect = fitz.Rect(page.get_image_info()[0]['bbox'])
+        if raster_mm:
+            rw, rh = (n * 72 / 25.4 for n in raster_mm)
+            assert abs(rect.width - rw) < 0.001 and abs(rect.height - rh) < 0.001, f'{where}: размер растра {rect}'
+            assert abs(rect.x0 + rect.x1 - pr.width) < 0.001 and abs(rect.y0 + rect.y1 - pr.height) < 0.001, \
+                f'{where}: растр не по центру {rect}'
+        for ppi in (w / (rect.width / 72), h / (rect.height / 72)):
             tol = 300 * k * 0.005 if page_mm else 0.01
             assert abs(ppi - 300 * k) < tol, f'{where}: {ppi:.2f} ppi'
         if xref not in decoded:
@@ -594,15 +638,18 @@ def check_pdf(path, rasters, k, trim_mm=None, page_mm=None):
 def check_cut_safe(pages, geom, names):
     """Ни у одной карты краска не подходит к резу ближе geom.safe_mm.
     Возвращает наименьшее поле в мм."""
-    safe = math.ceil(geom.safe_mm * geom.px_mm)
+    mx, my = geom.margins_mm
+    dx, dy = geom.frame_mm[0] / geom.cw, geom.frame_mm[1] / geom.ch
     worst = None
     for im, name in zip(pages, names):
         a = np.array(im).max(axis=2) > 0
         ys, xs = np.nonzero(a)
-        m = min(xs.min(), ys.min(), a.shape[1] - 1 - xs.max(), a.shape[0] - 1 - ys.max())
-        assert m >= safe, f'{name}: краска в {geom.mm(m):.2f} мм от реза, нужно не меньше {geom.safe_mm:g}'
+        x = min(xs.min(), geom.tw - 1 - xs.max()) - geom.ox
+        y = min(ys.min(), geom.th - 1 - ys.max()) - geom.oy
+        m = min(mx + x * dx, my + y * dy)
+        assert m >= geom.safe_mm - 1e-6, f'{name}: краска в {m:.2f} мм от реза, нужно не меньше {geom.safe_mm:g}'
         worst = m if worst is None else min(worst, m)
-    return geom.mm(worst)
+    return worst
 
 
 def check_back_white(back_canvas_cmyk, geom, scale):
@@ -686,27 +733,34 @@ def contact_sheet(cards, thumb_w, cols):
 
 
 # ── main ──────────────────────────────────────────────────────────────
-def main():
-    ap = argparse.ArgumentParser(description='PDF колоды для типографии: лица и рубашка отдельными файлами.')
+def main(default_deck=None):
+    ap = argparse.ArgumentParser(description='Печать карт. Каждая колода получает отдельные PDF лиц и рубашки.')
+    if default_deck:
+        ap.set_defaults(deck=default_deck)
+    else:
+        ap.add_argument('--deck', choices=(*BACKS, 'all'),
+                        help='cards — игровые карты, chars — персонажи, roles — роли, all — все три пары. '
+                             'С этим ключом печатается полный тираж по qty. Без ключа — проба игровых карт.')
     ap.add_argument('--lang', choices=('en', 'ru'), default='en')
     ap.add_argument('--layout', choices=('card', 'sheet'), default='card',
                     help='card — страница = карта 56×87 (типография делает спуск сама); sheet — листы A4 3×3')
-    ap.add_argument('--per-group', type=int, default=5, help='разных названий из группы; 0 — все')
+    ap.add_argument('--per-group', type=int, help='разных названий из группы игровых карт (проба — 5, 0 — все)')
     ap.add_argument('--ids', type=int, nargs='+', help='конкретные ID вместо отбора по группам')
     ap.add_argument('--qty', action='store_true', help='каждую карту — в количестве qty')
     ap.add_argument('--exclude', type=int, nargs='+', default=[], help='ID, которые в этот раз не печатать')
     ap.add_argument('--drafts', action='store_true', help='печатать и черновики (тег draft)')
     ap.add_argument('--dpi', type=int, choices=(300, 600), default=300)
-    ap.add_argument('--back-scale', type=float, default=BACK_SCALE, help='размер рисунка рубашки от кадра')
-    ap.add_argument('--back', default=BACK, help='файл рубашки (роли — media/backs/role.png, персонажи — character.png)')
+    ap.add_argument('--back-scale', type=float, default=BACK_SCALE, help='доля кадра под рисунок рубашки (по умолчанию 1)')
+    ap.add_argument('--back', help='своя рубашка для одной колоды (по умолчанию выбирается по группе)')
     ap.add_argument('--safe-mm', type=float, default=CUT_SAFE_MM,
-                    help='от рамки до реза не меньше, мм; 0 — рамка в натуральную величину (поле 2,1 мм)')
+                    help='белое поле внутри реза с каждой стороны, мм (по умолчанию %(default)g, рамка 53×84 мм). '
+                         '0 — натуральная маска 611×978 при 300 ppi с полем около 2,1 мм')
     ap.add_argument('--combined', action='store_true', help='sheet: лица и рубашки в одном PDF вперемежку')
     ap.add_argument('--sheet-bleed', type=float, default=5.0, help='sheet: белый вылет листа, мм (ottisk: 5)')
     ap.add_argument('--gap', type=float, default=GAP_MM, help='sheet: промежуток между картами, мм')
     ap.add_argument('--radius', type=float, default=RADIUS_MM, help='sheet: радиус скругления углов пунктира, мм')
     ap.add_argument('--out', default='print', help='папка для PDF')
-    ap.add_argument('--name', help='база имени файлов; по умолчанию cards_|sheets_<lang>[_test<N>]_<дата>')
+    ap.add_argument('--name', help='база имени файлов для одной колоды вместо <колода>_<язык>_<дата>')
     ap.add_argument('--preview', help='папка для PNG soft-proof')
     ap.add_argument('--split', metavar='PDF', help='не собирать, а порезать готовый PDF на части под почту')
     ap.add_argument('--split-mb', type=float, default=20, help='предел части для --split, МБ (Gmail — 25 на письмо)')
@@ -717,37 +771,63 @@ def main():
         split_pdf(a.split, a.split_mb)
         return
 
+    if a.deck == 'all' and (a.layout != 'card' or a.ids or a.per_group or a.back or a.name):
+        ap.error('--deck all собирает три полных пары с собственными рубашками и именами. Для выборки укажите одну колоду.')
+    if a.combined and a.layout != 'sheet':
+        ap.error('--combined — только для --layout sheet')
+    if not 0 < a.back_scale <= 1:
+        ap.error('--back-scale должен быть больше 0 и не больше 1')
+    try:
+        geom = CardGeom(k, a.safe_mm)
+    except ValueError as e:
+        ap.error(str(e))
+
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:   # колода — из самой картотеки, как её видит браузер
         b = p.chromium.launch(executable_path=CHROME)
         pg = b.new_page()
-        pg.goto(f'file:///{ROOT.replace(os.sep, "/")}/app.html?embed=0', wait_until='load')
+        pg.add_script_tag(path='js/cards.js')
         cards = pg.evaluate('() => CARDS')
         b.close()
-    picked = select(cards, a.lang, a.per_group, a.ids, a.qty, set(a.exclude), a.drafts)
+    if a.ids and not a.deck:
+        decks = {deck_for(c) for c in cards if c['id'] in a.ids}
+        if len(decks) > 1:
+            ap.error('--ids: карты с разными рубашками нужно печатать отдельно')
+        a.deck = next(iter(decks), 'cards')
+    if a.per_group is None:
+        a.per_group = 0 if a.deck else 5
+    if a.deck and not a.ids:
+        a.qty = True
+    today = datetime.date.today().isoformat()
+    for deck in (BACKS if a.deck == 'all' else [a.deck or 'cards']):
+        picked = select(cards, a.lang, a.per_group, a.ids, a.qty, set(a.exclude), a.drafts, deck)
+        build_deck(a, geom, deck, picked, today)
+
+
+def build_deck(a, geom, deck, picked, today):
+    k = geom.k
     if not picked:
-        sys.exit('нечего печатать')
+        sys.exit(f'{deck}: нечего печатать')
+    back_path = a.back or BACKS[deck]
+    print(f'{deck} — {back_path}', flush=True)
     shown = (lambda c: c.get('enDesc') or c.get('desc') or '') if a.lang == 'en' else (lambda c: c.get('desc') or '')
     todo = [c['id'] for c in {c['id']: c for c in picked}.values() if 'TODO' in shown(c)]
     if todo:
         print('внимание: в тексте карт есть «TODO», он уйдёт в печать — ' + ', '.join(f'#{i}' for i in todo))
-    today = datetime.date.today().isoformat()
-    prefix = 'cards' if a.layout == 'card' else 'sheets'
-    name = a.name or (f'{prefix}_{a.lang}' + (f'_test{a.per_group}' if a.per_group and not a.ids else '') + f'_{today}')
+    prefix = deck if a.layout == 'card' else ('sheets' if deck == 'cards' else f'sheets_{deck}')
+    sample = f'_test{a.per_group}' if deck == 'cards' and a.per_group and not a.ids else ''
+    name = a.name or f'{prefix}_{a.lang}{sample}_{today}'
     kinds = len({c['id'] for c in picked})
     if a.layout == 'card':
         print(f'{len(picked)} карт ({kinds} видов) -> {len(picked)} стр. 56×87 мм, {a.dpi} ppi, {a.lang.upper()}')
     else:
         print(f'{len(picked)} карт -> {-(-len(picked) // (COLS * ROWS))} лист(ов) A4, {a.dpi} ppi, {a.lang.upper()}')
 
-    if a.combined and a.layout != 'sheet':
-        sys.exit('--combined — только для --layout sheet')
-    geom = CardGeom(k, a.safe_mm)
     shots = render(picked, a.lang, geom)
     to_cmyk_t = ImageCms.buildTransform(ImageCms.createProfile('sRGB'), ImageCms.getOpenProfile(ICC),
                                         'RGB', 'CMYK', renderingIntent=ImageCms.Intent.PERCEPTUAL)
     canvases = {cid: geom.canvas(im) for cid, im in shots.items()}
-    back_canvas = geom.canvas(back_image(geom, a.back_scale, a.back))
+    back_canvas = geom.canvas(back_image(geom, a.back_scale, back_path))
     os.makedirs(a.out, exist_ok=True)
     f_pdf = os.path.join(a.out, f'{name}_faces.pdf')
 
@@ -756,20 +836,26 @@ def main():
         faces = [cmyk[c['id']] for c in picked]           # повторы — тот же объект, в PDF один поток
         back = to_cmyk(back_canvas, to_cmyk_t)
         b_pdf = os.path.join(a.out, f'{name}_back.pdf')
-        write_pdf(f_pdf, faces, k, f'Samurai vs Ninja — faces ({a.lang.upper()})', page_mm=TRIM_MM)
-        write_pdf(b_pdf, [back], k, 'Samurai vs Ninja — back', page_mm=TRIM_MM)
-        check_pdf(f_pdf, faces, k, page_mm=TRIM_MM)
-        check_pdf(b_pdf, [back], k, page_mm=TRIM_MM)
+        sizes = dict(page_mm=TRIM_MM, raster_mm=geom.raster_mm)
+        write_pdf(f_pdf, faces, k, f'Samurai vs Ninja - {deck} - faces ({a.lang.upper()})', **sizes)
+        write_pdf(b_pdf, [back], k, f'Samurai vs Ninja - {deck} - back', **sizes)
+        check_pdf(f_pdf, faces, k, **sizes)
+        check_pdf(b_pdf, [back], k, **sizes)
         check_back_white(back, geom, a.back_scale)
         least = check_cut_safe(list(cmyk.values()) + [back], geom, [f'#{cid}' for cid in cmyk] + ['рубашка'])
+        desc = f', описания {DESC_PT[deck]} pt' if deck in DESC_PT else ''
         print(f'страница = карта {TRIM_MM[0]:g} x {TRIM_MM[1]:g} мм ({geom.tw} x {geom.th} px), TrimBox = страница; '
-              f'рамка уменьшена до {geom.scale:.3f}: {geom.mm(geom.cw):.1f} x {geom.mm(geom.ch):.1f} мм, '
-              f'поля {geom.mm(geom.ox):.2f} / {geom.mm(geom.oy):.2f} мм')
+              f'рамка {geom.frame_mm[0]:g} x {geom.frame_mm[1]:g} мм, '
+              f'поля {geom.margins_mm[0]:.2f} / {geom.margins_mm[1]:.2f} мм{desc}')
         print(f'проверка: одна CMYK-картинка на страницу, ни шрифтов, ни векторов; '
               f'краска не ближе {least:.2f} мм к резу (нужно {geom.safe_mm:g}) — OK')
         if a.preview:
             os.makedirs(a.preview, exist_ok=True)
-            contact_sheet(list(cmyk.values()), 220, 9).save(os.path.join(a.preview, f'{name}_faces.png'))
+            if deck == 'cards':
+                overview = contact_sheet(list(cmyk.values()), 220, min(9, kinds))
+            else:
+                overview = contact_sheet(faces, 370, 3 if deck == 'chars' else 4)
+            overview.save(os.path.join(a.preview, f'{name}_faces.png'))
             soft_proof(back, geom.tw).save(os.path.join(a.preview, f'{name}_back.png'))
             soft_proof(faces[0], geom.tw).save(os.path.join(a.preview, f'{name}_card1_actual.png'))
     else:

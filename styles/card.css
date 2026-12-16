@@ -487,6 +487,11 @@
   text-shadow: none;
 }
 
+/* Портрету оставляем больше места. Этот же кегль получает PDF персонажей. */
+.card-character .card-desc {
+  font-size: 10pt;
+}
+
 /*
   Карты-роли (group: 'role') — тушевая фигура одним цветом на белом
   поле, в манере рубашки. Маски-рамки нет (app.js её не строит), арт
@@ -641,7 +646,7 @@
   font-variant: small-caps;
   color: #3a2410;
   letter-spacing: 0.02em;
-  font-size: 9pt;
+  font-size: inherit;
 }
 
 .card-desc-label-samurai {
@@ -664,7 +669,7 @@
 
 .card-desc {
   font-family: 'Salma Pro Med Narrow', 'Georgia', sans-serif;
-  font-size: 10pt;
+  font-size: 11pt;
   line-height: 0.9;
   color: #1a1208;
   text-align: left;
