@@ -119,6 +119,41 @@ $(function () {
   // надо уметь делиться.
   var LANG = /[?&]lang=en\b/.test(location.search) ? 'en' : 'ru';
 
+  var DEFAULT_CARD_FONT = 'salma';
+  var CARD_FONTS = {
+    salma: 'Salma Pro Med Narrow',
+    'sofia-sans-extra-condensed': 'Sofia Sans Extra Condensed',
+    'open-sans': 'Open Sans (75%)',
+    'ubuntu-condensed': 'Ubuntu Condensed',
+    cuprum: 'Cuprum',
+    'news-cycle': 'News Cycle',
+    arsenal: 'Arsenal',
+    'fira-sans-condensed': 'Fira Sans Condensed',
+    'pt-sans-narrow': 'PT Sans Narrow',
+    'roboto-condensed': 'Roboto Condensed',
+    'sofia-sans-condensed': 'Sofia Sans Condensed',
+    'noto-sans': 'Noto Sans Condensed'
+  };
+  var VISIBLE_CARD_FONTS = [
+    DEFAULT_CARD_FONT, 'sofia-sans-extra-condensed', 'open-sans', 'ubuntu-condensed', 'cuprum', 'news-cycle', 'arsenal'
+  ];
+  var DEFAULT_CARD_LABELS = 'italic';
+  var CARD_LABEL_STYLES = {
+    italic: 'cardLabelsItalic',
+    regular: 'cardLabelsRegular',
+    bold: 'cardLabelsBold',
+    'caps-regular': 'cardLabelsCapsRegular',
+    'caps-italic': 'cardLabelsCapsItalic',
+    'caps-bold': 'cardLabelsCapsBold'
+  };
+  var cardViewParams = new URLSearchParams(location.search);
+  var initialCardFont = cardViewParams.get('font');
+  document.documentElement.dataset.cardFont = Object.hasOwn(CARD_FONTS, initialCardFont)
+    ? initialCardFont : DEFAULT_CARD_FONT;
+  var initialCardLabels = cardViewParams.get('labels');
+  document.documentElement.dataset.cardLabels = Object.hasOwn(CARD_LABEL_STYLES, initialCardLabels)
+    ? initialCardLabels : DEFAULT_CARD_LABELS;
+
   var UI_TEXT = {
     ru: {
       docTitle:      'Картотека карточек',
@@ -128,6 +163,17 @@ $(function () {
       rulesHref:     'rules/rules.html',
       cheatLink:     '📄 Памятка A5',
       cheatHref:     'rules/cheatsheet.html',
+      reviewLink:    'Описания карт',
+      reviewHref:    'mechanics/short_text_card_ideas.html',
+      reviewCard:    'Выбрать текст ↗',
+      cardFontLabel: 'Шрифт описаний',
+      cardLabelsLabel: 'Стиль меток',
+      cardLabelsRegular: 'Прямой · 11 пт',
+      cardLabelsItalic: 'Курсив · 11 пт',
+      cardLabelsBold: 'Жирный · 11 пт',
+      cardLabelsCapsRegular: 'ПРОПИСНЫЕ · 11 пт',
+      cardLabelsCapsItalic: 'ПРОПИСНЫЕ курсивом · 11 пт',
+      cardLabelsCapsBold: 'ПРОПИСНЫЕ жирным · 11 пт',
       statTypes:     'типов карт',
       statTotal:     'карт в колоде',
       sidebarTitle:  'Статистика',
@@ -192,6 +238,17 @@ $(function () {
       rulesHref:     'rules/rules-en.html',
       cheatLink:     '📄 Cheat Sheet A5',
       cheatHref:     'rules/cheatsheet-en.html',
+      reviewLink:    'Card descriptions',
+      reviewHref:    'mechanics/short_text_card_ideas.html?lang=en',
+      reviewCard:    'Review text ↗',
+      cardFontLabel: 'Card text font',
+      cardLabelsLabel: 'Label style',
+      cardLabelsRegular: 'Regular · 11 pt',
+      cardLabelsItalic: 'Italic · 11 pt',
+      cardLabelsBold: 'Bold · 11 pt',
+      cardLabelsCapsRegular: 'UPPERCASE · 11 pt',
+      cardLabelsCapsItalic: 'UPPERCASE italic · 11 pt',
+      cardLabelsCapsBold: 'UPPERCASE bold · 11 pt',
       statTypes:     'card types',
       statTotal:     'cards in deck',
       sidebarTitle:  'Statistics',
@@ -314,6 +371,14 @@ $(function () {
   }
 
   // ── Построение блока описания карточки ───────────────────────────
+  // Мягкие переносы по словарю работают и в браузерах без своих словарей.
+  var DESC_HYPHENATORS = {};
+  if (window.createHyphenator && window.hyphenationPatternsRu && window.hyphenationPatternsEnUs) {
+    var hyphenOptions = { minWordLength: 7, html: true };
+    DESC_HYPHENATORS.ru = window.createHyphenator(window.hyphenationPatternsRu, hyphenOptions);
+    DESC_HYPHENATORS.en = window.createHyphenator(window.hyphenationPatternsEnUs, hyphenOptions);
+  }
+
   // Если в desc встречается конструкция "-ИЛИ-" (с любыми пробелами
   // вокруг), описание разбивается на части, между которыми рисуется
   // компактный аналог .group-divider — горизонтальные линии и слово
@@ -325,16 +390,23 @@ $(function () {
   // отдельный <span class="card-desc-prefix"> для стилизации (курсив).
   // Сам разделитель `|` в DOM не выводим — он только маркер в данных.
   //
-  // Порядок обработки: escapeHtml → applyLabels → typographHtml,
-  // чтобы &nbsp; применялся уже после вставки всех span и <br>.
+  // Метки распознаются до мягких переносов, а &nbsp; вставляется
+  // после обработки текста и разметки.
   function renderDescPart(text) {
     var m = /^([А-ЯЁ][А-ЯЁ\s]*?)\s*\|\s+/.exec(text);
+    var html = applyLabels(escapeHtml(m ? text.slice(m[0].length) : text));
     if (m) {
       var prefix = escapeHtml(m[1].replace(/\s+/g, ' ').trim());
-      var rest   = applyLabels(escapeHtml(text.slice(m[0].length)));
-      return typographHtml('<span class="card-desc-prefix">' + prefix + '</span> ' + rest);
+      html = '<span class="card-desc-prefix">' + prefix + '</span> ' + html;
     }
-    return typographHtml(applyLabels(escapeHtml(text)));
+    var hyphenate = DESC_HYPHENATORS[LANG];
+    if (hyphenate) {
+      // Как и у переносов CSS, по краям слова оставляем хотя бы три буквы.
+      html = hyphenate(html)
+        .replace(/(^|[^\p{L}\u00AD])(\p{L}{1,2})\u00AD/gu, '$1$2')
+        .replace(/\u00AD(?=\p{L}{1,2}(?![\p{L}\u00AD]))/gu, '');
+    }
+    return typographHtml(html);
   }
 
   // Заменяет {текст} в уже типографированной HTML-строке на
@@ -418,83 +490,82 @@ $(function () {
     return $wrap;
   }
 
-  // ── Позиционирование yellow-плашки описания ─────────────────────
-  // Плашка .card-desc-wrap встаёт впритык под нижним краем арта:
-  // top задаётся в процентах, чтобы значение оставалось корректным
-  // и на экране, и в печати (там та же карта, только шире).
-  //
-  // Функция устойчива к трём типичным гонкам:
-  //   1. Layout ещё не устоялся (image load сработал до grid-reflow) →
-  //      retry на requestAnimationFrame.
-  //   2. Salma Pro ещё не подгружен → минимальная высота описания
-  //      считается fallback-шрифтом и оказывается меньше реальной →
-  //      верхний край плашки уезжает слишком низко → sanity-clamp
-  //      удерживает результат в разумном диапазоне.
-  //   3. Cached image — жёлтый .complete + naturalWidth > 0 после
-  //      подписки на 'load' не всегда триггерит handler → руками
-  //      вызываем positionDescWrap на всех картах после первого
-  //      applyFilter() и повторно после document.fonts.ready.
-  function positionDescWrap(imgEl) {
-    if (!imgEl) return;
-    var $img = $(imgEl);
-    var $card = $img.closest('.card');
-    var $wrap = $card.find('.card-desc-wrap');
-    if (!$wrap.length) return;
+  // Плашка принимает высоту текста. Подводим под неё фон и нижние иконки.
+  function layoutCardArt(imgEl) {
+    var card = imgEl.closest('.card');
+    var wrap = card.querySelector('.card-desc-wrap');
+    var cardHeight = card.offsetHeight;
+    if (!wrap || !cardHeight) return;
 
-    var cardH = $card[0].offsetHeight;
-    var artH  = imgEl.offsetHeight;
+    var descTop = wrap.offsetTop;
+    var artHeight = imgEl.offsetHeight;
+    var minArtHeight = Math.max(0, descTop - imgEl.offsetTop + 1);
+    card.style.setProperty('--card-art-min-height', (minArtHeight / cardHeight * 100).toFixed(3) + '%');
+    card.style.setProperty('--card-description-depth', ((cardHeight - descTop) / cardHeight * 100).toFixed(3) + '%');
 
-    // Layout ещё не готов — попробуем на следующем кадре.
-    if (cardH < 80 || artH < 40) {
-      requestAnimationFrame(function () { positionDescWrap(imgEl); });
-      return;
-    }
-
-    var artBottom = imgEl.offsetTop + artH;
-
-    $wrap.css('top', '');
-    var minH = $wrap[0].scrollHeight;
-
-    var topPx  = Math.min(artBottom, cardH - minH);
-    var topPct = (topPx / cardH * 100) - 2.5;
-
-    // Sanity clamp: заголовок сидит на ~14% сверху, поэтому плашка
-    // описания не может быть выше того, а очень низко (>82%) она
-    // тоже быть не должна — там не остаётся места для текста.
-    // Если расчёт вышел за эти границы — значит layout / шрифт
-    // выдали нам мусор, показываем безопасный дефолт.
-    if (!isFinite(topPct) || topPct < 30 || topPct > 82) {
-      topPct = Math.min(82, Math.max(30, isFinite(topPct) ? topPct : 60));
-    }
-
-    $wrap.css('top', topPct.toFixed(3) + '%');
-
-    // У оптически выровненного оружия центр свободного поля поднимается
-    // на половину высоты, которую длинный текст забрал выше обычных 82%.
-    // Проценты от высоты арта сохраняют поправку при масштабировании карты;
-    // остальные арты эту CSS-переменную не используют.
-    $card[0].style.setProperty('--art-label-offset',
-      ((topPct - 82) * cardH / (2 * artH)).toFixed(3) + '%');
-
-    var $iconsOr = $card.find('.card-icons-or');
-    if ($iconsOr.length) {
-      $iconsOr.css('bottom', (100 - topPct).toFixed(3) + '%');
-    }
+    // У оптически выровненного оружия длинный текст поднимает центр арта.
+    var artLift = artHeight ? Math.min(0, descTop - cardHeight * 0.82) / (2 * artHeight) * 100 : 0;
+    card.style.setProperty('--art-label-offset', artLift.toFixed(3) + '%');
   }
 
-  // Прогнать positionDescWrap по ВСЕМ card-art'ам, которые уже
-  // загружены (в т. ч. cached, для которых 'load' мог сработать
-  // до подписки), либо готовы к замеру. Используется:
-  //   • сразу после первого applyFilter — на старте
-  //   • после document.fonts.ready — если Salma Pro подъехал позже
-  //   • на beforeprint — измеряем в контексте print media,
-  //     чтобы страница гарантированно ушла с правильными top-ами
-  function recomputeAllDescWraps() {
-    $('#grid .card-art').each(function () {
-      if (this.complete && this.naturalWidth > 0) {
-        positionDescWrap(this);
-      }
+  function layoutVisibleCardArt() {
+    document.querySelectorAll('#grid .card-item:not(.card--hidden) .card-art').forEach(layoutCardArt);
+  }
+
+  var descLayoutFrame = 0;
+  function scheduleDescLayout() {
+    if (descLayoutFrame) return;
+    descLayoutFrame = requestAnimationFrame(function () {
+      descLayoutFrame = 0;
+      layoutVisibleCardArt();
     });
+  }
+
+  function bindCardTextPicker(picker, dataKey, queryKey, defaultValue) {
+    var settings = document.documentElement.dataset;
+    picker.value = settings[dataKey];
+    picker.disabled = false;
+    picker.addEventListener('change', function () {
+      var value = picker.value;
+      settings[dataKey] = value;
+
+      // Как и у RU/EN, настройка относится к текущей ссылке.
+      var url = new URL(location.href);
+      if (value === defaultValue) url.searchParams.delete(queryKey);
+      else url.searchParams.set(queryKey, value);
+      try { history.replaceState(null, '', url); }
+      catch (e) { /* Некоторые браузеры ограничивают изменение URL у file://. */ }
+      scheduleDescLayout();
+    });
+  }
+
+  function buildCardTextPickers() {
+    var fontPicker = document.getElementById('card-font');
+    if (fontPicker) {
+      fontPicker.replaceChildren();
+      VISIBLE_CARD_FONTS.forEach(function (key) {
+        fontPicker.add(new Option(CARD_FONTS[key], key));
+      });
+      // Прежние ссылки открываются с выбранным в них шрифтом.
+      var currentFont = document.documentElement.dataset.cardFont;
+      if (!VISIBLE_CARD_FONTS.includes(currentFont)) {
+        var oldOption = new Option(CARD_FONTS[currentFont], currentFont);
+        oldOption.hidden = true;
+        fontPicker.add(oldOption);
+      }
+      bindCardTextPicker(fontPicker, 'cardFont', 'font', DEFAULT_CARD_FONT);
+    }
+
+    var labelsPicker = document.getElementById('card-labels');
+    if (labelsPicker) {
+      labelsPicker.replaceChildren();
+      Object.entries(CARD_LABEL_STYLES).forEach(function ([key, translation]) {
+        var option = new Option(t(translation), key);
+        option.dataset.i18n = translation;
+        labelsPicker.add(option);
+      });
+      bindCardTextPicker(labelsPicker, 'cardLabels', 'labels', DEFAULT_CARD_LABELS);
+    }
   }
 
   // ── Построение тегов типов на карточке ───────────────────────────
@@ -686,11 +757,12 @@ $(function () {
       var $target = $descContent.hasClass('card-desc--split')
         ? $descContent.find('.card-desc-part').first()
         : $descContent;
+      // Пробел после точки позволяет переносить соседние метки и начало описания.
       // prepend ставит в начало, поэтому идём с конца — порядок как в icons[]
       marks.slice().reverse().forEach(function (icon) {
         $target.prepend($('<span>', {
           class: 'card-block-' + icon,
-          text: MARK_LABELS[icon][LANG === 'en' ? 'en' : 'ru'] + '\u00A0·'
+          text: MARK_LABELS[icon][LANG === 'en' ? 'en' : 'ru'] + '\u00A0· '
         }));
       });
       if (blockLabels.length) {
@@ -698,12 +770,12 @@ $(function () {
           class: 'card-block-types',
           // Перед точкой-разделителем NBSP: точка не отрывается от слова
           // и не уезжает одна на новую строку (Вмешательство · Модификатор).
-          text: blockLabels.join('\u00A0· ') + '\u00A0·'
+          text: blockLabels.join('\u00A0· ') + '\u00A0· '
         }));
       }
     }
 
-    return $('<div>', { class: 'card-desc-wrap' }).append(
+    return $('<div>', { class: 'card-desc-wrap', lang: LANG }).append(
       $('<img>', { class: 'card-delimiter', src: delimiterSrc(card), alt: '', draggable: false }),
       $descContent
     );
@@ -823,6 +895,11 @@ $(function () {
   }
 
   function buildArtReview(cardId) {
+    var card = CARD_BY_ID[cardId];
+    var textLink = card.desc && !(card.tags || []).includes('trash') ? $('<a>', {
+      class: 'card-description-link', target: '_blank', rel: 'noopener',
+      'data-i18n': 'reviewCard', 'data-review-id': cardId
+    }) : null;
     return $('<div>', { class: 'card-art-review' }).append(
       $('<span>', { class: 'card-art-status' }),
       $('<button>', {
@@ -831,7 +908,8 @@ $(function () {
       $('<button>', {
         class: 'card-art-action', type: 'button', value: ART_STATUS.REQUIRES_REDRAW, text: 'REDRAW'
       }),
-      $('<span>', { class: 'card-art-feedback', role: 'status' })
+      $('<span>', { class: 'card-art-feedback', role: 'status' }),
+      textLink
     ).on('click', '.card-art-action', function (e) {
       e.stopPropagation();
       saveArtStatus(CARD_BY_ID[cardId], this.value);
@@ -841,9 +919,7 @@ $(function () {
   }
 
   // ── Построение карточки ───────────────────────────────────────────
-  function buildCard(card) {
-    var typeClasses = $.map(card.types, function (t) { return 'type-' + t; }).join(' ');
-
+  function buildCardFace(card) {
     // Фон плашки заголовка. Тот же цвет идёт в заливку кружка типа —
     // один в один. У персонажей здесь null: плашке и кружку бумажный
     // фон задаёт CSS (.card-character .card-title-wrap / -group-fill).
@@ -859,7 +935,7 @@ $(function () {
     var isRole = card.group === 'role';
 
     // Внутренний блок арта — маска + заголовок + описание
-    var $card = $('<div>', { class: 'card' }).append(
+    return $('<div>', { class: 'card' }).append(
 
       // Слой 0: фон группы (только для weapon)
       card.group === 'weapon'
@@ -880,13 +956,9 @@ $(function () {
         : null,
 
       // Слой 1: арт (самый нижний).
-      // Позиционирование yellow-плашки описания вычисляется через
-      // positionDescWrap (см. определение ниже) — оно retry-safe:
-      // если layout ещё не готов / шрифт не загрузился, откладывает
-      // повторный замер до следующего кадра.
       $('<img>', { class: 'card-art', src: card.img, alt: card.title, loading: 'lazy' })
         .on('load', function () {
-          positionDescWrap(this);
+          layoutCardArt(this);
         }),
 
       // Слой 2: иконки из icons[] — вертикальный стек в левом верхнем углу арта
@@ -976,6 +1048,40 @@ $(function () {
       // Слой 4: жёлтая плашка с описанием внизу (только если есть текст)
       buildDescWrap(card)
     );
+  }
+
+  function cardItemAttributes(card) {
+    var typeClasses = $.map(card.types, function (type) { return 'type-' + type; }).join(' ');
+    return {
+      class: 'card-item ' + typeClasses +
+             (card.group === 'character' ? ' card-character' : '') +
+             (card.group === 'role' ? ' card-role' : ''),
+      'data-card-id': card.id,
+      'data-types': card.types.join(' '),
+      'data-group': card.group || 'action',
+      'data-qty': card.qty || 1,
+      'data-tags': (card.tags || []).join(' '),
+      'data-icons': (card.icons || []).join(' '),
+      'data-has-todo': ((card.desc || '').toLowerCase().indexOf('todo') !== -1 ||
+                        (card.img  || '').indexOf('card_todo.png') !== -1) ? '1' : null
+    };
+  }
+
+  // На странице сравнения рендерим только лицевую сторону карты.
+  if (document.body.classList.contains('description-review')) {
+    window.CardPreview = {
+      build: function (card, lang) {
+        LANG = lang === 'en' ? 'en' : 'ru';
+        return $('<div>', cardItemAttributes(card)).append(buildCardFace(card))[0];
+      },
+      layout: function (root) {
+        root.querySelectorAll('.card-art').forEach(layoutCardArt);
+      }
+    };
+    return;
+  }
+
+  function buildCard(card) {
 
     // Кнопка «поделиться» — видна только когда карта в зуме (CSS),
     // ставит location.hash = card-<ID> и копирует полный URL в буфер.
@@ -994,8 +1100,15 @@ $(function () {
       // Embed-URL — для вставки в iframe: показывает только эту карту
       // на белом фоне. Обычный hash-URL обновляем для навигации внутри
       // приложения (зум при перезагрузке), но в буфер кладём embed.
-      var embedUrl = window.location.origin + window.location.pathname +
-                     '?embed=' + card.id;
+      var embedUrl = new URL(location.href);
+      embedUrl.search = '';
+      embedUrl.hash = '';
+      embedUrl.searchParams.set('embed', card.id);
+      if (LANG === 'en') embedUrl.searchParams.set('lang', 'en');
+      var font = document.documentElement.dataset.cardFont;
+      if (font !== DEFAULT_CARD_FONT) embedUrl.searchParams.set('font', font);
+      var labelStyle = document.documentElement.dataset.cardLabels;
+      if (labelStyle !== DEFAULT_CARD_LABELS) embedUrl.searchParams.set('labels', labelStyle);
       if (location.hash !== '#' + hash) {
         location.hash = hash;
       }
@@ -1012,13 +1125,13 @@ $(function () {
       }
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(embedUrl).then(
+        navigator.clipboard.writeText(embedUrl.href).then(
           function () { flash('✓', 'card-share-btn--ok'); },
           function () { flash('✗', 'card-share-btn--err'); }
         );
       } else {
         // Fallback для контекстов без Clipboard API (file://, старые браузеры)
-        window.prompt('Скопируйте ссылку:', embedUrl);
+        window.prompt('Скопируйте ссылку:', embedUrl.href);
       }
     }).on('mousedown', function (e) { e.stopPropagation(); });
 
@@ -1030,25 +1143,7 @@ $(function () {
       EMBED_ID ? null : buildArtReview(card.id)
     );
 
-    var $item = $('<div>', {
-      // card-character — отдельный модификатор для карт-персонажей,
-      // позволяет CSS-правилам подменять стили внутри (например, цвет
-      // заголовка). Добавляется только когда group === 'character'.
-      class: 'card-item ' + typeClasses +
-             (card.group === 'character' ? ' card-character' : '') +
-             (isRole ? ' card-role' : ''),
-      'data-card-id': card.id,
-      'data-types': card.types.join(' '),
-      'data-group': card.group || 'action',
-      'data-qty': card.qty || 1,
-      'data-tags': (card.tags || []).join(' '),
-      'data-icons': (card.icons || []).join(' '),
-      'data-has-todo': ((card.desc || '').toLowerCase().indexOf('todo') !== -1 ||
-                        (card.img  || '').indexOf('card_todo.png') !== -1) ? '1' : null
-    }).append(
-      $card,
-      $footer
-    );
+    var $item = $('<div>', cardItemAttributes(card)).append(buildCardFace(card), $footer);
 
     if (!EMBED_ID) syncArtReview($item, card);
 
@@ -1096,6 +1191,7 @@ $(function () {
     $grid.find('.card-item:hover, .card-item:focus-within, .card-item.is-zoomed').each(function () {
       positionArtReview(this);
     });
+    scheduleDescLayout();
   });
 
   // Индекс карт по id — для переключения языка. Через jQuery .data()
@@ -1290,6 +1386,7 @@ $(function () {
         $(this).toggleClass('active', activeMode === t);
       }
     });
+    scheduleDescLayout();
   }
 
   // ── Вспомогательная: установить фильтр и записать в hash ─────────
@@ -1623,20 +1720,7 @@ $(function () {
     // прямо в процессе print flow'а и мешают замерам).
     $('#grid .card-art[loading="lazy"]').removeAttr('loading');
 
-    // На печати НЕ полагаемся на JS-computed top% для .card-desc-wrap
-    // и bottom% для .card-icons-or — эта эвристика собрана под screen-
-    // layout, а при переходе в @media print у нас есть три разъезжающих
-    // фактора: (а) шрифт может рендериться другой — фаллбэк отличается,
-    // (б) offsetHeight у cached-lazy картинок иногда возвращает мусор,
-    // (в) natural aspect картинки vs 611/978 карты часто не совпадают
-    // и плашка «схлопывается» до нескольких миллиметров.
-    // Сбрасываем inline и отдаём позиционирование чистому CSS:
-    // .card-desc-wrap { bottom: 0 } + height=fit-content — плашка
-    // всегда встаёт снизу, натуральной высотой под свой текст. Иконки
-    // iconsOr возвращаются в дефолтные 14% от низа карты. Это гарантирует,
-    // что описание никогда не обрезается и не переполняется на бумаге.
-    $('#grid .card-desc-wrap').css('top', '');
-    $('#grid .card-icons-or').css('bottom', '');
+    layoutVisibleCardArt();
 
     // ── Печать рубашек ──
     // Если включён режим, после каждой страницы фронтов вставляем
@@ -1675,14 +1759,12 @@ $(function () {
     $('.print-page').each(function () {
       $(this).replaceWith($(this).children());
     });
-    // На экране мы хотим красивое JS-позиционирование yellow-плашки
-    // вплотную к нижнему краю арта — восстанавливаем его после того,
-    // как print-flow завершился и inline-стили были сброшены выше.
-    recomputeAllDescWraps();
+    layoutVisibleCardArt();
   }
 
   window.addEventListener('beforeprint', wrapForPrint);
   window.addEventListener('afterprint', unwrapAfterPrint);
+  window.matchMedia('print').addEventListener('change', scheduleDescLayout);
 
   // ── Hash-роутинг для одиночной карты ─────────────────────────────
   // Формат хеша: #card-<ID>. По нему страница автоматически зумирует
@@ -1798,6 +1880,11 @@ $(function () {
     $('[data-i18n-href]').each(function () {
       $(this).attr('href', t($(this).attr('data-i18n-href')));
     });
+    $('[data-review-id]').each(function () {
+      var url = new URL(t('reviewHref'), document.baseURI);
+      url.searchParams.set('card', this.dataset.reviewId);
+      this.href = url.href;
+    });
 
     // Кнопки фильтров.
     $('.filter-btn').each(function () {
@@ -1833,9 +1920,6 @@ $(function () {
 
     buildStats();
     applyFilter();
-    // Плашки описания пересчитываем: у английского текста другая
-    // высота, а top у .card-desc-wrap завязан на неё.
-    recomputeAllDescWraps();
 
     // Синхронизируем URL — чтобы ссылкой на английскую версию можно
     // было поделиться и чтобы перезагрузка сохраняла выбор.
@@ -1862,6 +1946,7 @@ $(function () {
   };
 
   // ── Инициализация ─────────────────────────────────────────────────
+  buildCardTextPickers();
   buildFilters();
   buildStats();
 
@@ -1880,17 +1965,8 @@ $(function () {
   // Hash вида card-<ID> — зумим карту после применения фильтра.
   applyCardHashIfAny();
 
-  // Одноразовые пересчёты позиции yellow-плашки описания:
-  //   1. следующий кадр после первого layout — на случай, если
-  //      cached-image'ам браузер не отправил 'load' после подписки;
-  //   2. document.fonts.ready — Salma Pro / Han Zi могут подгрузиться
-  //      уже после первого замера, и scrollHeight у desc окажется
-  //      меньше реальной высоты. После загрузки шрифтов пересчитываем
-  //      и подгоняем верхний край плашки заново.
-  requestAnimationFrame(recomputeAllDescWraps);
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(recomputeAllDescWraps);
-  }
+  // При смене гарнитуры может прийти ещё одна порция шрифтов после первого замера.
+  if (document.fonts) document.fonts.addEventListener('loadingdone', scheduleDescLayout);
 
   // ── Embed-режим: ?embed=<ID> ──────────────────────────────────────
   // Скрывает весь UI и показывает одну карту на белом фоне —

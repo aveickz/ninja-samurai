@@ -162,8 +162,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg0"],
     tags: ["toPrint"],
-    desc: "Вы берёте карту из колоды для себя или союзника в случае успешной атаки.",
-    enDesc: "On a successful attack, you or an ally draws a card.",
+    desc: "Вы берёте карту из колоды для себя или выбранного союзника в случае успешной атаки.",
+    enDesc: "On a successful attack, draw a card for yourself or a chosen ally.",
     img: "cards/card_4_bokken.png"
   },
   {
@@ -477,8 +477,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity2", "dmg2", "charctx", "cardctx"],
     tags: ["toPrint"],
-    desc: "При успешной атаке заберите карту из руки врага; если на цели {Кагинава}, можете забрать ещё одну случайную карту и передать её другому живому союзнику в закрытую.[NL]Любимое оружие {Така}.",
-    enDesc: "On a successful attack, take a card from the enemy's hand; if the target has {Kaginawa}, you may take one more random card and pass it face down to another living ally.[NL]Favourite weapon of {Taka}.",
+    desc: "При успешной атаке заберите карту из руки врага; если на цели {Кагинава}, можете забрать ещё одну случайную карту и передать её другому выбранному союзнику в закрытую.[NL]Любимое оружие {Така}.",
+    enDesc: "On a successful attack, take a card from the enemy's hand; if the target has {Kaginawa}, you may take one more random card and pass it face down to another ally of your choice.[NL]Favourite weapon of {Taka}.",
     img: "cards/card_26_kyoketsusyoge.png"
   },
   {
@@ -647,7 +647,7 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["ranged", "dmg1"],
-    iconsOr: ["complexity2", "dmg2"],
+    iconsOr: ["complexity1", "dmg2"],
     tags: ["toPrint"],
     desc: "",
     enDesc: "",
@@ -779,7 +779,7 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity1", "dmg3", "charctx"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Атаковать им могут только {мужские} персонажи.[NL]Бьёт только первой попыткой атаки за ход.",
     enDesc: "Only {male} characters can attack with it.[NL]Strikes only as your first attack of the turn.",
     img: "cards/card_322_otsuchi.png"
@@ -792,7 +792,7 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity2", "dmg2"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Бьёт только первой попыткой атаки за ход.",
     enDesc: "Strikes only as your first attack of the turn.",
     img: "cards/card_323_nagamaki.png"
@@ -805,7 +805,7 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity1", "dmg2"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Бьёт только второй попыткой атаки за ход. Если атаку отразили, попытка не тратится.",
     enDesc: "Strikes only as your second attack of the turn. If the attack is stopped, the attempt is not used up.",
     img: "cards/card_324_kodachi.png"
@@ -818,7 +818,7 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["ranged", "dmg1", "effect8"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "В случае успешной атаки Кабурая переходит на цель эффектом: следующая атака по ней наносит на одну рану больше, после чего карта уходит в сброс.",
     enDesc: "On a successful attack, the Kaburaya passes to the target as an Effect: the next attack against them deals one wound more, then the card is discarded.",
     img: "cards/card_325_kaburaya.png"
@@ -831,7 +831,7 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity1", "dmg1", "poison", "charctx"],
-    tags: ["poison", "draft", "toPrint"],
+    tags: ["poison", "toPrint"],
     desc: "Атаковать им могут только {женские} персонажи.[NL]В случае успешной атаки по уже отравленному вы берёте карту из колоды.[NL]Любимое оружие {Минамото}.",
     enDesc: "Only {female} characters can attack with it.[NL]On a successful attack against an already poisoned player, you draw a card.[NL]Favourite weapon of {Minamoto}.",
     img: "cards/card_326_kanzashi.png"
@@ -886,7 +886,7 @@ const CARDS = [
     tags: ["toPrint"],
     desc: "Выстрел тратит две попытки атаки.[NL]Если атаку отразили защитой, цель всё равно получает 1 рану.",
     enDesc: "Firing uses up two attack attempts.[NL]If the attack is stopped by a Defense, the target still takes 1 wound.",
-    img: "cards/card_336_tanegashima.png" // TODO: подготовить вариант арта без фитильного шнура.
+    img: "cards/card_336_tanegashima.png"
   },
 
   // ── ЛОВУШКИ (стр. 7) ─────────────────────────────────────────────
@@ -897,7 +897,7 @@ const CARDS = [
     types: ["trap"],
     qty: 2,
     group: "trap",
-    icons: ["effect8","cardctx"],
+    icons: ["effect8", "cardctx"],
     tags: ["toPrint"],
     desc: "Вы забираете у атакующего три карты. Затем эта карта переходит на него эффектом: сложность атак по нему всегда равна 1 — Доспех и другие повышения сложности не спасают.[NL]Этот эффект можно снять {Сапёром}.",
     enDesc: "Take three cards from the attacker. Then this card moves onto them as an Effect: attacks against them are always complexity 1 — Armor and other complexity increases do not help.[NL]This Effect can be removed with {Sapper}.",
@@ -964,8 +964,8 @@ const CARDS = [
     group: "trap",
     icons: [],
     tags: ["toPrint"],
-    desc: "Если вы остались в живых после атаки, восстановите все жетоны жизни.",
-    enDesc: "If you survive the attack, restore all your life.",
+    desc: "Если вы пережили атаку, восстановите себе все жетоны жизни.",
+    enDesc: "If you survive the attack, restore all your life tokens.",
     img: "cards/card_phoenix_breath.png"
   },
   {
@@ -1109,8 +1109,8 @@ const CARDS = [
     group: "defense",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Только от метательной атаки: она не проходит и летит обратно в атакующего с базовой силой оружия. От рикошета можно защититься.[NL]{Хандзо} может направить рикошет в любого живого врага вместо атакующего.",
-    enDesc: "Thrown attacks only: the attack fails and flies back at the attacker at the weapon's base power. The target may defend against the ricochet.[NL]{Hanzo} may redirect the ricochet to any living enemy instead of the attacker.",
+    desc: "Только от метательной атаки: она не проходит и летит обратно в атакующего с базовой силой оружия. От рикошета можно защититься.[NL]{Хандзо} может направить рикошет на выбранного врага вместо атакующего.",
+    enDesc: "Thrown attacks only: the attack fails and flies back at the attacker at the weapon's base power. The target may defend against the ricochet.[NL]{Hanzo} may redirect the ricochet to a chosen enemy instead of the attacker.",
     img: "cards/card_44_rikoshet.png"
   },
   {
@@ -1135,8 +1135,8 @@ const CARDS = [
     group: "intervention",
     icons: ["defense"],
     tags: ["toPrint"],
-    desc: "Можно сыграть в любой момент за любого игрока.[NL]Можно защитить другого игрока даже под {Беззащитностью}; сам эффект остаётся.",
-    enDesc: "May be played at any time, for any player.[NL]May protect another player even under {Defenseless}; the Effect remains.",
+    desc: "Можно сыграть в любой момент за себя или выбранного игрока.[NL]Можно защитить другого игрока даже под {Беззащитностью}; сам эффект остаётся.",
+    enDesc: "May be played at any time, for yourself or a chosen player.[NL]May protect another player even under {Defenseless}; the Effect remains.",
     img: "cards/card_56_blok.png"
   },
 
@@ -1215,8 +1215,8 @@ const CARDS = [
     group: "stance",
     icons: [],
     tags: ["toPrint"],
-    desc: "Раз в свой ход вы можете восстановить жетон жизни любому игроку.[NL]Любое ваше лечение заодно снимает с игрока яд и один эффект на ваш выбор.",
-    enDesc: "Once per turn you may restore 1 life to any player.[NL]Whenever you restore life to a player, also clear their Poison and one Effect of your choice.",
+    desc: "Раз в свой ход вы можете восстановить жетон жизни себе или выбранному игроку.[NL]Любое ваше лечение заодно снимает с игрока яд и один эффект на ваш выбор.",
+    enDesc: "Once on your turn you may restore 1 life to yourself or a chosen player.[NL]Whenever you restore life to a player, also clear their Poison and one Effect of your choice.",
     img: "cards/card_62_kapellan.png"
   },
   {
@@ -1278,7 +1278,7 @@ const CARDS = [
     qty: 2,
     group: "stance",
     icons: ["rolectx"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Атаки оружием клана более эффективны.[NL]{Самурай} Катана и Вакидзаси: +1 рана.[NL]{Ниндзя} Кунай и Сюрикен: +1 рана.",
     enDesc: "Attacks with clan weapons are more effective.[NL]{Samurai} Katana and Wakizashi: +1 wound.[NL]{Ninja} Kunai and Shuriken: +1 wound.",
     img: "cards/card_1167_voin_klana.png",
@@ -1374,7 +1374,7 @@ const CARDS = [
     qty: 1,
     group: "modifier",
     icons: ["rolectx"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Этот модификатор может сыграть только {Самурай}, атакующий Катаной. Цель атаки сразу умирает при любой сложности. Защита и вмешательства невозможны. Ловушки не срабатывают.",
     enDesc: "Only a {Samurai} attacking with a Katana may play this Modifier. The target dies immediately regardless of complexity. Defense and Interventions cannot be played. Traps do not trigger.",
     img: "cards/card_70_gnev_syoguna.png"
@@ -1556,7 +1556,7 @@ const CARDS = [
     qty: 1,
     group: "modifier",
     icons: [],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "+1 к силе атаки.[NL]{Если атака убивает} посмертный эффект персонажа цели не срабатывает.",
     enDesc: "+1 attack power.[NL]{If the attack kills} the target character's death effect does not fire.",
     img: "cards/card_1085_podavlenie.png"
@@ -1570,8 +1570,8 @@ const CARDS = [
     group: "intervention",
     icons: ["modifier"],
     tags: ["toPrint"],
-    desc: "Сыграйте на свою атаку или атаку {союзника}. После этого любой союзник может положить поверх свой модификатор как вмешательство.",
-    enDesc: "Play it on your attack or an {ally}'s attack. Any ally may then put a Modifier on top of it as an Intervention.",
+    desc: "Сыграйте на свою атаку или атаку выбранного {союзника}. После этого любой союзник может положить поверх свой модификатор как вмешательство.",
+    enDesc: "Play it on your attack or a chosen {ally}'s attack. Any ally may then put a Modifier on top of it as an Intervention.",
     img: "cards/card_1032_renkei.png"
   },
   // ── ГРУППОВЫЕ ДЕЙСТВИЯ (стр. 12) ─────────────────────────────────
@@ -1584,8 +1584,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "Все живые игроки восстанавливают 1 жетон жизни. -ИЛИ- Все живые игроки снимают с себя яд.",
-    enDesc: "Every living player restores 1 life. -OR- Every living player clears Poison.",
+    desc: "Все игроки восстанавливают 1 жетон жизни. -ИЛИ- Все игроки снимают с себя яд.",
+    enDesc: "Every player restores 1 life. -OR- Every player clears Poison.",
     img: "cards/card_81_onsen.png"
   },
   {
@@ -1597,8 +1597,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "Остальные активные игроки скидывают карту защиты или оружия, либо отдают вам карту из руки на свой выбор.",
-    enDesc: "Each other living player discards a Defense or a Weapon, or hands you a card of their choice from their hand.",
+    desc: "Остальные игроки скидывают карту защиты или оружия, либо отдают вам карту из руки на свой выбор.",
+    enDesc: "Each other player discards a Defense or a Weapon, or hands you a card of their choice from their hand.",
     img: "cards/card_82_mirotvortsy.png"
   },
   {
@@ -1610,8 +1610,8 @@ const CARDS = [
     group: "aoe",
     icons: ["cardctx", "charctx"],
     tags: ["toPrint"],
-    desc: "Все остальные активные игроки сбрасывают свои стойки и ловушки; {Сайго} сохраняет их.[NL]Аура {Ровный строй} сбрасывается со стола у любого владельца, включая вас и Сайго.",
-    enDesc: "Every other living player discards their Stance and Trap; {Saigo} keeps his.[NL]Discard the {Closed Ranks} Aura from the table, regardless of its owner, including you or Saigo.",
+    desc: "Все остальные игроки сбрасывают свои стойки и ловушки; {Сайго} сохраняет их.[NL]Аура {Ровный строй} сбрасывается со стола у любого владельца, включая вас и Сайго.",
+    enDesc: "Every other player discards their Stance and Trap; {Saigo} keeps his.[NL]Discard the {Closed Ranks} Aura from the table, regardless of its owner, including you or Saigo.",
     img: "cards/card_83_potasovka.png"
   },
   {
@@ -1623,8 +1623,8 @@ const CARDS = [
     group: "aoe",
     icons: ["poison", "cardctx"],
     tags: ["poison", "toPrint"],
-    desc: "Вы берёте 4 карты из колоды, остальные активные игроки берут по 1 карте. -ИЛИ- Все активные игроки берут по 2 карты из колоды.[NL]{В паре с Ядом фугу} все активные враги также отравляются.[NL]{В паре с Травяным сбором} все активные союзники восстанавливают по 1 жизни.",
-    enDesc: "You draw 4 cards and each other living player draws 1. -OR- Every living player draws 2 cards.[NL]{Paired with Fugu Poison} every living enemy is also Poisoned.[NL]{Paired with Herbal Remedy} every living ally restores 1 life.",
+    desc: "Вы берёте 4 карты из колоды, остальные игроки берут по 1 карте. -ИЛИ- Все игроки берут по 2 карты из колоды.[NL]{В паре с Ядом фугу} все враги также отравляются.[NL]{В паре с Травяным сбором} все союзники восстанавливают по 1 жизни.",
+    enDesc: "You draw 4 cards and each other player draws 1. -OR- Every player draws 2 cards.[NL]{Paired with Fugu Poison} every enemy is also Poisoned.[NL]{Paired with Herbal Remedy} every ally restores 1 life.",
     img: "cards/card_84_chaynaya_tseremoniya.png"
   },
   {
@@ -1648,7 +1648,7 @@ const CARDS = [
     qty: 2,
     group: "aoe",
     icons: [],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Играется вместе с {Древковым} оружием или Нодати и тратит попытку атаки. Минуя ловушки, каждый враг получает атаку силой этого оружия (без бонусов, но с его ядом) — от неё можно защититься.",
     enDesc: "Played together with a {Polearm} weapon or a Nodachi; uses up an attack attempt. Ignoring Traps, every enemy takes an attack at that weapon's power (no bonuses, but with its Poison) — it may be defended.",
     img: "cards/card_86_vikhr_yarosti.png"
@@ -1662,8 +1662,8 @@ const CARDS = [
     group: "aoe",
     icons: ["thrust", "charges"],
     tags: ["toPrint"],
-    desc: "Вы и живые союзники можете сыграть с руки суммарно до трёх карт метательного оружия как вмешательства. За каждую сыгранную карту вы наносите 1 рану выпадом выбранному врагу. Цели распределяете как угодно.",
-    enDesc: "You and your living allies may play up to three Weapon cards with a thrown mode from your hands in total as Interventions. For each card played, deal 1 wound as a Thrust to an enemy of your choice. You assign the targets as you like.",
+    desc: "Вы и ваши союзники можете сыграть с руки суммарно до трёх карт метательного оружия как вмешательства. За каждую сыгранную карту вы наносите 1 рану выпадом выбранному врагу. Цели распределяете как угодно.",
+    enDesc: "You and your allies may play up to three Weapon cards with a thrown mode from your hands in total as Interventions. For each card played, deal 1 wound as a Thrust to a chosen enemy. You assign the targets as you like.",
     img: "cards/card_87_shkval_ognya.png"
   },
   {
@@ -1675,8 +1675,8 @@ const CARDS = [
     group: "aoe",
     icons: ["thrust", "poison", "charges"],
     tags: ["poison", "toPrint"],
-    desc: "За каждое отравление на столе выбранный вами игрок теряет жетон жизни.[NL]{Под аурой Бочки зловония} можете взорвать её: аура остаётся на столе, а все враги получают отравление.",
-    enDesc: "A player of your choice loses 1 life for every Poison on the table.[NL]{Under the Barrel of Stench} you may blow it up: the aura stays in play, and every enemy becomes Poisoned.",
+    desc: "Выберите себя или другого игрока. За каждое отравление на столе цель теряет жетон жизни.[NL]{Под аурой Бочки зловония} можете взорвать её: аура остаётся на столе, а все враги получают отравление.",
+    enDesc: "Choose yourself or another player. The target loses 1 life for every Poison on the table.[NL]{Under the Barrel of Stench} you may blow it up: the aura stays in play, and every enemy becomes Poisoned.",
     img: "cards/card_acid_explosion.png"
   },
   {
@@ -1701,8 +1701,8 @@ const CARDS = [
     group: "aoe",
     icons: ["thrust", "charges", "cardctx"],
     tags: ["toPrint"],
-    desc: "Остальные живые игроки сбрасывают по две карты оружия; за каждую несброшенную — одна рана.[NL]{Если у команды действует Арсенал}, любой её игрок может сбрасывать оружие с руки в счёт платы союзников.",
-    enDesc: "Each other living player discards two Weapon cards; for each one they don't discard, they take 1 wound.[NL]{If a team has an Armory Aura}, any player on that team may discard Weapon cards from their own hand to pay for allies.",
+    desc: "Остальные игроки сбрасывают по две карты оружия; за каждую несброшенную — одна рана.[NL]{Если у команды действует Арсенал}, любой её игрок может сбрасывать оружие с руки в счёт платы союзников.",
+    enDesc: "Each other player discards two Weapon cards; for each one they don't discard, they take 1 wound.[NL]{If a team has an Armory Aura}, any player on that team may discard Weapon cards from their own hand to pay for allies.",
     img: "cards/card_89_boevoy_krik.png"
   },
   {
@@ -1714,8 +1714,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "Каждый живой враг выкладывает в открытую 2 карты с руки на свой выбор (все, если их меньше двух). Сначала вы можете забрать себе одну из них. Затем каждый ваш {союзник} по очереди может забрать себе одну из оставшихся. Остальные карты возвращаются владельцам.",
-    enDesc: "Each living enemy lays 2 cards of their choice from their hand face up (all of them if they have fewer than 2). You may take one first. Then your {allies} may each take one of the remaining cards in turn. Return the rest to their owners.",
+    desc: "Каждый враг выкладывает в открытую 2 карты с руки на свой выбор (все, если их меньше двух). Сначала вы можете забрать себе одну из них. Затем каждый ваш {союзник} по очереди может забрать себе одну из оставшихся. Остальные карты возвращаются владельцам.",
+    enDesc: "Each enemy lays 2 cards of their choice from their hand face up (all of them if they have fewer than 2). You may take one first. Then your {allies} may each take one of the remaining cards in turn. Return the rest to their owners.",
     img: "cards/card_obisk.png"
   },
   {
@@ -1726,9 +1726,9 @@ const CARDS = [
     qty: 1,
     group: "aoe",
     icons: ["charges"],
-    tags: ["trash", "draft"],
-    desc: "За каждого активного союзника, ваши союзника берут по карте из колоды.",
-    enDesc: "For each living ally, your allies each draw a card.",
+    tags: ["trash", "draft", "toPrint"],
+    desc: "За каждого союзника в игре ваши союзники берут по карте из колоды.",
+    enDesc: "For each ally in play, your allies each draw a card.",
     img: "cards/card_todo.png"
   },
   {
@@ -1739,9 +1739,9 @@ const CARDS = [
     qty: 1,
     group: "aoe",
     icons: ["charges"],
-    tags: ["draft", "trash"],
-    desc: "За каждого активного союзника, ваши союзника восстанавливают 1 жетон жизни.",
-    enDesc: "For each living ally, your allies each restore 1 life.",
+    tags: ["draft", "trash", "toPrint"],
+    desc: "За каждого союзника в игре ваши союзники восстанавливают по 1 жетону жизни.",
+    enDesc: "For each ally in play, your allies each restore 1 life.",
     img: "cards/card_todo.png"
   },
   {
@@ -1752,7 +1752,7 @@ const CARDS = [
     qty: 1,
     group: "aoe",
     icons: ["thrust", "charges"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Вы наносите по ране за каждого раненого союзника и по две — за каждого союзника на пороге смерти. Раны распределите между врагами как угодно, хоть все в одного.",
     enDesc: "Deal 1 wound for each wounded ally and 2 for each ally at death's door. Split the wounds among enemies as you like — all into one is fine.",
     img: "cards/card_3094_krik_vozmezdiya.png"
@@ -1766,8 +1766,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "Каждый активный игрок выбирает 1 карту со своей руки и кладёт её закрытой перед собой. Когда все выложили — карты сдвигаются на одну позицию по часовой стрелке (каждый получает закрытую карту соседа справа).",
-    enDesc: "Every living player picks 1 card from their hand and places it face down in front of them. Once all are down, the cards shift one seat clockwise (each player takes the face-down card of the neighbour on their right).",
+    desc: "Каждый игрок выбирает 1 карту со своей руки и кладёт её закрытой перед собой. Когда все выложили — карты сдвигаются на одну позицию по часовой стрелке (каждый получает закрытую карту соседа справа).",
+    enDesc: "Every player picks 1 card from their hand and places it face down in front of them. Once all are down, the cards shift one seat clockwise (each player takes the face-down card of the neighbour on their right).",
     img: "cards/card_1094_estafeta_mechey.png"
   },
   {
@@ -1779,8 +1779,8 @@ const CARDS = [
     group: "aoe",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Каждый живой союзник может выложить одну карту в открытую. Выложенные карты союзники разбирают по общему согласию. Сыгравший её {Таранага} позволяет выложить по две.",
-    enDesc: "Each living ally may lay one card face up. The allies then share out the cards laid by common consent. If {Taranaga} plays it, allies may lay two each.",
+    desc: "Каждый союзник может выложить одну карту в открытую. Выложенные карты союзники разбирают по общему согласию. Сыгравший её {Таранага} позволяет выложить по две.",
+    enDesc: "Each ally may lay one card face up. The allies then share out the cards laid by common consent. If {Taranaga} plays it, allies may lay two each.",
     img: "cards/card_forum.png"
   },
   {
@@ -1792,8 +1792,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "На ваше усмотрение вы перераспределяете жетоны жизни между живыми союзниками.",
-    enDesc: "Redistribute life among your living allies however you see fit.",
+    desc: "На ваше усмотрение вы перераспределяете жетоны жизни между союзниками.",
+    enDesc: "Redistribute life among your allies however you see fit.",
     img: "cards/card_1138_krovnoe_rodstvo.png"
   },
   {
@@ -1805,8 +1805,8 @@ const CARDS = [
     group: "aoe",
     icons: ["thrust", "charges", "cardctx"],
     tags: ["toPrint"],
-    desc: "Вы наносите выбранному игроку 1 рану. Один выбранный вами союзник может сыграть оружие как вмешательство, добавив ещё 1 рану.[NL]{Под союзной аурой Ровный строй} присоединиться может каждый союзник.[NL]Не более одной карты оружия с союзника.",
-    enDesc: "Deal 1 wound to a chosen player. One ally of your choice may play a Weapon as an Intervention to add 1 more wound.[NL]{Under your team's Closed Ranks Aura} every ally may join.[NL]At most one Weapon per ally.",
+    desc: "Вы наносите себе или выбранному игроку 1 рану. Один выбранный вами союзник может сыграть оружие как вмешательство, добавив ещё 1 рану.[NL]{Под союзной аурой Ровный строй} присоединиться может каждый союзник.[NL]Не более одной карты оружия с союзника.",
+    enDesc: "Deal 1 wound to yourself or a chosen player. One ally of your choice may play a Weapon as an Intervention to add 1 more wound.[NL]{Under your team's Closed Ranks Aura} every ally may join.[NL]At most one Weapon per ally.",
     img: "cards/card_shoulder_to_shoulder.png"
   },
   {
@@ -1817,9 +1817,9 @@ const CARDS = [
     qty: 1,
     group: "aoe",
     icons: [],
-    tags: ["draft", "toPrint"],
-    desc: "Выложите из колоды в открытую по одной карте на каждого живого игрока своей команды, считая себя. Раздайте их игрокам своей команды по своему усмотрению — себе тоже можно, и одному можно дать несколько.",
-    enDesc: "Reveal one card from the deck for each living player on your team, yourself included. Share them out among your team as you see fit — you may keep some yourself, and one player may receive several.",
+    tags: ["toPrint"],
+    desc: "Выложите из колоды в открытую по одной карте на себя и каждого союзника. Раздайте их игрокам своей команды по своему усмотрению — себе тоже можно, и одному можно дать несколько.",
+    enDesc: "Reveal one card from the deck for yourself and one for each of your allies. Share them out among your team as you see fit — you may keep some yourself, and one player may receive several.",
     img: "cards/card_1140_bundori.png"
   },
   {
@@ -1830,9 +1830,9 @@ const CARDS = [
     qty: 1,
     group: "aoe",
     icons: [],
-    tags: ["draft", "toPrint"],
-    desc: "Каждый ваш живой {союзник} может сразу сыграть с руки одну любую карту, кроме атаки: выставить стойку, ловушку или ауру, наложить эффект, сыграть действие. Союзники играют одновременно, не дожидаясь друг друга. Если у вашей команды лежит Стратег, сначала каждый ваш живой {союзник} берёт 1 карту из колоды.",
-    enDesc: "Each of your living {allies} may immediately play one card from their hand — anything but an attack: set up a stance, a trap or an aura, place an effect, play an action. Allies play at the same time, without waiting for each other. If your team has Strategist, each of your living {allies} first draws 1 card from the deck.",
+    tags: ["toPrint"],
+    desc: "Каждый ваш {союзник} может сразу сыграть с руки одну любую карту, кроме атаки: выставить стойку, ловушку или ауру, наложить эффект, сыграть действие. Союзники играют одновременно, не дожидаясь друг друга. Если у вашей команды лежит Стратег, сначала каждый ваш {союзник} берёт 1 карту из колоды.",
+    enDesc: "Each of your {allies} may immediately play one card from their hand — anything but an attack: set up a stance, a trap or an aura, place an effect, play an action. Allies play at the same time, without waiting for each other. If your team has Strategist, each of your {allies} first draws 1 card from the deck.",
     img: "cards/card_1142_tewake.png"
   },
   // ── ЭФФЕКТЫ постоянные/разовые (стр. 13–14) ──────────────────────
@@ -1845,8 +1845,8 @@ const CARDS = [
     group: "effect",
     icons: ["rolectx"],
     tags: ["toPrint"],
-    desc: "Все атаки по вам наносят на одну рану больше, и атакующий берёт 1 карту из колоды.[NL]{Убивший вас игрок} берёт две карты из колоды.[NL]Вражеский {ниндзя} в стойке {ассасина}, убивший вас прямой атакой, забирает у вас 2 победных очка вместо 1.",
-    enDesc: "Every attack against you deals 1 extra wound, and the attacker draws a card.[NL]{The player who kills you} draws two cards.[NL]An enemy {Ninja} in the {Assassin} stance who kills you with a direct attack takes 2 victory points from you instead of 1.",
+    desc: "Наложите Метку на себя или выбранного игрока. Все атаки по цели наносят на одну рану больше, и атакующий берёт 1 карту из колоды.[NL]{Убивший цель игрок} берёт две карты из колоды.[NL]Вражеский {ниндзя} в стойке {ассасина}, убивший цель прямой атакой, забирает у неё 2 победных очка вместо 1.",
+    enDesc: "Place the Mark on yourself or a chosen player. Every attack against the target deals 1 extra wound, and the attacker draws a card.[NL]{The player who kills the target} draws two cards.[NL]A {Ninja} in the {Assassin} stance who kills a marked enemy with a direct attack takes 2 victory points from them instead of 1.",
     img: "cards/card_90_metka_ubiytsy.png"
   },
   {
@@ -1858,8 +1858,8 @@ const CARDS = [
     group: "effect",
     icons: ["cardctx"],
     tags: ["toPrint"],
-    desc: "Вас нельзя отравить ядом.[NL]При розыгрыше снимите с себя яд и {Укус змеи}.",
-    enDesc: "You cannot be Poisoned.[NL]When played, clear your Poison and {Snakebite}.",
+    desc: "Наложите Противоядие на себя или выбранного игрока. Цель нельзя отравить ядом.[NL]При розыгрыше снимите с цели яд и {Укус змеи}.",
+    enDesc: "Place Antidote on yourself or a chosen player. The target cannot be Poisoned.[NL]When played, clear the target's Poison and {Snakebite}.",
     img: "cards/card_92_protivoyadie.png"
   },
   {
@@ -1871,8 +1871,8 @@ const CARDS = [
     group: "effect",
     icons: ["poison", "charctx"],
     tags: ["toPrint"],
-    desc: "При наложении вы отравляетесь. Яд в конце вашего хода отнимает 3 жизни вместо 2. Каждое лечение восстанавливает вам на 1 жизнь меньше (минимум 0). Отравленные атаки по вам наносят дополнительно 1 рану.[NL]На {Минамото} не действует.",
-    enDesc: "When this effect is placed on you, you become Poisoned. At the end of your turn, Poison costs you 3 lives instead of 2. Each healing effect restores 1 fewer life (minimum 0). Poisoned attacks against you deal 1 extra wound.[NL]Has no effect on {Minamoto}.",
+    desc: "При наложении отравите себя или выбранного игрока. Яд в конце хода цели отнимает 3 жизни вместо 2. Каждое лечение восстанавливает цели на 1 жизнь меньше (минимум 0). Отравленные атаки по ней наносят дополнительно 1 рану.[NL]На {Минамото} не действует.",
+    enDesc: "When you place this Effect, Poison yourself or a chosen player. At the end of the target’s turn, Poison costs them 3 life instead of 2. Each healing effect restores 1 less life (minimum 0). Poisoned attacks against them deal 1 extra wound.[NL]Has no effect on {Minamoto}.",
     img: "cards/card_92_ukus_zmeyi.png"
   },
   {
@@ -1884,8 +1884,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сложность атак по вам всегда равна 1 — Доспех и другие повышения сложности не спасают.",
-    enDesc: "Attacks against you are always complexity 1 — Armor and other complexity increases do not help.",
+    desc: "Наложите Кагинаву на себя или выбранного игрока. Сложность атак по цели всегда равна 1 — Доспех и другие повышения сложности не спасают.",
+    enDesc: "Place Kaginawa on yourself or a chosen player. Attacks against the target are always complexity 1 — Armor and other complexity increases do not help.",
     img: "cards/card_93_kaginava.png"
   },
   {
@@ -1897,8 +1897,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Выбранный игрок не может производить прямые атаки оружием.[NL]{Самураи} чтобы атаковать вас должны сбросить 1 карту.",
-    enDesc: "The chosen player cannot make direct weapon attacks.[NL]{Samurai} must discard a card to attack you.",
+    desc: "Наложите Разоружение на себя или выбранного игрока. Цель не может производить прямые атаки оружием.[NL]Чтобы атаковать цель, {самураи} должны сбросить 1 карту.",
+    enDesc: "Place Disarm on yourself or a chosen player. The target cannot make direct weapon attacks.[NL]{Samurai} must discard a card to attack the target.",
     img: "cards/card_94_razoruzhenie.png"
   },
   {
@@ -1909,9 +1909,9 @@ const CARDS = [
     qty: 1,
     group: "effect",
     icons: [],
-    tags: ["trash"],
-    desc: "TODO: Следующий игровой ход выбранный игрок будто при смерти. ЧТО-ТО сделать с этой картой! Может в стойку из вмешательства?",
-    enDesc: "TODO: For the next turn the chosen player counts as being at death's door. DO SOMETHING with this card! Maybe move it from Intervention into a Stance?",
+    tags: ["trash", "toPrint"],
+    desc: "TODO: Выберите себя или другого игрока. Следующий игровой ход цель будто при смерти. ЧТО-ТО сделать с этой картой! Может в стойку из вмешательства?",
+    enDesc: "TODO: Choose yourself or another player. For the next turn the target counts as being at death's door. DO SOMETHING with this card! Maybe move it from Intervention into a Stance?",
     img: "cards/card_95_zavesa_dyma.png"
   },
   {
@@ -1923,8 +1923,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Ваши атаки могут брать только сложность 1, и вы не можете использовать метательное оружие.",
-    enDesc: "Your attacks may only take complexity 1, and you cannot use thrown weapons.",
+    desc: "Наложите эффект на себя или выбранного игрока. Атаки цели могут брать только сложность 1, и цель не может использовать метательное оружие.",
+    enDesc: "Place this Effect on yourself or a chosen player. The target's attacks may only take complexity 1, and the target cannot use thrown weapons.",
     img: "cards/card_97_pyl_v_glaza.png"
   },
   {
@@ -1935,9 +1935,9 @@ const CARDS = [
     qty: 3,
     group: "action",
     icons: ["charges", "charctx"],
-    tags: [],
-    desc: "Выбранный игрок скидывает указанный вами эффект. За каждую дополнительно сброшенную карту можно скинуть ещё 1 эффект. За каждый такой скинутый эффект, вы восстанавливаете 1 жетон жизни любому игроку. {Норио} снимает любое число эффектов, не сбрасывая карт.",
-    enDesc: "The chosen player discards an Effect you name. For each extra card discarded, one more Effect may be removed. For every Effect removed this way, restore 1 life to any player. {Norio} removes any number of Effects without discarding cards.",
+    tags: ["toPrint"],
+    desc: "Выберите себя или другого игрока. Этот игрок скидывает указанный вами эффект. За каждую дополнительно сброшенную карту можно скинуть ещё 1 эффект. За каждый такой скинутый эффект вы восстанавливаете 1 жетон жизни себе или выбранному игроку. {Норио} снимает любое число эффектов, не сбрасывая карт.",
+    enDesc: "Choose yourself or another player. That player discards an Effect you name. For each extra card discarded, one more Effect may be removed. For every Effect removed this way, restore 1 life to yourself or a chosen player. {Norio} removes any number of Effects without discarding cards.",
     img: "cards/card_98_chasha_blagovoniy.png"
   },
   {
@@ -1949,8 +1949,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Ваши атаки не могут нанести больше одной раны.",
-    enDesc: "Your attacks cannot deal more than one wound.",
+    desc: "Наложите Слабость на себя или выбранного игрока. Атаки цели не могут нанести больше одной раны.",
+    enDesc: "Place Weakness on yourself or a chosen player. The target's attacks cannot deal more than one wound.",
     img: "cards/card_100_slabost.png"
   },
   {
@@ -1962,8 +1962,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Игрок не может защищаться от атак.",
-    enDesc: "This player cannot defend against attacks.",
+    desc: "Наложите Беззащитность на себя или выбранного игрока. Цель не может защищаться от атак.",
+    enDesc: "Place Defenseless on yourself or a chosen player. The target cannot defend against attacks.",
     img: "cards/card_101_bezzashchitnost.png"
   },
   {
@@ -1974,9 +1974,9 @@ const CARDS = [
     qty: 2,
     group: "effect",
     icons: [],
-    tags: ["trash", "draft"],
-    desc: "Выбранный игрок берёт на одну карту больше в фазе набора. TODO: remove?",
-    enDesc: "The chosen player draws one extra card in the draw phase. TODO: remove?",
+    tags: ["trash", "draft", "toPrint"],
+    desc: "Выберите себя или другого игрока. Цель берёт на одну карту больше в фазе набора. TODO: remove?",
+    enDesc: "Choose yourself or another player. The target draws one extra card in the draw phase. TODO: remove?",
     img: "cards/card_101_dukh_lidera.png"
   },
   {
@@ -1988,8 +1988,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "За ход вы можете сделать на одну прямую атаку меньше.",
-    enDesc: "You may make one fewer direct attack per turn.",
+    desc: "Наложите Бессилие на себя или выбранного игрока. За ход цель может сделать на одну прямую атаку меньше.",
+    enDesc: "Place Exhaustion on yourself or a chosen player. The target may make one fewer direct attack per turn.",
     img: "cards/card_103_bessilie.png"
   },
   {
@@ -2000,9 +2000,9 @@ const CARDS = [
     qty: 1,
     group: "effect",
     icons: [],
-    tags: ["trash"],
-    desc: "Выбранный игрок автоматически защищается от атаки. Новая механика игра и так позволяет многим помонать зашищаться.",
-    enDesc: "The chosen player automatically defends against an attack. New mechanic — the game already lets plenty of players help with defending.",
+    tags: ["trash", "toPrint"],
+    desc: "Выберите себя или другого игрока. Цель автоматически защищается от атаки. Новая механика игра и так позволяет многим помонать зашищаться.",
+    enDesc: "Choose yourself or another player. The target automatically defends against an attack. New mechanic — the game already lets plenty of players help with defending.",
     img: "cards/card_103_egida.png"
   },
   {
@@ -2014,8 +2014,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Получая любой вид урона, вы получаете на 2 раны больше. Проклятье переходит на убившего вас игрока.",
-    enDesc: "You take 2 extra wounds from any kind of damage. The Curse passes to the player who kills you.",
+    desc: "Наложите Проклятье на себя или выбранного игрока. Получая любой вид урона, цель получает на 2 раны больше. Проклятье переходит на убившего её игрока.",
+    enDesc: "Place the Curse on yourself or a chosen player. The target takes 2 extra wounds from any kind of damage. The Curse passes to the player who kills them.",
     img: "cards/card_4104_curse.png"
   },
   {
@@ -2027,8 +2027,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сложность атак по вам увеличивается на 1.",
-    enDesc: "Attacks against you are 1 harder.",
+    desc: "Сложность атак по вам или выбранному игроку увеличивается на 1.",
+    enDesc: "Attacks against you or a player of your choice are 1 harder.",
     img: "cards/card_5104_lyogkie_dospehi.png"
   },
   {
@@ -2039,9 +2039,9 @@ const CARDS = [
     qty: 1,
     group: "effect",
     icons: ["rolectx"],
-    tags: ["draft", "toPrint"],
-    desc: "Сложность атак по вам увеличивается на два.[NL]{Ниндзя} не умеют пользоваться этим доспехом.",
-    enDesc: "Attacks against you are two harder.[NL]{Ninja} cannot use this armor.",
+    tags: ["toPrint"],
+    desc: "Сложность атак по вам или выбранному игроку увеличивается на два.[NL]{Ниндзя} не умеют пользоваться этим доспехом.",
+    enDesc: "Attacks against you or a player of your choice are two harder.[NL]{Ninja} cannot use this armor.",
     img: "cards/card_armor.png"
   },
   {
@@ -2052,9 +2052,9 @@ const CARDS = [
     qty: 1,
     group: "effect",
     icons: [],
-    tags: ["draft", "toPrint"],
-    desc: "Метательные атаки по вам не проходят.[NL]Атака с Канабо или карта Щитолом снимает этот эффект.",
-    enDesc: "Ranged attacks against you have no effect.[NL]An attack with Kanabo or a Shieldbreaker card removes this Effect.",
+    tags: ["toPrint"],
+    desc: "Наложите Щит на себя или выбранного игрока. Метательные атаки по цели не проходят.[NL]Атака с Канабо или карта Щитолом снимает этот эффект.",
+    enDesc: "Place Shield on yourself or a chosen player. Ranged attacks against the target have no effect.[NL]An attack with Kanabo or a Shieldbreaker card removes this Effect.",
     img: "cards/card_7104_shchit.png"
   },
 
@@ -2068,8 +2068,8 @@ const CARDS = [
     group: "action",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Выбранный игрок избавляется от яда, получает жетон жизни и берёт одну карту из колоды.[NL]Если карту играет {Манасэ}, это групповое действие и эффект получает каждый её союзник.",
-    enDesc: "The chosen player is cured of Poison, restores 1 life and draws a card.[NL]When {Manase} plays this card, it becomes a Group Action affecting all her allies instead.",
+    desc: "Выберите себя или другого игрока. Цель избавляется от яда, получает жетон жизни и берёт одну карту из колоды.[NL]Если карту играет {Манасэ}, это групповое действие и эффект получает каждый её союзник.",
+    enDesc: "Choose yourself or another player. The target is cured of Poison, restores 1 life and draws a card.[NL]When {Manase} plays this card, it becomes a Group Action affecting all her allies instead.",
     img: "cards/card_104_vasabi.png"
   },
   {
@@ -2081,8 +2081,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "Все остальные живые игроки кладут перед собой по одной карте с руки в открытую. Вы забираете одну из них себе, остальные возвращаются владельцам.",
-    enDesc: "Every other living player lays one card from hand face up in front of them. You take one of them; the rest go back to their owners.",
+    desc: "Все остальные игроки кладут перед собой по одной карте с руки в открытую. Вы забираете одну из них себе, остальные возвращаются владельцам.",
+    enDesc: "Every other player lays one card from hand face up in front of them. You take one of them; the rest go back to their owners.",
     img: "cards/card_105_zov_predkov.png"
   },
   {
@@ -2092,10 +2092,10 @@ const CARDS = [
     types: ["action"],
     qty: 4,
     group: "action",
-    icons: ["hpctx", "charctx"],
+    icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Любой выбранный активный игрок восстанавливает 2 жетона жизни. В стойке {капеллана} восстанавливает на 1 жизнь больше.[NL]{На пороге вашей смерти} вы можете вылечить другого игрока на 3 жизни.[NL]Если карту играет {Манасэ}, это групповое действие и выбранное лечение получает каждый её союзник.",
-    enDesc: "Any living player of your choice restores 2 life. In the {Chaplain} stance, restore 1 life more.[NL]{At death's door} you may heal another player for 3 life.[NL]When {Manase} plays this card, it becomes a Group Action and all her allies receive the chosen healing instead.",
+    desc: "Восстановите себе или выбранному игроку 2 жетона жизни.[NL]В стойке {капеллана} восстановите на 1 жизнь больше.[NL]Если карту играет {Манасэ}, лечение получает вся её команда.",
+    enDesc: "Restore 2 life to yourself or a chosen player.[NL]In the {Chaplain} stance, restore 1 life more.[NL]If {Manase} plays this card, her whole team receives the healing.",
     img: "cards/card_106_shvy.png"
   },
   {
@@ -2107,8 +2107,8 @@ const CARDS = [
     group: "action",
     icons: ["rolectx"],
     tags: ["toPrint"],
-    desc: "Вы выкладываете все карты перед собой в открытую, ваши активные союзники могут забрать любые ваши карты себе, не превышая ограничение в 8 карт, остальное идёт в сброс. Потом вы умираете и победное очко другому игроку. Таким образом нельзя потерять последнее победное очко.[NL]{Ниндзя} не могут совершать Сэппуку.",
-    enDesc: "Lay all your cards face up in front of you. Your living allies may take any of them, up to the limit of 8 cards; the rest go to the discard pile. You then die and another player scores a victory point. You cannot lose your last victory point this way.[NL]{Ninja} cannot commit Seppuku.",
+    desc: "Вы выкладываете все карты перед собой в открытую, ваши союзники могут забрать любые ваши карты себе, не превышая ограничение в 8 карт, остальное идёт в сброс. Потом вы умираете, а победное очко получает другой выбранный игрок. Таким образом нельзя потерять последнее победное очко.[NL]{Ниндзя} не могут совершать Сэппуку.",
+    enDesc: "Lay all your cards face up in front of you. Your allies may take any of them, up to the limit of 8 cards; the rest go to the discard pile. You then die and another player of your choice scores a victory point. You cannot lose your last victory point this way.[NL]{Ninja} cannot commit Seppuku.",
     img: "cards/card_107_seppuku.png"
   },
   {
@@ -2132,9 +2132,9 @@ const CARDS = [
     qty: 2,
     group: "action",
     icons: [],
-    tags: ["draft", "trash"],
-    desc: "Другой выбранный активный игрок скидывает свою текущую стойку, за это вы берёте карту. Или можете сбросить эту карту, чтобы взять две новых из колоды. TODO: remove carD entirelly? Or make something else based on having a condition of having STAANCE?",
-    enDesc: "Another living player of your choice discards their current Stance, and you draw a card for it. Or discard this card to draw two new ones. TODO: remove carD entirelly? Or make something else based on having a condition of having STAANCE?",
+    tags: ["draft", "trash", "toPrint"],
+    desc: "Другой выбранный игрок скидывает свою текущую стойку, за это вы берёте карту. Или можете сбросить эту карту, чтобы взять две новых из колоды. TODO: remove carD entirelly? Or make something else based on having a condition of having STAANCE?",
+    enDesc: "Another player of your choice discards their current Stance, and you draw a card for it. Or discard this card to draw two new ones. TODO: remove carD entirelly? Or make something else based on having a condition of having STAANCE?",
     img: "cards/card_46_boevoy_banan.png"
   },
   {
@@ -2159,8 +2159,8 @@ const CARDS = [
     group: "action",
     icons: ["cardctx", "charctx"],
     tags: ["toPrint"],
-    desc: "Обезвредьте любую ловушку на столе или снимите с любого игрока эффект {Силка} или {Капкана}. {Иё} вместо обезвреживания может забрать ловушку себе в руку. -ИЛИ- Сбросьте эту карту и возьмите две карты из колоды.",
-    enDesc: "Disarm any Trap on the table or remove the {Snare} or {Bear Trap} Effect from any player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
+    desc: "Обезвредьте любую ловушку на столе или снимите с себя или выбранного игрока эффект {Силка} или {Капкана}. {Иё} вместо обезвреживания может забрать ловушку себе в руку. -ИЛИ- Сбросьте эту карту и возьмите две карты из колоды.",
+    enDesc: "Disarm any Trap on the table or remove the {Snare} or {Bear Trap} Effect from yourself or a chosen player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
     img: "cards/card_111_sapyor.png"
   },
   {
@@ -2171,9 +2171,9 @@ const CARDS = [
     qty: 1,
     group: "action",
     icons: ["rolectx"],
-    tags: [],
-    desc: "Количество жетонов жизни выбранного игрока становится равно вашему.[NL]{Ниндзя} должен сбросить одну карту для совершения действия.",
-    enDesc: "The chosen player's life becomes equal to yours.[NL]A {Ninja} must discard a card to take this action.",
+    tags: ["toPrint"],
+    desc: "Выберите себя или другого игрока. Количество жетонов жизни цели становится равно вашему.[NL]{Ниндзя} должен сбросить одну карту для совершения действия.",
+    enDesc: "Choose yourself or another player. The target's life becomes equal to yours.[NL]A {Ninja} must discard a card to take this action.",
     img: "cards/card_112_ekvilibrium.png"
   },
   {
@@ -2185,8 +2185,8 @@ const CARDS = [
     group: "action",
     icons: ["hpctx"],
     tags: ["toPrint"],
-    desc: "Восстановите все недостающие жетоны жизни. Любой другой игрок на ваш выбор берёт одну карту из колоды.[NL]{При полном здоровье} вместо одной карты — две, и можете взять карты себе.",
-    enDesc: "Restore all your missing life. Any other player of your choice draws a card.[NL]{At full health} they draw two instead, and you may keep the cards yourself.",
+    desc: "Восстановите себе все недостающие жетоны жизни. Другой выбранный игрок берёт одну карту из колоды.[NL]{При полном здоровье} вместо одной карты — две, и можете взять карты себе.",
+    enDesc: "Restore all your missing life. Another player of your choice draws a card.[NL]{At full health} they draw two instead, and you may keep the cards yourself.",
     img: "cards/card_114_peredyshka.png"
   },
   {
@@ -2198,8 +2198,8 @@ const CARDS = [
     group: "action",
     icons: ["rolectx", "cardctx", "charctx"],
     tags: ["toPrint"],
-    desc: "Выбранный игрок показывает всем свою руку до следующего действия.[NL]{Тень} не мешает выбрать игрока этой картой. Перед раскрытием руки он сбрасывает эту стойку; {Сайго} сохраняет её.[NL]{Ниндзя} может забрать любую из карт себе.",
-    enDesc: "The chosen player reveals their hand to everyone until the next action.[NL]{Shadow} does not prevent choosing a player with this card. They discard that Stance before revealing their hand; {Saigo} keeps it.[NL]A {Ninja} may take any one of those cards.",
+    desc: "Другой выбранный игрок показывает всем свою руку до следующего действия.[NL]{Тень} не мешает выбрать игрока этой картой. Перед раскрытием руки он сбрасывает эту стойку; {Сайго} сохраняет её.[NL]{Ниндзя} может забрать любую из карт себе.",
+    enDesc: "Another player of your choice reveals their hand to everyone until the next action.[NL]{Shadow} does not prevent choosing a player with this card. They discard that Stance before revealing their hand; {Saigo} keeps it.[NL]A {Ninja} may take any one of those cards.",
     img: "cards/card_114_yasnovidenie.png"
   },
   {
@@ -2211,8 +2211,8 @@ const CARDS = [
     group: "action",
     icons: ["poison", "charctx"],
     tags: ["poison", "toPrint"],
-    desc: "Отравляет выбранного активного игрока; {Минамото} может отравить и себя. Отравленная этой картой Минамото берёт две карты из колоды.",
-    enDesc: "Poisons the chosen living player; {Minamoto} may poison herself. If Minamoto is poisoned by this card, she draws two cards.",
+    desc: "Отравляет другого выбранного игрока; {Минамото} может отравить и себя. Отравленная этой картой Минамото берёт две карты из колоды.",
+    enDesc: "Poisons another player of your choice; {Minamoto} may poison herself. If Minamoto is poisoned by this card, she draws two cards.",
     img: "cards/card_116_yad_fugu.png"
   },
   {
@@ -2224,8 +2224,8 @@ const CARDS = [
     group: "action",
     icons: ["rolectx"],
     tags: ["toPrint"],
-    desc: "Вы меняетесь с выбранным игроком количеством жетонов жизни.[NL]{Самурай} должен сбросить одну карту для совершения действия.",
-    enDesc: "You and the chosen player swap life totals.[NL]A {Samurai} must discard a card to take this action.",
+    desc: "Вы меняетесь с другим выбранным игроком количеством жетонов жизни.[NL]{Самурай} должен сбросить одну карту для совершения действия.",
+    enDesc: "You and another player of your choice swap life totals.[NL]A {Samurai} must discard a card to take this action.",
     img: "cards/card_115_obmen_dush.png"
   },
   {
@@ -2249,9 +2249,9 @@ const CARDS = [
     qty: 3,
     group: "action",
     icons: [],
-    tags: ["trash"],
-    desc: "Очищает любого игрока от отравления и передаёт его любому другому. UPD: перешло в куклу вуду",
-    enDesc: "Cures any player of Poison and passes it to any other. UPD: merged into the Voodoo Doll",
+    tags: ["trash", "toPrint"],
+    desc: "Снимите отравление с себя или выбранного игрока и передайте его другому выбранному игроку. UPD: перешло в куклу вуду",
+    enDesc: "Clear Poison from yourself or a chosen player and pass it to a different player of your choice. UPD: merged into the Voodoo Doll",
     img: "cards/card_118_perelivanie_krovi.png"
   },
   {
@@ -2263,8 +2263,8 @@ const CARDS = [
     group: "action",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Сыграв эту карту, берите за каждый сброшенный жетон жизни (кроме последнего, не более трёх) новую карту из колоды. {Усивака} может сыграть её в любой момент, даже в чужой ход.",
-    enDesc: "Play this card and draw a new card for every life you spend (never your last, no more than three). {Ushiwaka} may play it at any moment, even on another player's turn.",
+    desc: "Сыграв эту карту, берите за каждый сброшенный вами жетон жизни (кроме последнего, не более трёх) новую карту из колоды. {Усивака} может сыграть её в любой момент, даже в чужой ход.",
+    enDesc: "Play this card and draw a new card for each life token you spend (never your last, no more than three). {Ushiwaka} may play it at any moment, even on another player's turn.",
     img: "cards/card_119_zhertva_krovi.png"
   },
   {
@@ -2276,8 +2276,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сыграв эту карту, можете сбросить любое необходимое количество карт, восстановив за каждую 1 жизнь.",
-    enDesc: "Play this card and discard as many cards as you need, restoring 1 life for each.",
+    desc: "Сыграв эту карту, можете сбросить любое необходимое количество карт, восстановив себе за каждую 1 жизнь.",
+    enDesc: "Play this card and discard as many cards as you need, restoring 1 life to yourself for each.",
     img: "cards/card_kampo.png"
   },
   {
@@ -2301,7 +2301,7 @@ const CARDS = [
     qty: 1,
     group: "action",
     icons: [],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Возьмите по 1 карте из колоды за каждый недостающий жетон жизни.",
     enDesc: "Draw 1 card for each life you are missing.",
     img: "cards/card_1127_kokyu.png"
@@ -2314,7 +2314,7 @@ const CARDS = [
     qty: 1,
     group: "action",
     icons: [],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Потратьте одну свою попытку атаки: выбранный {союзник} немедленно проводит атаку оружием со своей руки — вне своего хода.",
     enDesc: "Spend one of your attack attempts: a chosen {ally} immediately makes a weapon attack from their own hand, outside their turn.",
     img: "cards/card_1128_sashizu.png"
@@ -2327,9 +2327,9 @@ const CARDS = [
     qty: 1,
     group: "action",
     icons: [],
-    tags: ["draft", "toPrint"],
-    desc: "Заберите у выбранного игрока случайные карты с руки — по одной за каждый его недостающий жетон жизни.",
-    enDesc: "Take random cards from a chosen player's hand — one for each life they are missing.",
+    tags: ["toPrint"],
+    desc: "Заберите у другого выбранного игрока случайные карты с руки — по одной за каждый его недостающий жетон жизни.",
+    enDesc: "Take random cards from the hand of another player of your choice — one for each life they are missing.",
     img: "cards/card_1129_oihagi.png"
   },
   {
@@ -2341,8 +2341,8 @@ const CARDS = [
     group: "action",
     icons: ["charctx"],
     tags: ["trash", "draft", "toPrint"],
-    desc: "Выбранный игрок восстанавливает половину своих недостающих жетонов жизни, с округлением вверх.[NL]{Манасэ} может разделить эти жетоны между любыми ранеными игроками.",
-    enDesc: "The chosen player restores half of their missing life, rounded up.[NL]{Manase} may split that life among any wounded players.",
+    desc: "Восстановите себе или выбранному игроку половину недостающих жетонов жизни, с округлением вверх.[NL]{Манасэ} может разделить эти жетоны между выбранными ранеными игроками, включая себя, если она ранена.",
+    enDesc: "Restore half the missing life of yourself or a chosen player, rounded up.[NL]{Manase} may split that life among wounded players of her choice, including herself if wounded.",
     img: "cards/card_todo.png"
   },
   {
@@ -2354,8 +2354,8 @@ const CARDS = [
     group: "action",
     icons: ["rolectx"],
     tags: ["toPrint"],
-    desc: "В открытую передайте эту карту живому врагу — от {Самурая} к {Ниндзя} или обратно, внутри команды никогда; взамен он обязан дать вам одну карту по своему желанию в закрытую. В сброс эта карта не идёт.",
-    enDesc: "Pass this card face up to a living enemy — from a {Samurai} to a {Ninja} or back, never within a team; in exchange they must give you one card of their choice, face down. This card never goes to the discard pile.",
+    desc: "В открытую передайте эту карту выбранному врагу — от {Самурая} к {Ниндзя} или обратно, внутри команды никогда; взамен он обязан дать вам одну карту по своему желанию в закрытую. В сброс эта карта не идёт.",
+    enDesc: "Pass this card face up to a chosen enemy — from a {Samurai} to a {Ninja} or back, never within a team; in exchange they must give you one card of their choice, face down. This card never goes to the discard pile.",
     img: "cards/card_31121_goryachaya_kartoshka.png"
   },
   {
@@ -2367,8 +2367,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Выбранный игрок выкладывает все карты с руки в открытую. Вы и каждый ваш {союзник} забираете по одной из них себе.",
-    enDesc: "The chosen player lays their whole hand face up. You and each of your {allies} take one of those cards.",
+    desc: "Другой выбранный игрок выкладывает все карты с руки в открытую. Вы и каждый ваш {союзник} забираете по одной из них себе.",
+    enDesc: "Another player of your choice lays their whole hand face up. You and each of your {allies} take one of those cards.",
     img: "cards/card_loot_corpse.png"
   },
   {
@@ -2380,8 +2380,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сыграйте эту карту, чтобы вызвать действия, совершаемые персонажем любого игрока {после смерти}, как будто он ваш союзник.",
-    enDesc: "Play this card to trigger the abilities any player's Character performs {after death}, as if they were your ally.",
+    desc: "Сыграйте эту карту, чтобы вызвать действия, совершаемые вашим персонажем или персонажем выбранного игрока {после смерти}, как будто он ваш союзник.",
+    enDesc: "Play this card to trigger the abilities your Character or a chosen player's Character performs {after death}, as if they were your ally.",
     img: "cards/card_1123_zerkalo_dushi.png"
   },
   {
@@ -2393,8 +2393,8 @@ const CARDS = [
     group: "action",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Вы забираете себе ауру выбранного активного игрока.[NL]{Таранага} может вместо этого взять ауру в руку. У ауры с накоплением он также берёт первую карту из-под неё, а остальные сбрасывает.",
-    enDesc: "You take the Aura of the chosen living player for yourself.[NL]{Taranaga} may take it into his hand instead. If it is a Charged Aura, he also takes the first card tucked under it and discards the rest.",
+    desc: "Вы забираете себе ауру другого выбранного игрока.[NL]{Таранага} может вместо этого взять ауру в руку. У ауры с накоплением он также берёт первую карту из-под неё, а остальные сбрасывает.",
+    enDesc: "You take the Aura of another player of your choice for yourself.[NL]{Taranaga} may take it into his hand instead. If it is a Charged Aura, he also takes the first card tucked under it and discards the rest.",
     img: "cards/card_spy.png"
   },
   // ── ВМЕШАТЕЛЬСТВА (стр. 17) ───────────────────────────────────────
@@ -2407,8 +2407,8 @@ const CARDS = [
     group: "intervention",
     icons: [],
     tags: ["toPrint"],
-    desc: "Передвиньте активную ауру от одного {союзника} к другому — по согласию обоих. Один из них может быть вами.",
-    enDesc: "Move an active Aura from one {ally} to another, with the consent of both. Either of them may be you.",
+    desc: "Передвиньте действующую ауру между двумя выбранными {союзниками} — по согласию обоих. Один из них может быть вами.",
+    enDesc: "Move an Aura in play between two {allies} of your choice, with the consent of both. Either of them may be you.",
     img: "cards/card_1125_estafeta.png"
   },
   {
@@ -2419,7 +2419,7 @@ const CARDS = [
     qty: 1,
     group: "intervention",
     icons: [],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Атакующего можно подкупить, отдав за каждую рану по карте. Попытка атаки тратится, но атака не проходит.",
     enDesc: "You may bribe the attacker by giving them 1 card per wound. The attack is cancelled and its attempt is spent.",
     img: "cards/card_1126_wairo.png"
@@ -2432,9 +2432,9 @@ const CARDS = [
     qty: 1,
     group: "intervention",
     icons: [],
-    tags: [],
-    desc: "Восстановите все жетоны жизни отравленному ядом игроку и снимите само отравление.",
-    enDesc: "Restore all life to a Poisoned player and clear the Poison itself.",
+    tags: ["toPrint"],
+    desc: "Выберите отравленного игрока, в том числе себя, если вы отравлены. Восстановите ему все жетоны жизни и снимите само отравление.",
+    enDesc: "Choose a Poisoned player, including yourself if Poisoned. Restore all their life and clear their Poison.",
     img: "cards/card_120_istselenie.png"
   },
   {
@@ -2446,8 +2446,8 @@ const CARDS = [
     group: "intervention",
     icons: ["thrust", "charctx"],
     tags: ["toPrint"],
-    desc: "Сыграйте эту карту, чтобы нанести две раны отравленному ядом игроку.[NL]По {Минамото} — одна рана в любом случае и ещё одна, если она отравлена.",
-    enDesc: "Play this card to deal two wounds to a Poisoned player.[NL]Against {Minamoto}: one wound in any case, plus one more if she is Poisoned.",
+    desc: "Сыграйте эту карту, чтобы нанести две раны выбранному отравленному игроку. Если вы отравлены, можете выбрать себя.[NL]По {Минамото} — одна рана в любом случае и ещё одна, если она отравлена.",
+    enDesc: "Play this card to deal two wounds to a chosen Poisoned player. You may choose yourself if Poisoned.[NL]Against {Minamoto}: one wound in any case, plus one more if she is Poisoned.",
     img: "cards/card_122_smert_ot_fugu.png"
   },
   {
@@ -2459,8 +2459,8 @@ const CARDS = [
     group: "intervention",
     icons: ["cardctx"],
     tags: ["toPrint"],
-    desc: "Восстановите игроку 1 жизнь.[NL]{В паре с Васаби} с руки: разыграйте Васаби полностью, а Имбирь восстановит 2 жизни одному из игроков, на которых действует Васаби.",
-    enDesc: "Restore 1 life to any player.[NL]{Paired with Wasabi} from your hand: resolve Wasabi in full, and Ginger restores 2 life to one player affected by Wasabi.",
+    desc: "Восстановите себе или выбранному игроку 1 жизнь.[NL]{В паре с Васаби} с руки: разыграйте Васаби полностью, а Имбирь восстановит 2 жизни одному выбранному вами игроку из тех, на кого действует Васаби.",
+    enDesc: "Restore 1 life to yourself or a chosen player.[NL]{Paired with Wasabi} from your hand: resolve Wasabi in full, and Ginger restores 2 life to one player you choose from those affected by Wasabi.",
     img: "cards/card_122_imbir.png"
   },
   {
@@ -2472,8 +2472,8 @@ const CARDS = [
     group: "intervention",
     icons: ["thrust"],
     tags: ["toPrint"],
-    desc: "Сыграйте эту карту, чтобы нанести одну рану любому выбранному игроку. Можете сыграть её в паре с {Яри} с руки — тогда ран две.",
-    enDesc: "Play this card to deal one wound to any player of your choice. You may play it paired with a {Yari} from your hand — then it deals two wounds.",
+    desc: "Сыграйте эту карту, чтобы нанести одну рану себе или выбранному игроку. Можете сыграть её в паре с {Яри} с руки — тогда ран две.",
+    enDesc: "Play this card to deal one wound to yourself or a chosen player. You may play it paired with a {Yari} from your hand — then it deals two wounds.",
     img: "cards/card_124_udar_drakona.png"
   },
   {
@@ -2498,8 +2498,8 @@ const CARDS = [
     group: "intervention",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Любой игрок вашей команды передаёт в закрытую одну карту с руки другому игроку команды — карту и получателя выбирает отдающий.[NL]Если карту играет {Норио}, выполните эффект дважды; для каждой передачи заново выберите отдающего игрока.",
-    enDesc: "A player on your team passes one card from their hand, face down, to another player on the team — the giver chooses the card and recipient.[NL]When {Norio} plays this card, resolve its effect twice, choosing the giver separately for each transfer.",
+    desc: "Выберите себя или союзника. Этот игрок передаёт в закрытую одну карту с руки другому игроку команды. Карту и получателя выбирает отдающий.[NL]Если карту играет {Норио}, выполните эффект дважды; для каждой передачи заново выберите отдающего игрока.",
+    enDesc: "Choose yourself or an ally to pass one card from hand face down to another player on your team. The giver chooses the card and recipient.[NL]When {Norio} plays this card, resolve its effect twice, choosing the giver separately for each transfer.",
     img: "cards/card_125_ruka_pomoshchi.png"
   },
   {
@@ -2510,9 +2510,9 @@ const CARDS = [
     qty: 1,
     group: "intervention",
     icons: [],
-    tags: ["trash"],
-    desc: "Сыграйте эту карту, чтобы передать любому игроку в закрытую любую другую карту из своей руки. (ушло в руку помощи)",
-    enDesc: "Play this card to pass any other card from your hand to any player, face down. (merged into Helping Hand)",
+    tags: ["trash", "toPrint"],
+    desc: "Сыграйте эту карту, чтобы передать другому выбранному игроку в закрытую любую другую карту из своей руки. (ушло в руку помощи)",
+    enDesc: "Play this card to pass any other card from your hand to another player of your choice, face down. (merged into Helping Hand)",
     img: "cards/card_126_vestochka.png"
   },
   {
@@ -2524,8 +2524,8 @@ const CARDS = [
     group: "intervention",
     icons: ["effect8"],
     tags: ["toPrint"],
-    desc: "Выбранный игрок с его согласия притворяется мёртвым до конца текущего хода: у него остаётся 1 жетон жизни, его аура не действует.",
-    enDesc: "The chosen player, with their consent, plays dead until the end of the current turn: they keep 1 life, and their Aura does not work.",
+    desc: "Выберите себя или другого игрока с его согласия. Выбранный игрок притворяется мёртвым до конца текущего хода: у него остаётся 1 жетон жизни, его аура не действует.",
+    enDesc: "Choose yourself or another player with their consent. The chosen player plays dead until the end of the current turn: they keep 1 life, and their Aura does not work.",
     img: "cards/card_127_simulyant.png"
   },
   {
@@ -2549,9 +2549,9 @@ const CARDS = [
     qty: 1,
     group: "intervention",
     icons: [],
-    tags: ["trash", "draft"],
-    desc: "Следующее действие выбранного игрока завершит его ход. Сюда не входит скидывание парных карт. TODO: непонятно, что делать с картой — в черновик 18.09.2026.",
-    enDesc: "The chosen player's next action ends their turn. Discarding paired cards does not count. TODO: unclear what to do with this card — moved to drafts 18.09.2026.",
+    tags: ["trash", "draft", "toPrint"],
+    desc: "Выберите себя или другого игрока. Следующее действие выбранного игрока завершит его ход. Сюда не входит скидывание парных карт. TODO: непонятно, что делать с картой — в черновик 18.09.2026.",
+    enDesc: "Choose yourself or another player. The chosen player's next action ends their turn. Discarding paired cards does not count. TODO: unclear what to do with this card — moved to drafts 18.09.2026.",
     img: "cards/card_dream_of_ekai.png"
   },
   {
@@ -2563,8 +2563,8 @@ const CARDS = [
     group: "intervention",
     icons: ["cardctx"],
     tags: ["toPrint"],
-    desc: "В ответ на карту защиты сбросьте её без эффекта. Цель больше не может защищаться от этой атаки, но союзники могут её защитить.[NL]В паре с {Канабо} с руки — 2 раны цели выпадом. -ИЛИ- Снимите {Щит} с любого игрока.",
-    enDesc: "In response to a Defense card, discard it without effect. The target can no longer defend against this attack, but allies may defend them.[NL]Paired with a {Kanabo} from your hand — deal 2 wounds to the target as a thrust. -OR- Remove {Shield} from any player.",
+    desc: "В ответ на карту защиты сбросьте её без эффекта. Цель больше не может защищаться от этой атаки, но союзники могут её защитить.[NL]В паре с {Канабо} с руки — 2 раны цели выпадом. -ИЛИ- Снимите {Щит} с себя или выбранного игрока.",
+    enDesc: "In response to a Defense card, discard it without effect. The target can no longer defend against this attack, but allies may defend them.[NL]Paired with a {Kanabo} from your hand — deal 2 wounds to the target as a thrust. -OR- Remove {Shield} from yourself or a chosen player.",
     img: "cards/card_1031_shchitolom.png"
   },
   {
@@ -2575,9 +2575,9 @@ const CARDS = [
     qty: 2,
     group: "intervention",
     icons: ["cardctx"],
-    tags: ["draft", "toPrint"],
-    desc: "Сыграйте эту карту, чтобы любой игрок на ваш выбор взял две карты из колоды.[NL]{Если у команды выбранного игрока действует Подпольная сеть}, он может сразу передать одну из двух взятых карт любому другому живому игроку своей команды в закрытую.",
-    enDesc: "Play this card to have any player of your choice draw two cards.[NL]{If their team has a Shadow Network Aura}, that player may immediately pass one of those two cards face down to any other living player on their team.",
+    tags: ["toPrint"],
+    desc: "Сыграв эту карту, выберите себя или другого игрока. Выбранный игрок берёт две карты из колоды.[NL]{Если у команды выбранного игрока действует Подпольная сеть}, он может сразу передать одну из двух взятых карт другому игроку своей команды на свой выбор в закрытую.",
+    enDesc: "Play this card and choose yourself or another player. The chosen player draws two cards.[NL]{If their team has a Shadow Network Aura}, that player may immediately pass one of those two cards face down to another player of their choice on their team.",
     img: "cards/card_1141_hikyaku.png"
   },
 
@@ -2591,8 +2591,8 @@ const CARDS = [
     group: "action",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Заберите одну случайную карту с руки любого активного игрока. {Така} забирает две.",
-    enDesc: "Take one random card from the hand of any living player. {Taka} takes two.",
+    desc: "Заберите одну случайную карту с руки другого выбранного игрока. {Така} забирает две.",
+    enDesc: "Take one random card from the hand of another player of your choice. {Taka} takes two.",
     img: "cards/card_128_vorovstvo.png"
   },
   {
@@ -2604,8 +2604,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Можете выбрать отравление или любой эффект на столе и переложить его на любого игрока.",
-    enDesc: "Choose a Poison or any Effect on the table and move it onto any player.",
+    desc: "Можете выбрать отравление или любой эффект на столе и переложить его на себя или выбранного игрока.",
+    enDesc: "Choose a Poison or any Effect on the table and move it onto yourself or a chosen player.",
     img: "cards/card_130_kukla_vudu.png"
   },
   {
@@ -2616,9 +2616,9 @@ const CARDS = [
     qty: 1,
     group: "action",
     icons: [],
-    tags: ["trash"],
-    desc: "Вы забираете выбранный эффект игрока на себя. UPD: ушло в куклу вуду",
-    enDesc: "You take a chosen Effect off a player and onto yourself. UPD: merged into the Voodoo Doll",
+    tags: ["trash", "toPrint"],
+    desc: "Вы забираете на себя эффект другого выбранного игрока на свой выбор. UPD: ушло в куклу вуду",
+    enDesc: "You take a chosen Effect off another player of your choice and onto yourself. UPD: merged into the Voodoo Doll",
     img: "cards/card_130_durman.png"
   },
   {
@@ -2630,8 +2630,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Забираете у игрока жетон жизни и добавляете его себе.[NL]{Если вы отравлены}, то передаёте игроку отравление.",
-    enDesc: "Take one life from a player and add it to your own.[NL]{If you are Poisoned}, you pass the Poison to that player instead.",
+    desc: "Забираете у другого выбранного игрока жетон жизни и добавляете его себе.[NL]{Если вы отравлены}, то передаёте игроку отравление.",
+    enDesc: "Take one life from another player of your choice and add it to your own.[NL]{If you are Poisoned}, you also pass the Poison to that player.",
     img: "cards/card_131_sifon_zhizni.png"
   },
   {
@@ -2642,9 +2642,9 @@ const CARDS = [
     qty: 1,
     group: "action",
     icons: [],
-    tags: ["trash"],
-    desc: "TODO: нужна ли карта с переделой Сапёра? Вы забираете ловушку другого игрока себе в руку. UPD: Into sapper",
-    enDesc: "TODO: is this card needed once Sapper is reworked? You take another player's Trap into your hand. UPD: Into sapper",
+    tags: ["trash", "toPrint"],
+    desc: "TODO: нужна ли карта с переделой Сапёра? Вы забираете ловушку другого выбранного игрока себе в руку. UPD: Into sapper",
+    enDesc: "TODO: is this card needed once Sapper is reworked? You take the Trap of another player of your choice into your hand. UPD: Into sapper",
     img: "cards/card_132_obman.png"
   },
   {
@@ -2656,8 +2656,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Вы и согласный живой {союзник} сбрасываете все свои карты — с руки и со стола, — и вы убиваете выбранного врага.",
-    enDesc: "You and a willing living {ally} discard all your cards — hand and table — and you kill the chosen enemy.",
+    desc: "С согласия выбранного {союзника} вы оба сбрасываете все свои карты с руки и со стола. Затем вы убиваете выбранного врага.",
+    enDesc: "You and a willing {ally} of your choice discard all your cards — hand and table — and you kill the chosen enemy.",
     img: "cards/card_kamikadze.png"
   },
   {
@@ -2669,8 +2669,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Вы меняетесь полностью картами в руке в закрытую с выбранным активным игроком.",
-    enDesc: "You swap your entire hand, face down, with the chosen living player.",
+    desc: "Вы меняетесь полностью картами в руке в закрытую с другим выбранным игроком.",
+    enDesc: "You swap your entire hand, face down, with another player of your choice.",
     img: "cards/card_va_bank.png"
   },
   {
@@ -2682,8 +2682,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Заберите любую чужую карту со стола — открытую или закрытую — себе в руку. Если забрали ауру с накоплением, возьмите и карту, подложенную при её розыгрыше. Дополнительные карты из-под ауры сбросьте.",
-    enDesc: "Take any other player's card from the table — face up or face down — into your hand. If you take a Charged Aura, take the card tucked under it when it was played. Discard any additional cards tucked under it.",
+    desc: "Заберите любую карту другого выбранного игрока со стола — открытую или закрытую — себе в руку. Если забрали ауру с накоплением, возьмите и карту, подложенную при её розыгрыше. Дополнительные карты из-под ауры сбросьте.",
+    enDesc: "Take any card on the table belonging to another player of your choice — face up or face down — into your hand. If you take a Charged Aura, take the card tucked under it when it was played. Discard any additional cards tucked under it.",
     img: "cards/card_ekai.png"
   },
   {
@@ -2695,8 +2695,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Если выбранный игрок на пороге смерти, полностью восстановите его здоровье. При полном здоровье оставьте ему ровно 1 жетон жизни. В остальных случаях его текущее и недостающее количество жетонов жизни меняются местами.",
-    enDesc: "If the chosen player is at death's door, restore them to full health. At full health, leave them with exactly 1 life. Otherwise, their current and missing life swap places.",
+    desc: "Выберите себя или другого игрока. Если цель на пороге смерти, полностью восстановите её здоровье. При полном здоровье оставьте ей ровно 1 жетон жизни. В остальных случаях её текущее и недостающее количество жетонов жизни меняются местами.",
+    enDesc: "Choose yourself or another player. If the target is at death's door, restore them to full health. At full health, leave them with exactly 1 life. Otherwise, their current and missing life swap places.",
     img: "cards/card_motusa.png"
   },
   // ── ПЕРСОНАЖИ (стр. 19) ───────────────────────────────────────────
@@ -2728,8 +2728,8 @@ const CARDS = [
     group: "character",
     icons: [],
     tags: ["toPrint"],
-    desc: "В фазе набора +1 карта. При воровстве, ошеломлении и групповых действиях отдаёте карту на свой выбор. Ауру можете выложить перед любым игроком.[NL]{После вашей смерти} передайте свою ауру живому союзнику.",
-    enDesc: "In the draw phase, +1 card. When robbed, stunned or hit by a group action, you give a card of your choice. You may play an Aura in front of any player.[NL]{After your death} pass your Aura to a living ally.",
+    desc: "В фазе набора +1 карта. При воровстве, ошеломлении и групповых действиях отдаёте карту на свой выбор. Ауру можете выложить перед собой или перед выбранным игроком.[NL]{Раз в свой ход} можете потратить попытку атаки: другой выбранный союзник немедленно атакует оружием со своей руки.[NL]{После вашей смерти} передайте свою ауру выбранному союзнику.",
+    enDesc: "In the draw phase, +1 card. When robbed, stunned or hit by a group action, you give a card of your choice. You may play an Aura in front of yourself or a chosen player.[NL]{Once on your turn}, you may spend an attack attempt: another ally of your choice immediately attacks with a Weapon from their own hand.[NL]{After your death} pass your Aura to a chosen ally.",
     img: "cards/card_136_taranaga.png"
   },
   {
@@ -2760,8 +2760,8 @@ const CARDS = [
     group: "character",
     icons: [],
     tags: ["toPrint"],
-    desc: "Можете защищаться от прямых атак оружием ценой одной раны. Один раз за прямую атаку можете сыграть оружие как карту защиты за союзника, потратив 1 жетон жизни. Можете сбросить карту защиты и взять 2.[NL]{После вашей смерти} сбросьте любое число оружия: выпад на 1 рану за каждое, всё по одному врагу.",
-    enDesc: "You may defend yourself against direct attacks with a Weapon at the cost of 1 wound. Once per direct attack, you may spend 1 life to play a Weapon as a Defense card for an ally. You may discard a Defense to draw 2.[NL]{After your death} discard any number of Weapons: a thrust for 1 wound each, all at one enemy.",
+    desc: "Можете защищаться от прямых атак оружием ценой одной раны. Один раз за прямую атаку можете сыграть оружие как карту защиты за союзника, потратив 1 жетон жизни. Можете сбросить карту защиты и взять 2.[NL]{После вашей смерти} сбросьте любое число оружия: выпад на 1 рану за каждое, всё по одному выбранному врагу.",
+    enDesc: "You may defend yourself against direct attacks with a Weapon at the cost of 1 wound. Once per direct attack, you may spend 1 life to play a Weapon as a Defense card for an ally. You may discard a Defense to draw 2.[NL]{After your death} discard any number of Weapons: a thrust for 1 wound each, all at one chosen enemy.",
     img: "cards/card_139_handzo.png"
   },
 
@@ -2777,8 +2777,8 @@ const CARDS = [
     group: "character",
     icons: [],
     tags: ["toPrint"],
-    desc: "Вместо попытки атаки берите 2 карты или верните 1 жетон любому. Раз в ход можете переместить любой эффект на столе. {Древковое} оружие может защитить от атаки в виде вмешательства.[NL]{После вашей смерти} каждый союзник может снять с себя эффект.",
-    enDesc: "Instead of an attack attempt, draw 2 cards or restore 1 life to anyone. Once per turn, you may move any Effect on the table. A {Polearm} may block an attack as an Intervention.[NL]{After your death} each ally may remove an Effect from themselves.",
+    desc: "Вместо попытки атаки берите 2 карты или верните 1 жетон жизни себе или выбранному игроку.[NL]{Раз в свой ход} можете переместить на себя или выбранного игрока любой эффект со стола. {Древковое} оружие может защитить от атаки в виде вмешательства.[NL]{После вашей смерти} каждый союзник может снять с себя эффект.",
+    enDesc: "Instead of an attack attempt, draw 2 cards or restore 1 life to yourself or a chosen player.[NL]{Once on your turn}, you may move any Effect on the table to yourself or a chosen player. A {Polearm} may block an attack as an Intervention.[NL]{After your death} each ally may remove an Effect from themselves.",
     img: "cards/card_142_norio.png"
   },
   {
@@ -2793,8 +2793,8 @@ const CARDS = [
     group: "character",
     icons: [],
     tags: ["toPrint"],
-    desc: "Раз в ход можете передвинуть свою ловушку к союзнику без ловушки или вслепую поменять местами две любые на столе. Ваша ловушка срабатывает и от метательных. В фазе набора +1 карта за ловушку на столе (до 3).[NL]{После вашей смерти} ловушки врагов просвещаются.",
-    enDesc: "Once per turn, move your Trap to an ally without one, or swap any two Traps on the table unseen. Your Trap triggers on thrown attacks too. In the draw phase, +1 card per Trap on the table (up to 3).[NL]{After your death} enemy Traps are revealed.",
+    desc: "{Раз в свой ход} можете передвинуть свою ловушку к выбранному союзнику без ловушки или вслепую поменять местами две любые на столе. Ваша ловушка срабатывает и от метательных. В фазе набора +1 карта за ловушку на столе (до 3).[NL]{После вашей смерти} ловушки врагов просвещаются.",
+    enDesc: "{Once on your turn}, move your Trap to a chosen ally without one, or swap any two Traps on the table unseen. Your Trap triggers on thrown attacks too. In the draw phase, +1 card per Trap on the table (up to 3).[NL]{After your death} enemy Traps are revealed.",
     img: "cards/card_140_iyo.png"
   },
   {
@@ -2809,8 +2809,8 @@ const CARDS = [
     group: "character",
     icons: [],
     tags: ["toPrint"],
-    desc: "Раз в ход: забрать у игрока карту на его выбор или отдать ему свою. Раз в ход: сбросить 2 карты и взять 3.[NL]{После вашей смерти} можете отдать союзникам по карте в закрытую.",
-    enDesc: "Once per turn: take a card of a player's choice from them, or give them one of yours. Once per turn: discard 2 cards to draw 3.[NL]{After your death} you may give allies a card each, face down.",
+    desc: "{Раз в свой ход}: забрать у другого выбранного игрока карту на его выбор или отдать ему свою.[NL]{Раз в свой ход}: сбросить 2 карты и взять 3.[NL]{После вашей смерти} можете отдать союзникам по карте в закрытую.",
+    enDesc: "{Once on your turn}: take a card from another player of your choice (they choose the card), or give them one of yours.[NL]{Once on your turn}: discard 2 cards to draw 3.[NL]{After your death} you may give allies a card each, face down.",
     img: "cards/card_140_taka.png"
   },
   {
@@ -2825,8 +2825,8 @@ const CARDS = [
     group: "character",
     icons: [],
     tags: ["toPrint"],
-    desc: "Ваше лечение снимает яд и может дать 1 жизнь сверх максимума. Когда кто-то в команде лечится, берите карту.[NL]{После вашей смерти} все живые союзники полностью восстанавливают здоровье и исцеляются от яда.",
-    enDesc: "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.[NL]{After your death} all living allies fully heal and are cured of poison.",
+    desc: "Ваше лечение снимает яд и может дать 1 жизнь сверх максимума. Когда кто-то в команде лечится, берите карту.[NL]{После вашей смерти} все союзники полностью восстанавливают здоровье и исцеляются от яда.[NL]TODO: любую лечебную карту с выбранной целью или групповую можно вместо лечения превратить в урон.",
+    enDesc: "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.[NL]{After your death} all allies fully heal and are cured of poison.[NL]TODO: any targeted or group healing card can be turned into damage instead of healing.",
     img: "cards/card_145_manase.png"
   },
   {
@@ -2859,7 +2859,7 @@ const CARDS = [
     qty: 1,
     group: "aura",
     icons: ["charges"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "При розыгрыше подложите под ауру модификатор из руки. Атаки {союзников} наносят +1 рану.[NL]В свой ход союзник может подложить любое число модификаторов. Каждые два дополнительных модификатора дают ещё +1 рану, всего до +3.",
     enDesc: "To play this Aura, tuck a Modifier from your hand under it. {Allies}' attacks deal +1 wound.[NL]On their turn, an ally may tuck any number of Modifiers. Every two additional Modifiers add +1 wound, up to +3 in total.",
     img: "cards/card_1200_dojo.png"
@@ -2872,7 +2872,7 @@ const CARDS = [
     qty: 1,
     group: "aura",
     icons: ["charges"],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "При розыгрыше подложите под ауру карту защиты из руки. {Союзники} получают на 1 рану меньше от прямых атак (не менее 1).[NL]В свой ход союзник может подложить одну защиту. Каждые две дополнительные защиты отводят ещё 1 рану, всего до трёх.",
     enDesc: "To play this Aura, tuck a Defense card from your hand under it. {Allies} take 1 wound less from direct attacks (minimum 1).[NL]On their turn, an ally may tuck one Defense card. Every two additional Defense cards prevent 1 more wound, up to 3 in total.",
     img: "cards/card_1201_zakrytyy_tyl.png"
@@ -2911,7 +2911,7 @@ const CARDS = [
     qty: 1,
     group: "aura",
     icons: [],
-    tags: ["draft"],
+    tags: ["toPrint"],
     desc: "Любой {союзник} может сыграть карту защиты как вмешательство в защиту другого союзника — как полную защиту. Однако {носитель} ауры лишается возможности играть карты защиты в любом виде.",
     enDesc: "Any {ally} may play a Defense card as an Intervention to defend another ally — as a full defense. However, the Aura's {Bearer} loses the ability to play Defense cards in any form.",
     img: "cards/card_back_to_back.png"
@@ -2924,7 +2924,7 @@ const CARDS = [
     qty: 1,
     group: "aura",
     icons: [],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "В фазе набора каждый {союзник} берёт +1 карту из колоды.",
     enDesc: "In the draw phase, each {ally} draws one extra card.",
     img: "cards/card_camp.png"
@@ -2951,8 +2951,8 @@ const CARDS = [
     group: "aura",
     icons: [],
     tags: ["toPrint"],
-    desc: "Любой живой {союзник} может по согласию принять прямую атаку оружия по другому союзнику на себя (как Подвиг), но получает на 1 рану больше.",
-    enDesc: "Any living {ally} may consent to take a direct weapon attack aimed at another ally onto themselves (as with Feat of Valor), but takes one wound more.",
+    desc: "Любой {союзник} может по согласию принять прямую атаку оружия по другому союзнику на себя (как Подвиг), но получает на 1 рану больше.",
+    enDesc: "Any {ally} may consent to take a direct weapon attack aimed at another ally onto themselves (as with Feat of Valor), but takes one wound more.",
     img: "cards/card_war_duty.png"
   },
   {
@@ -3004,8 +3004,8 @@ const CARDS = [
     group: "aura",
     icons: [],
     tags: ["toPrint"],
-    desc: "Раз в свой ход любой {союзник} может обменяться с соратником в закрытую по согласию картами.",
-    enDesc: "Once per turn any {ally} may swap cards face down with a comrade, by mutual consent.",
+    desc: "Раз в свой ход любой {союзник} может с согласия выбранного соратника обменяться с ним картами в закрытую.",
+    enDesc: "Once on their turn, any {ally} may swap cards face down with a chosen teammate by mutual consent.",
     img: "cards/card_1211_podpolnaya_set.png"
   },
   {
@@ -3016,9 +3016,9 @@ const CARDS = [
     qty: 1,
     group: "aura",
     icons: ["charges"],
-    tags: ["draft", "toPrint"],
-    desc: "При розыгрыше подложите под ауру метательное оружие из руки. Метательные атаки {союзников} наносят +1 рану.[NL]В свой ход союзник может подложить одно метательное оружие. Каждый комплект дополнительных карт по числу живых в команде даёт ещё +1 рану, всего до +3.",
-    enDesc: "To play this Aura, tuck a thrown weapon from your hand under it. Thrown attacks by {allies} deal +1 wound.[NL]On their turn, an ally may tuck one thrown weapon. Each additional set of one weapon per living teammate adds +1 wound, up to +3 in total.",
+    tags: ["toPrint"],
+    desc: "При розыгрыше подложите под ауру метательное оружие из руки. Метательные атаки {союзников} наносят +1 рану.[NL]В свой ход союзник может подложить одно метательное оружие. Каждый комплект дополнительных карт по числу участников команды в игре даёт ещё +1 рану, всего до +3.",
+    enDesc: "To play this Aura, tuck a thrown weapon from your hand under it. Thrown attacks by {allies} deal +1 wound.[NL]On their turn, an ally may tuck one thrown weapon. Each additional set of one weapon per team member in play adds +1 wound, up to +3 in total.",
     img: "cards/card_1212_high_ground.png"
   },
   {
@@ -3029,7 +3029,7 @@ const CARDS = [
     qty: 1,
     group: "intervention",
     icons: [],
-    tags: ["draft", "toPrint"],
+    tags: ["toPrint"],
     desc: "Отмените выбранное вмешательство: сбросьте его без эффекта.",
     enDesc: "Cancel a chosen Intervention: discard it without effect.",
     img: "cards/card_1213_son_ekaya.png"

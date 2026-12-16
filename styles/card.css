@@ -8,11 +8,236 @@
     – бейдж и оверлей комментариев → comments.css
 */
 
+/* Шрифты описаний. Лицензии лежат рядом с файлами в fonts/description/. */
+
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  src: url('../fonts/description/sofia-sans-extra-condensed/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Extra Condensed';
+  src: url('../fonts/description/sofia-sans-extra-condensed/italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fira Sans Condensed';
+  src: url('../fonts/description/fira-sans-condensed/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fira Sans Condensed';
+  src: url('../fonts/description/fira-sans-condensed/italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'PT Sans Narrow';
+  src: url('../fonts/description/pt-sans-narrow/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('../fonts/description/roboto-condensed/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Roboto Condensed';
+  src: url('../fonts/description/roboto-condensed/italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Condensed';
+  src: url('../fonts/description/sofia-sans-condensed/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sofia Sans Condensed';
+  src: url('../fonts/description/sofia-sans-condensed/italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('../fonts/description/noto-sans/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  font-stretch: 62.5% 100%;
+}
+
+@font-face {
+  font-family: 'Noto Sans';
+  src: url('../fonts/description/noto-sans/italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  font-stretch: 62.5% 100%;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../fonts/description/open-sans/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  font-stretch: 75% 100%;
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  src: url('../fonts/description/open-sans/italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  font-stretch: 75% 100%;
+}
+
+@font-face {
+  font-family: 'Ubuntu Condensed';
+  src: url('../fonts/description/ubuntu-condensed/regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cuprum';
+  src: url('../fonts/description/cuprum/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cuprum';
+  src: url('../fonts/description/cuprum/italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'News Cycle';
+  src: url('../fonts/description/news-cycle/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arsenal';
+  src: url('../fonts/description/arsenal/regular.woff') format('woff');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arsenal';
+  src: url('../fonts/description/arsenal/italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arsenal';
+  src: url('../fonts/description/arsenal/bold.woff') format('woff');
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Arsenal';
+  src: url('../fonts/description/arsenal/bold-italic.woff') format('woff');
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+}
+
+[data-card-font="open-sans"] {
+  --card-description-family: 'Open Sans';
+  --card-description-stretch: 75%;
+}
+
+[data-card-font="ubuntu-condensed"] {
+  --card-description-family: 'Ubuntu Condensed';
+}
+
+[data-card-font="cuprum"] {
+  --card-description-family: 'Cuprum';
+}
+
+[data-card-font="news-cycle"] {
+  --card-description-family: 'News Cycle';
+}
+
+[data-card-font="arsenal"] {
+  --card-description-family: 'Arsenal';
+}
+
+[data-card-font="fira-sans-condensed"] {
+  --card-description-family: 'Fira Sans Condensed';
+}
+
+[data-card-font="pt-sans-narrow"] {
+  --card-description-family: 'PT Sans Narrow';
+}
+
+[data-card-font="roboto-condensed"] {
+  --card-description-family: 'Roboto Condensed';
+}
+
+[data-card-font="sofia-sans-extra-condensed"] {
+  --card-description-family: 'Sofia Sans Extra Condensed';
+}
+
+[data-card-font="sofia-sans-condensed"] {
+  --card-description-family: 'Sofia Sans Condensed';
+}
+
+[data-card-font="noto-sans"] {
+  --card-description-family: 'Noto Sans';
+  --card-description-stretch: 75%;
+}
+
 /* ── Grid ── */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 28px;
+}
+
+/* Для более широких гарнитур оставляем место под длинные описания. */
+[data-card-font]:not([data-card-font="salma"], [data-card-font="sofia-sans-extra-condensed"]) .grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 196px), 1fr));
 }
 
 /* ── Card item (внешний контейнер) ── */
@@ -102,9 +327,19 @@
   z-index: 2;
 }
 
+/* Там, где исходник ниже поля, фон или сам арт доходит до разделителя. */
+.card-bg,
+.card-bg-or,
+.card-art:first-child {
+  min-height: var(--card-art-min-height, 0);
+}
+
+.card-art:first-child {
+  object-fit: cover;
+}
+
 /* Оптическая центровка оружия с прозрачными полями в PNG.
-   transform меняет только рисунок: исходный бокс арта сохраняет позицию
-   плашки описания в positionDescWrap, в том числе при печати.
+   transform меняет только рисунок и не сдвигает плашку описания.
    --art-label-offset поднимает центр вслед за высокой плашкой текста. */
 .card-item[data-card-id="2"] .card-art { /* Сюко */
   transform: translate(2%, calc(-6% + var(--art-label-offset, 0px))) scale(0.88);
@@ -303,7 +538,7 @@
 */
 .card-icons-or {
   position: absolute;
-  bottom: 5%;
+  bottom: var(--card-description-depth, 5%);
   right: 4%;
   width: 18.7%;
   display: flex;
@@ -566,20 +801,14 @@
   line-height: 1;
 }
 
-/* Слой 4: жёлтая плашка с описанием внизу.
-   top выставляется через JS после загрузки card-art (= нижний край арта).
-   bottom: 0 растягивает плашку до нижнего края .card. */
+/* Слой 4: жёлтая плашка у нижней рамки. Высота определяется текстом и отступами. */
 .card-desc-wrap {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   background: url('../media/paper.png') center / cover no-repeat;
-  padding: 5px 4px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
+  padding: 5px 6.5px;
   margin: 4px;
   z-index: 10;
 }
@@ -618,35 +847,43 @@
    Капитель + серый цвет + меньший размер, чтобы не конкурировать
    с основным текстом, но задавать контекст с первого взгляда. */
 .card-block-types {
-  font-family: 'Salma Pro Med Narrow', 'Georgia', sans-serif;
   font-variant: small-caps;
   text-transform: uppercase;
   color: #555550;
   letter-spacing: 0.01em;
-  margin-right: 3px;
 }
 
 /* Подписи вроде «выпад» — свойства карты, а не типы: тот же ряд и та
    же гарнитура, что у типов, но цвет своего бейджа, чтобы глаз связал
    подпись со значком в стопке. */
 .card-block-thrust {
-  font-family: 'Salma Pro Med Narrow', 'Georgia', sans-serif;
   font-variant: small-caps;
   text-transform: uppercase;
   letter-spacing: 0.01em;
-  margin-right: 3px;
 }
 .card-block-thrust  { color: #8B1E2D; }
 
 /* Метки в описании: {текст} → выделенный span без скобок.
    Базовый класс + опциональный модификатор вида. */
 .card-desc-label {
-  font-family: 'Salma Pro Med Narrow', 'Georgia', sans-serif;
   font-style: italic;
-  font-variant: small-caps;
+  font-variant: normal;
   color: #3a2410;
-  letter-spacing: 0.02em;
+  letter-spacing: normal;
   font-size: inherit;
+}
+
+[data-card-labels]:not([data-card-labels="italic"], [data-card-labels="caps-italic"]) .card-desc-label {
+  font-style: normal;
+}
+
+[data-card-labels="bold"] .card-desc-label,
+[data-card-labels="caps-bold"] .card-desc-label {
+  font-weight: 700;
+}
+
+[data-card-labels^="caps-"] .card-desc-label {
+  text-transform: uppercase;
 }
 
 .card-desc-label-samurai {
@@ -668,14 +905,19 @@
 }
 
 .card-desc {
-  font-family: 'Salma Pro Med Narrow', 'Georgia', sans-serif;
+  font-family: var(--card-description-family, 'Salma Pro Med Narrow'), Georgia, sans-serif;
+  font-stretch: var(--card-description-stretch, normal);
   font-size: 11pt;
   line-height: 0.9;
+  min-height: 2lh;
+  align-content: center;
   color: #1a1208;
   text-align: left;
+  hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  overflow-wrap: break-word;
   font-style: normal;
-  font-weight: lighter;
-  margin: auto 0;
+  font-weight: 400;
 }
 
 /*
@@ -830,6 +1072,14 @@
 
   .card-art-feedback:empty {
     display: none;
+  }
+
+  .card-description-link {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #f4deb1;
+    padding: 5px 0 2px;
+    text-underline-offset: 3px;
   }
 
   .card-art-action {
@@ -1017,7 +1267,7 @@
 
 .group-divider-label {
   font-family: 'Han Zi', 'Georgia', serif;
-  font-size: 2rem;
+  font-size: clamp(1rem, 5vw, 2rem);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--group-color, #a08050) 80%, #f0c060);

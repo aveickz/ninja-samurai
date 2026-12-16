@@ -217,7 +217,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "On a successful attack, you or an ally draws a card.",
+    "text": "On a successful attack, draw a card for yourself or a chosen ally.",
     "hp": null,
     "subtitle": null
   },
@@ -718,7 +718,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "On a successful attack, take a card from the enemy's hand; if the target has {Kaginawa}, you may take one more random card and pass it face down to another living ally.\nFavourite weapon of {Taka}.",
+    "text": "On a successful attack, take a card from the enemy's hand; if the target has {Kaginawa}, you may take one more random card and pass it face down to another ally of your choice.\nFavourite weapon of {Taka}.",
     "hp": null,
     "subtitle": null
   },
@@ -986,7 +986,7 @@
       "dmg1"
     ],
     "icons_or": [
-      "complexity2",
+      "complexity1",
       "dmg2"
     ],
     "tags": [
@@ -1202,7 +1202,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Only {male} characters can attack with it.\nStrikes only as your first attack of the turn.",
@@ -1223,7 +1222,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Strikes only as your first attack of the turn.",
@@ -1244,7 +1242,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Strikes only as your second attack of the turn. If the attack is stopped, the attempt is not used up.",
@@ -1266,7 +1263,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "On a successful attack, the Kaburaya passes to the target as an Effect: the next attack against them deals one wound more, then the card is discarded.",
@@ -1290,7 +1286,6 @@
     "icons_or": null,
     "tags": [
       "poison",
-      "draft",
       "toPrint"
     ],
     "text": "Only {female} characters can attack with it.\nOn a successful attack against an already poisoned player, you draw a card.\nFavourite weapon of {Minamoto}.",
@@ -1493,7 +1488,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "If you survive the attack, restore all your life.",
+    "text": "If you survive the attack, restore all your life tokens.",
     "hp": null,
     "subtitle": null
   },
@@ -1689,7 +1684,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Thrown attacks only: the attack fails and flies back at the attacker at the weapon's base power. The target may defend against the ricochet.\n{Hanzo} may redirect the ricochet to any living enemy instead of the attacker.",
+    "text": "Thrown attacks only: the attack fails and flies back at the attacker at the weapon's base power. The target may defend against the ricochet.\n{Hanzo} may redirect the ricochet to a chosen enemy instead of the attacker.",
     "hp": null,
     "subtitle": null
   },
@@ -1726,7 +1721,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "May be played at any time, for any player.\nMay protect another player even under {Defenseless}; the Effect remains.",
+    "text": "May be played at any time, for yourself or a chosen player.\nMay protect another player even under {Defenseless}; the Effect remains.",
     "hp": null,
     "subtitle": null
   },
@@ -1830,7 +1825,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Once per turn you may restore 1 life to any player.\nWhenever you restore life to a player, also clear their Poison and one Effect of your choice.",
+    "text": "Once on your turn you may restore 1 life to yourself or a chosen player.\nWhenever you restore life to a player, also clear their Poison and one Effect of your choice.",
     "hp": null,
     "subtitle": null
   },
@@ -1922,7 +1917,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Attacks with clan weapons are more effective.\n{Samurai} Katana and Wakizashi: +1 wound.\n{Ninja} Kunai and Shuriken: +1 wound.",
@@ -2049,7 +2043,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Only a {Samurai} attacking with a Katana may play this Modifier. The target dies immediately regardless of complexity. Defense and Interventions cannot be played. Traps do not trigger.",
@@ -2296,7 +2289,6 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "+1 attack power.\n{If the attack kills} the target character's death effect does not fire.",
@@ -2319,7 +2311,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play it on your attack or an {ally}'s attack. Any ally may then put a Modifier on top of it as an Intervention.",
+    "text": "Play it on your attack or a chosen {ally}'s attack. Any ally may then put a Modifier on top of it as an Intervention.",
     "hp": null,
     "subtitle": null
   },
@@ -2336,7 +2328,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Every living player restores 1 life. -OR- Every living player clears Poison.",
+    "text": "Every player restores 1 life. -OR- Every player clears Poison.",
     "hp": null,
     "subtitle": null
   },
@@ -2353,7 +2345,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Each other living player discards a Defense or a Weapon, or hands you a card of their choice from their hand.",
+    "text": "Each other player discards a Defense or a Weapon, or hands you a card of their choice from their hand.",
     "hp": null,
     "subtitle": null
   },
@@ -2373,7 +2365,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Every other living player discards their Stance and Trap; {Saigo} keeps his.\nDiscard the {Closed Ranks} Aura from the table, regardless of its owner, including you or Saigo.",
+    "text": "Every other player discards their Stance and Trap; {Saigo} keeps his.\nDiscard the {Closed Ranks} Aura from the table, regardless of its owner, including you or Saigo.",
     "hp": null,
     "subtitle": null
   },
@@ -2394,7 +2386,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "You draw 4 cards and each other living player draws 1. -OR- Every living player draws 2 cards.\n{Paired with Fugu Poison} every living enemy is also Poisoned.\n{Paired with Herbal Remedy} every living ally restores 1 life.",
+    "text": "You draw 4 cards and each other player draws 1. -OR- Every player draws 2 cards.\n{Paired with Fugu Poison} every enemy is also Poisoned.\n{Paired with Herbal Remedy} every ally restores 1 life.",
     "hp": null,
     "subtitle": null
   },
@@ -2431,7 +2423,6 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Played together with a {Polearm} weapon or a Nodachi; uses up an attack attempt. Ignoring Traps, every enemy takes an attack at that weapon's power (no bonuses, but with its Poison) — it may be defended.",
@@ -2454,7 +2445,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You and your living allies may play up to three Weapon cards with a thrown mode from your hands in total as Interventions. For each card played, deal 1 wound as a Thrust to an enemy of your choice. You assign the targets as you like.",
+    "text": "You and your allies may play up to three Weapon cards with a thrown mode from your hands in total as Interventions. For each card played, deal 1 wound as a Thrust to a chosen enemy. You assign the targets as you like.",
     "hp": null,
     "subtitle": null
   },
@@ -2476,7 +2467,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "A player of your choice loses 1 life for every Poison on the table.\n{Under the Barrel of Stench} you may blow it up: the aura stays in play, and every enemy becomes Poisoned.",
+    "text": "Choose yourself or another player. The target loses 1 life for every Poison on the table.\n{Under the Barrel of Stench} you may blow it up: the aura stays in play, and every enemy becomes Poisoned.",
     "hp": null,
     "subtitle": null
   },
@@ -2514,7 +2505,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Each other living player discards two Weapon cards; for each one they don't discard, they take 1 wound.\n{If a team has an Armory Aura}, any player on that team may discard Weapon cards from their own hand to pay for allies.",
+    "text": "Each other player discards two Weapon cards; for each one they don't discard, they take 1 wound.\n{If a team has an Armory Aura}, any player on that team may discard Weapon cards from their own hand to pay for allies.",
     "hp": null,
     "subtitle": null
   },
@@ -2531,7 +2522,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Each living enemy lays 2 cards of their choice from their hand face up (all of them if they have fewer than 2). You may take one first. Then your {allies} may each take one of the remaining cards in turn. Return the rest to their owners.",
+    "text": "Each enemy lays 2 cards of their choice from their hand face up (all of them if they have fewer than 2). You may take one first. Then your {allies} may each take one of the remaining cards in turn. Return the rest to their owners.",
     "hp": null,
     "subtitle": null
   },
@@ -2549,9 +2540,10 @@
     "icons_or": null,
     "tags": [
       "trash",
-      "draft"
+      "draft",
+      "toPrint"
     ],
-    "text": "For each living ally, your allies each draw a card.",
+    "text": "For each ally in play, your allies each draw a card.",
     "hp": null,
     "subtitle": null
   },
@@ -2569,9 +2561,10 @@
     "icons_or": null,
     "tags": [
       "draft",
-      "trash"
+      "trash",
+      "toPrint"
     ],
-    "text": "For each living ally, your allies each restore 1 life.",
+    "text": "For each ally in play, your allies each restore 1 life.",
     "hp": null,
     "subtitle": null
   },
@@ -2589,7 +2582,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Deal 1 wound for each wounded ally and 2 for each ally at death's door. Split the wounds among enemies as you like — all into one is fine.",
@@ -2609,7 +2601,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Every living player picks 1 card from their hand and places it face down in front of them. Once all are down, the cards shift one seat clockwise (each player takes the face-down card of the neighbour on their right).",
+    "text": "Every player picks 1 card from their hand and places it face down in front of them. Once all are down, the cards shift one seat clockwise (each player takes the face-down card of the neighbour on their right).",
     "hp": null,
     "subtitle": null
   },
@@ -2628,7 +2620,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Each living ally may lay one card face up. The allies then share out the cards laid by common consent. If {Taranaga} plays it, allies may lay two each.",
+    "text": "Each ally may lay one card face up. The allies then share out the cards laid by common consent. If {Taranaga} plays it, allies may lay two each.",
     "hp": null,
     "subtitle": null
   },
@@ -2645,7 +2637,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Redistribute life among your living allies however you see fit.",
+    "text": "Redistribute life among your allies however you see fit.",
     "hp": null,
     "subtitle": null
   },
@@ -2666,7 +2658,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Deal 1 wound to a chosen player. One ally of your choice may play a Weapon as an Intervention to add 1 more wound.\n{Under your team's Closed Ranks Aura} every ally may join.\nAt most one Weapon per ally.",
+    "text": "Deal 1 wound to yourself or a chosen player. One ally of your choice may play a Weapon as an Intervention to add 1 more wound.\n{Under your team's Closed Ranks Aura} every ally may join.\nAt most one Weapon per ally.",
     "hp": null,
     "subtitle": null
   },
@@ -2681,10 +2673,9 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
-    "text": "Reveal one card from the deck for each living player on your team, yourself included. Share them out among your team as you see fit — you may keep some yourself, and one player may receive several.",
+    "text": "Reveal one card from the deck for yourself and one for each of your allies. Share them out among your team as you see fit — you may keep some yourself, and one player may receive several.",
     "hp": null,
     "subtitle": null
   },
@@ -2699,10 +2690,9 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
-    "text": "Each of your living {allies} may immediately play one card from their hand — anything but an attack: set up a stance, a trap or an aura, place an effect, play an action. Allies play at the same time, without waiting for each other. If your team has Strategist, each of your living {allies} first draws 1 card from the deck.",
+    "text": "Each of your {allies} may immediately play one card from their hand — anything but an attack: set up a stance, a trap or an aura, place an effect, play an action. Allies play at the same time, without waiting for each other. If your team has Strategist, each of your {allies} first draws 1 card from the deck.",
     "hp": null,
     "subtitle": null
   },
@@ -2721,7 +2711,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Every attack against you deals 1 extra wound, and the attacker draws a card.\n{The player who kills you} draws two cards.\nAn enemy {Ninja} in the {Assassin} stance who kills you with a direct attack takes 2 victory points from you instead of 1.",
+    "text": "Place the Mark on yourself or a chosen player. Every attack against the target deals 1 extra wound, and the attacker draws a card.\n{The player who kills the target} draws two cards.\nA {Ninja} in the {Assassin} stance who kills a marked enemy with a direct attack takes 2 victory points from them instead of 1.",
     "hp": null,
     "subtitle": null
   },
@@ -2740,7 +2730,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You cannot be Poisoned.\nWhen played, clear your Poison and {Snakebite}.",
+    "text": "Place Antidote on yourself or a chosen player. The target cannot be Poisoned.\nWhen played, clear the target's Poison and {Snakebite}.",
     "hp": null,
     "subtitle": null
   },
@@ -2760,7 +2750,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "When this effect is placed on you, you become Poisoned. At the end of your turn, Poison costs you 3 lives instead of 2. Each healing effect restores 1 fewer life (minimum 0). Poisoned attacks against you deal 1 extra wound.\nHas no effect on {Minamoto}.",
+    "text": "When you place this Effect, Poison yourself or a chosen player. At the end of the target’s turn, Poison costs them 3 life instead of 2. Each healing effect restores 1 less life (minimum 0). Poisoned attacks against them deal 1 extra wound.\nHas no effect on {Minamoto}.",
     "hp": null,
     "subtitle": null
   },
@@ -2777,7 +2767,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Attacks against you are always complexity 1 — Armor and other complexity increases do not help.",
+    "text": "Place Kaginawa on yourself or a chosen player. Attacks against the target are always complexity 1 — Armor and other complexity increases do not help.",
     "hp": null,
     "subtitle": null
   },
@@ -2794,7 +2784,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The chosen player cannot make direct weapon attacks.\n{Samurai} must discard a card to attack you.",
+    "text": "Place Disarm on yourself or a chosen player. The target cannot make direct weapon attacks.\n{Samurai} must discard a card to attack the target.",
     "hp": null,
     "subtitle": null
   },
@@ -2809,9 +2799,10 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "trash"
+      "trash",
+      "toPrint"
     ],
-    "text": "TODO: For the next turn the chosen player counts as being at death's door. DO SOMETHING with this card! Maybe move it from Intervention into a Stance?",
+    "text": "TODO: Choose yourself or another player. For the next turn the target counts as being at death's door. DO SOMETHING with this card! Maybe move it from Intervention into a Stance?",
     "hp": null,
     "subtitle": null
   },
@@ -2828,7 +2819,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Your attacks may only take complexity 1, and you cannot use thrown weapons.",
+    "text": "Place this Effect on yourself or a chosen player. The target's attacks may only take complexity 1, and the target cannot use thrown weapons.",
     "hp": null,
     "subtitle": null
   },
@@ -2845,8 +2836,10 @@
       "charctx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "The chosen player discards an Effect you name. For each extra card discarded, one more Effect may be removed. For every Effect removed this way, restore 1 life to any player. {Norio} removes any number of Effects without discarding cards.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Choose yourself or another player. That player discards an Effect you name. For each extra card discarded, one more Effect may be removed. For every Effect removed this way, restore 1 life to yourself or a chosen player. {Norio} removes any number of Effects without discarding cards.",
     "hp": null,
     "subtitle": null
   },
@@ -2863,7 +2856,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Your attacks cannot deal more than one wound.",
+    "text": "Place Weakness on yourself or a chosen player. The target's attacks cannot deal more than one wound.",
     "hp": null,
     "subtitle": null
   },
@@ -2880,7 +2873,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "This player cannot defend against attacks.",
+    "text": "Place Defenseless on yourself or a chosen player. The target cannot defend against attacks.",
     "hp": null,
     "subtitle": null
   },
@@ -2896,9 +2889,10 @@
     "icons_or": null,
     "tags": [
       "trash",
-      "draft"
+      "draft",
+      "toPrint"
     ],
-    "text": "The chosen player draws one extra card in the draw phase. TODO: remove?",
+    "text": "Choose yourself or another player. The target draws one extra card in the draw phase. TODO: remove?",
     "hp": null,
     "subtitle": null
   },
@@ -2915,7 +2909,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You may make one fewer direct attack per turn.",
+    "text": "Place Exhaustion on yourself or a chosen player. The target may make one fewer direct attack per turn.",
     "hp": null,
     "subtitle": null
   },
@@ -2930,9 +2924,10 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "trash"
+      "trash",
+      "toPrint"
     ],
-    "text": "The chosen player automatically defends against an attack. New mechanic — the game already lets plenty of players help with defending.",
+    "text": "Choose yourself or another player. The target automatically defends against an attack. New mechanic — the game already lets plenty of players help with defending.",
     "hp": null,
     "subtitle": null
   },
@@ -2949,7 +2944,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You take 2 extra wounds from any kind of damage. The Curse passes to the player who kills you.",
+    "text": "Place the Curse on yourself or a chosen player. The target takes 2 extra wounds from any kind of damage. The Curse passes to the player who kills them.",
     "hp": null,
     "subtitle": null
   },
@@ -2966,7 +2961,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Attacks against you are 1 harder.",
+    "text": "Attacks against you or a player of your choice are 1 harder.",
     "hp": null,
     "subtitle": null
   },
@@ -2983,10 +2978,9 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
-    "text": "Attacks against you are two harder.\n{Ninja} cannot use this armor.",
+    "text": "Attacks against you or a player of your choice are two harder.\n{Ninja} cannot use this armor.",
     "hp": null,
     "subtitle": null
   },
@@ -3001,10 +2995,9 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
-    "text": "Ranged attacks against you have no effect.\nAn attack with Kanabo or a Shieldbreaker card removes this Effect.",
+    "text": "Place Shield on yourself or a chosen player. Ranged attacks against the target have no effect.\nAn attack with Kanabo or a Shieldbreaker card removes this Effect.",
     "hp": null,
     "subtitle": null
   },
@@ -3023,7 +3016,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The chosen player is cured of Poison, restores 1 life and draws a card.\nWhen {Manase} plays this card, it becomes a Group Action affecting all her allies instead.",
+    "text": "Choose yourself or another player. The target is cured of Poison, restores 1 life and draws a card.\nWhen {Manase} plays this card, it becomes a Group Action affecting all her allies instead.",
     "hp": null,
     "subtitle": null
   },
@@ -3040,7 +3033,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Every other living player lays one card from hand face up in front of them. You take one of them; the rest go back to their owners.",
+    "text": "Every other player lays one card from hand face up in front of them. You take one of them; the rest go back to their owners.",
     "hp": null,
     "subtitle": null
   },
@@ -3053,14 +3046,13 @@
     "group": "action",
     "qty": 4,
     "icons": [
-      "hpctx",
       "charctx"
     ],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "Any living player of your choice restores 2 life. In the {Chaplain} stance, restore 1 life more.\n{At death's door} you may heal another player for 3 life.\nWhen {Manase} plays this card, it becomes a Group Action and all her allies receive the chosen healing instead.",
+    "text": "Restore 2 life to yourself or a chosen player.\nIn the {Chaplain} stance, restore 1 life more.\nIf {Manase} plays this card, her whole team receives the healing.",
     "hp": null,
     "subtitle": null
   },
@@ -3079,7 +3071,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Lay all your cards face up in front of you. Your living allies may take any of them, up to the limit of 8 cards; the rest go to the discard pile. You then die and another player scores a victory point. You cannot lose your last victory point this way.\n{Ninja} cannot commit Seppuku.",
+    "text": "Lay all your cards face up in front of you. Your allies may take any of them, up to the limit of 8 cards; the rest go to the discard pile. You then die and another player of your choice scores a victory point. You cannot lose your last victory point this way.\n{Ninja} cannot commit Seppuku.",
     "hp": null,
     "subtitle": null
   },
@@ -3112,9 +3104,10 @@
     "icons_or": null,
     "tags": [
       "draft",
-      "trash"
+      "trash",
+      "toPrint"
     ],
-    "text": "Another living player of your choice discards their current Stance, and you draw a card for it. Or discard this card to draw two new ones. TODO: remove carD entirelly? Or make something else based on having a condition of having STAANCE?",
+    "text": "Another player of your choice discards their current Stance, and you draw a card for it. Or discard this card to draw two new ones. TODO: remove carD entirelly? Or make something else based on having a condition of having STAANCE?",
     "hp": null,
     "subtitle": null
   },
@@ -3151,7 +3144,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Disarm any Trap on the table or remove the {Snare} or {Bear Trap} Effect from any player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
+    "text": "Disarm any Trap on the table or remove the {Snare} or {Bear Trap} Effect from yourself or a chosen player. {Iyo} may take a Trap into her hand instead of disarming it. -OR- Discard this card and draw two.",
     "hp": null,
     "subtitle": null
   },
@@ -3167,8 +3160,10 @@
       "rolectx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "The chosen player's life becomes equal to yours.\nA {Ninja} must discard a card to take this action.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Choose yourself or another player. The target's life becomes equal to yours.\nA {Ninja} must discard a card to take this action.",
     "hp": null,
     "subtitle": null
   },
@@ -3187,7 +3182,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Restore all your missing life. Any other player of your choice draws a card.\n{At full health} they draw two instead, and you may keep the cards yourself.",
+    "text": "Restore all your missing life. Another player of your choice draws a card.\n{At full health} they draw two instead, and you may keep the cards yourself.",
     "hp": null,
     "subtitle": null
   },
@@ -3208,7 +3203,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The chosen player reveals their hand to everyone until the next action.\n{Shadow} does not prevent choosing a player with this card. They discard that Stance before revealing their hand; {Saigo} keeps it.\nA {Ninja} may take any one of those cards.",
+    "text": "Another player of your choice reveals their hand to everyone until the next action.\n{Shadow} does not prevent choosing a player with this card. They discard that Stance before revealing their hand; {Saigo} keeps it.\nA {Ninja} may take any one of those cards.",
     "hp": null,
     "subtitle": null
   },
@@ -3229,7 +3224,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "Poisons the chosen living player; {Minamoto} may poison herself. If Minamoto is poisoned by this card, she draws two cards.",
+    "text": "Poisons another player of your choice; {Minamoto} may poison herself. If Minamoto is poisoned by this card, she draws two cards.",
     "hp": null,
     "subtitle": null
   },
@@ -3248,7 +3243,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You and the chosen player swap life totals.\nA {Samurai} must discard a card to take this action.",
+    "text": "You and another player of your choice swap life totals.\nA {Samurai} must discard a card to take this action.",
     "hp": null,
     "subtitle": null
   },
@@ -3278,9 +3273,10 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "trash"
+      "trash",
+      "toPrint"
     ],
-    "text": "Cures any player of Poison and passes it to any other. UPD: merged into the Voodoo Doll",
+    "text": "Clear Poison from yourself or a chosen player and pass it to a different player of your choice. UPD: merged into the Voodoo Doll",
     "hp": null,
     "subtitle": null
   },
@@ -3299,7 +3295,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card and draw a new card for every life you spend (never your last, no more than three). {Ushiwaka} may play it at any moment, even on another player's turn.",
+    "text": "Play this card and draw a new card for each life token you spend (never your last, no more than three). {Ushiwaka} may play it at any moment, even on another player's turn.",
     "hp": null,
     "subtitle": null
   },
@@ -3316,7 +3312,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card and discard as many cards as you need, restoring 1 life for each.",
+    "text": "Play this card and discard as many cards as you need, restoring 1 life to yourself for each.",
     "hp": null,
     "subtitle": null
   },
@@ -3346,7 +3342,6 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Draw 1 card for each life you are missing.",
@@ -3364,7 +3359,6 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Spend one of your attack attempts: a chosen {ally} immediately makes a weapon attack from their own hand, outside their turn.",
@@ -3382,10 +3376,9 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
-    "text": "Take random cards from a chosen player's hand — one for each life they are missing.",
+    "text": "Take random cards from the hand of another player of your choice — one for each life they are missing.",
     "hp": null,
     "subtitle": null
   },
@@ -3406,7 +3399,7 @@
       "draft",
       "toPrint"
     ],
-    "text": "The chosen player restores half of their missing life, rounded up.\n{Manase} may split that life among any wounded players.",
+    "text": "Restore half the missing life of yourself or a chosen player, rounded up.\n{Manase} may split that life among wounded players of her choice, including herself if wounded.",
     "hp": null,
     "subtitle": null
   },
@@ -3425,7 +3418,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Pass this card face up to a living enemy — from a {Samurai} to a {Ninja} or back, never within a team; in exchange they must give you one card of their choice, face down. This card never goes to the discard pile.",
+    "text": "Pass this card face up to a chosen enemy — from a {Samurai} to a {Ninja} or back, never within a team; in exchange they must give you one card of their choice, face down. This card never goes to the discard pile.",
     "hp": null,
     "subtitle": null
   },
@@ -3442,7 +3435,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The chosen player lays their whole hand face up. You and each of your {allies} take one of those cards.",
+    "text": "Another player of your choice lays their whole hand face up. You and each of your {allies} take one of those cards.",
     "hp": null,
     "subtitle": null
   },
@@ -3459,7 +3452,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card to trigger the abilities any player's Character performs {after death}, as if they were your ally.",
+    "text": "Play this card to trigger the abilities your Character or a chosen player's Character performs {after death}, as if they were your ally.",
     "hp": null,
     "subtitle": null
   },
@@ -3478,7 +3471,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You take the Aura of the chosen living player for yourself.\n{Taranaga} may take it into his hand instead. If it is a Charged Aura, he also takes the first card tucked under it and discards the rest.",
+    "text": "You take the Aura of another player of your choice for yourself.\n{Taranaga} may take it into his hand instead. If it is a Charged Aura, he also takes the first card tucked under it and discards the rest.",
     "hp": null,
     "subtitle": null
   },
@@ -3492,8 +3485,10 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
-    "text": "Move an active Aura from one {ally} to another, with the consent of both. Either of them may be you.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Move an Aura in play between two {allies} of your choice, with the consent of both. Either of them may be you.",
     "hp": null,
     "subtitle": null
   },
@@ -3508,7 +3503,6 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "You may bribe the attacker by giving them 1 card per wound. The attack is cancelled and its attempt is spent.",
@@ -3525,8 +3519,10 @@
     "qty": 1,
     "icons": [],
     "icons_or": null,
-    "tags": [],
-    "text": "Restore all life to a Poisoned player and clear the Poison itself.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Choose a Poisoned player, including yourself if Poisoned. Restore all their life and clear their Poison.",
     "hp": null,
     "subtitle": null
   },
@@ -3546,7 +3542,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card to deal two wounds to a Poisoned player.\nAgainst {Minamoto}: one wound in any case, plus one more if she is Poisoned.",
+    "text": "Play this card to deal two wounds to a chosen Poisoned player. You may choose yourself if Poisoned.\nAgainst {Minamoto}: one wound in any case, plus one more if she is Poisoned.",
     "hp": null,
     "subtitle": null
   },
@@ -3565,7 +3561,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Restore 1 life to any player.\n{Paired with Wasabi} from your hand: resolve Wasabi in full, and Ginger restores 2 life to one player affected by Wasabi.",
+    "text": "Restore 1 life to yourself or a chosen player.\n{Paired with Wasabi} from your hand: resolve Wasabi in full, and Ginger restores 2 life to one player you choose from those affected by Wasabi.",
     "hp": null,
     "subtitle": null
   },
@@ -3584,7 +3580,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card to deal one wound to any player of your choice. You may play it paired with a {Yari} from your hand — then it deals two wounds.",
+    "text": "Play this card to deal one wound to yourself or a chosen player. You may play it paired with a {Yari} from your hand — then it deals two wounds.",
     "hp": null,
     "subtitle": null
   },
@@ -3623,7 +3619,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "A player on your team passes one card from their hand, face down, to another player on the team — the giver chooses the card and recipient.\nWhen {Norio} plays this card, resolve its effect twice, choosing the giver separately for each transfer.",
+    "text": "Choose yourself or an ally to pass one card from hand face down to another player on your team. The giver chooses the card and recipient.\nWhen {Norio} plays this card, resolve its effect twice, choosing the giver separately for each transfer.",
     "hp": null,
     "subtitle": null
   },
@@ -3638,9 +3634,10 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "trash"
+      "trash",
+      "toPrint"
     ],
-    "text": "Play this card to pass any other card from your hand to any player, face down. (merged into Helping Hand)",
+    "text": "Play this card to pass any other card from your hand to another player of your choice, face down. (merged into Helping Hand)",
     "hp": null,
     "subtitle": null
   },
@@ -3660,7 +3657,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The chosen player, with their consent, plays dead until the end of the current turn: they keep 1 life, and their Aura does not work.",
+    "text": "Choose yourself or another player with their consent. The chosen player plays dead until the end of the current turn: they keep 1 life, and their Aura does not work.",
     "hp": null,
     "subtitle": null
   },
@@ -3693,9 +3690,10 @@
     "icons_or": null,
     "tags": [
       "trash",
-      "draft"
+      "draft",
+      "toPrint"
     ],
-    "text": "The chosen player's next action ends their turn. Discarding paired cards does not count. TODO: unclear what to do with this card — moved to drafts 18.09.2026.",
+    "text": "Choose yourself or another player. The chosen player's next action ends their turn. Discarding paired cards does not count. TODO: unclear what to do with this card — moved to drafts 18.09.2026.",
     "hp": null,
     "subtitle": null
   },
@@ -3714,7 +3712,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "In response to a Defense card, discard it without effect. The target can no longer defend against this attack, but allies may defend them.\nPaired with a {Kanabo} from your hand — deal 2 wounds to the target as a thrust. -OR- Remove {Shield} from any player.",
+    "text": "In response to a Defense card, discard it without effect. The target can no longer defend against this attack, but allies may defend them.\nPaired with a {Kanabo} from your hand — deal 2 wounds to the target as a thrust. -OR- Remove {Shield} from yourself or a chosen player.",
     "hp": null,
     "subtitle": null
   },
@@ -3731,10 +3729,9 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
-    "text": "Play this card to have any player of your choice draw two cards.\n{If their team has a Shadow Network Aura}, that player may immediately pass one of those two cards face down to any other living player on their team.",
+    "text": "Play this card and choose yourself or another player. The chosen player draws two cards.\n{If their team has a Shadow Network Aura}, that player may immediately pass one of those two cards face down to another player of their choice on their team.",
     "hp": null,
     "subtitle": null
   },
@@ -3753,7 +3750,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Take one random card from the hand of any living player. {Taka} takes two.",
+    "text": "Take one random card from the hand of another player of your choice. {Taka} takes two.",
     "hp": null,
     "subtitle": null
   },
@@ -3770,7 +3767,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Choose a Poison or any Effect on the table and move it onto any player.",
+    "text": "Choose a Poison or any Effect on the table and move it onto yourself or a chosen player.",
     "hp": null,
     "subtitle": null
   },
@@ -3785,9 +3782,10 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "trash"
+      "trash",
+      "toPrint"
     ],
-    "text": "You take a chosen Effect off a player and onto yourself. UPD: merged into the Voodoo Doll",
+    "text": "You take a chosen Effect off another player of your choice and onto yourself. UPD: merged into the Voodoo Doll",
     "hp": null,
     "subtitle": null
   },
@@ -3804,7 +3802,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Take one life from a player and add it to your own.\n{If you are Poisoned}, you pass the Poison to that player instead.",
+    "text": "Take one life from another player of your choice and add it to your own.\n{If you are Poisoned}, you also pass the Poison to that player.",
     "hp": null,
     "subtitle": null
   },
@@ -3819,9 +3817,10 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "trash"
+      "trash",
+      "toPrint"
     ],
-    "text": "TODO: is this card needed once Sapper is reworked? You take another player's Trap into your hand. UPD: Into sapper",
+    "text": "TODO: is this card needed once Sapper is reworked? You take the Trap of another player of your choice into your hand. UPD: Into sapper",
     "hp": null,
     "subtitle": null
   },
@@ -3838,7 +3837,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You and a willing living {ally} discard all your cards — hand and table — and you kill the chosen enemy.",
+    "text": "You and a willing {ally} of your choice discard all your cards — hand and table — and you kill the chosen enemy.",
     "hp": null,
     "subtitle": null
   },
@@ -3855,7 +3854,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You swap your entire hand, face down, with the chosen living player.",
+    "text": "You swap your entire hand, face down, with another player of your choice.",
     "hp": null,
     "subtitle": null
   },
@@ -3872,7 +3871,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Take any other player's card from the table — face up or face down — into your hand. If you take a Charged Aura, take the card tucked under it when it was played. Discard any additional cards tucked under it.",
+    "text": "Take any card on the table belonging to another player of your choice — face up or face down — into your hand. If you take a Charged Aura, take the card tucked under it when it was played. Discard any additional cards tucked under it.",
     "hp": null,
     "subtitle": null
   },
@@ -3889,7 +3888,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "If the chosen player is at death's door, restore them to full health. At full health, leave them with exactly 1 life. Otherwise, their current and missing life swap places.",
+    "text": "Choose yourself or another player. If the target is at death's door, restore them to full health. At full health, leave them with exactly 1 life. Otherwise, their current and missing life swap places.",
     "hp": null,
     "subtitle": null
   },
@@ -3923,7 +3922,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "In the draw phase, +1 card. When robbed, stunned or hit by a group action, you give a card of your choice. You may play an Aura in front of any player.\n{After your death} pass your Aura to a living ally.",
+    "text": "In the draw phase, +1 card. When robbed, stunned or hit by a group action, you give a card of your choice. You may play an Aura in front of yourself or a chosen player.\n{Once on your turn}, you may spend an attack attempt: another ally of your choice immediately attacks with a Weapon from their own hand.\n{After your death} pass your Aura to a chosen ally.",
     "hp": 5,
     "subtitle": null
   },
@@ -3957,7 +3956,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You may defend yourself against direct attacks with a Weapon at the cost of 1 wound. Once per direct attack, you may spend 1 life to play a Weapon as a Defense card for an ally. You may discard a Defense to draw 2.\n{After your death} discard any number of Weapons: a thrust for 1 wound each, all at one enemy.",
+    "text": "You may defend yourself against direct attacks with a Weapon at the cost of 1 wound. Once per direct attack, you may spend 1 life to play a Weapon as a Defense card for an ally. You may discard a Defense to draw 2.\n{After your death} discard any number of Weapons: a thrust for 1 wound each, all at one chosen enemy.",
     "hp": 4,
     "subtitle": null
   },
@@ -3974,7 +3973,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Instead of an attack attempt, draw 2 cards or restore 1 life to anyone. Once per turn, you may move any Effect on the table. A {Polearm} may block an attack as an Intervention.\n{After your death} each ally may remove an Effect from themselves.",
+    "text": "Instead of an attack attempt, draw 2 cards or restore 1 life to yourself or a chosen player.\n{Once on your turn}, you may move any Effect on the table to yourself or a chosen player. A {Polearm} may block an attack as an Intervention.\n{After your death} each ally may remove an Effect from themselves.",
     "hp": 5,
     "subtitle": null
   },
@@ -3991,7 +3990,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Once per turn, move your Trap to an ally without one, or swap any two Traps on the table unseen. Your Trap triggers on thrown attacks too. In the draw phase, +1 card per Trap on the table (up to 3).\n{After your death} enemy Traps are revealed.",
+    "text": "{Once on your turn}, move your Trap to a chosen ally without one, or swap any two Traps on the table unseen. Your Trap triggers on thrown attacks too. In the draw phase, +1 card per Trap on the table (up to 3).\n{After your death} enemy Traps are revealed.",
     "hp": 5,
     "subtitle": null
   },
@@ -4008,7 +4007,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Once per turn: take a card of a player's choice from them, or give them one of yours. Once per turn: discard 2 cards to draw 3.\n{After your death} you may give allies a card each, face down.",
+    "text": "{Once on your turn}: take a card from another player of your choice (they choose the card), or give them one of yours.\n{Once on your turn}: discard 2 cards to draw 3.\n{After your death} you may give allies a card each, face down.",
     "hp": 5,
     "subtitle": null
   },
@@ -4025,7 +4024,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.\n{After your death} all living allies fully heal and are cured of poison.",
+    "text": "Your healing cures poison and can grant 1 life above the maximum. Whenever someone on your team heals, draw a card.\n{After your death} all allies fully heal and are cured of poison.\nTODO: any targeted or group healing card can be turned into damage instead of healing.",
     "hp": 5,
     "subtitle": null
   },
@@ -4059,7 +4058,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "To play this Aura, tuck a Modifier from your hand under it. {Allies}' attacks deal +1 wound.\nOn their turn, an ally may tuck any number of Modifiers. Every two additional Modifiers add +1 wound, up to +3 in total.",
@@ -4079,7 +4077,6 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "To play this Aura, tuck a Defense card from your hand under it. {Allies} take 1 wound less from direct attacks (minimum 1).\nOn their turn, an ally may tuck one Defense card. Every two additional Defense cards prevent 1 more wound, up to 3 in total.",
@@ -4134,7 +4131,7 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft"
+      "toPrint"
     ],
     "text": "Any {ally} may play a Defense card as an Intervention to defend another ally — as a full defense. However, the Aura's {Bearer} loses the ability to play Defense cards in any form.",
     "hp": null,
@@ -4151,7 +4148,6 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "In the draw phase, each {ally} draws one extra card.",
@@ -4186,7 +4182,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Any living {ally} may consent to take a direct weapon attack aimed at another ally onto themselves (as with Feat of Valor), but takes one wound more.",
+    "text": "Any {ally} may consent to take a direct weapon attack aimed at another ally onto themselves (as with Feat of Valor), but takes one wound more.",
     "hp": null,
     "subtitle": null
   },
@@ -4252,7 +4248,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Once per turn any {ally} may swap cards face down with a comrade, by mutual consent.",
+    "text": "Once on their turn, any {ally} may swap cards face down with a chosen teammate by mutual consent.",
     "hp": null,
     "subtitle": null
   },
@@ -4269,10 +4265,9 @@
     ],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
-    "text": "To play this Aura, tuck a thrown weapon from your hand under it. Thrown attacks by {allies} deal +1 wound.\nOn their turn, an ally may tuck one thrown weapon. Each additional set of one weapon per living teammate adds +1 wound, up to +3 in total.",
+    "text": "To play this Aura, tuck a thrown weapon from your hand under it. Thrown attacks by {allies} deal +1 wound.\nOn their turn, an ally may tuck one thrown weapon. Each additional set of one weapon per team member in play adds +1 wound, up to +3 in total.",
     "hp": null,
     "subtitle": null
   },
@@ -4287,7 +4282,6 @@
     "icons": [],
     "icons_or": null,
     "tags": [
-      "draft",
       "toPrint"
     ],
     "text": "Cancel a chosen Intervention: discard it without effect.",

@@ -89,6 +89,7 @@
         <p class="site-header-links">
           <a class="site-header-link" href="rules/rules.html" target="_blank" rel="noopener" data-i18n="rulesLink" data-i18n-href="rulesHref">📖 Правила игры</a>
           <a class="site-header-link" href="rules/cheatsheet.html" target="_blank" rel="noopener" data-i18n="cheatLink" data-i18n-href="cheatHref">📄 Памятка A5</a>
+          <a class="site-header-link" href="mechanics/short_text_card_ideas.html" target="_blank" rel="noopener" data-i18n="reviewLink" data-i18n-href="reviewHref">Описания карт</a>
           <span class="lang-switch" role="group" aria-label="Language / Язык" data-i18n-title="langTitle">
             <button type="button" class="lang-btn active" data-lang="ru">RU</button>
             <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -109,6 +110,20 @@
       </header>
 
       <div class="filter-bar" id="filter-bar"></div>
+      <div class="card-typography">
+        <div class="card-typography-picker">
+          <label for="card-font" data-i18n="cardFontLabel">Шрифт описаний</label>
+          <select id="card-font" disabled>
+            <option value="salma">Salma Pro Med Narrow</option>
+          </select>
+        </div>
+        <div class="card-typography-picker">
+          <label for="card-labels" data-i18n="cardLabelsLabel">Стиль меток</label>
+          <select id="card-labels" disabled>
+            <option value="italic">Курсив · 11 пт</option>
+          </select>
+        </div>
+      </div>
 
     </div>
 
@@ -159,11 +174,12 @@
   <!-- База данных карт -->
   <script src="js/cards.js"></script>
   <!-- jQuery -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="tools/vendor/jquery-3.7.1.min.js"></script>
+  <script src="tools/vendor/hyphen-1.14.0-ru-en.js"></script>
   <script>
     // Локальный бэкенд статусов арта: node server/server.js
     // На странице, открытой с самого сервера, берём его же адрес.
-    window.API_BASE = location.protocol === 'http:' && location.port === '8787'
+    window.API_BASE = location.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(location.hostname)
       ? location.origin : 'http://localhost:8787';
   </script>
   <!-- Логика приложения -->

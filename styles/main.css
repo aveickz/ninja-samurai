@@ -188,6 +188,13 @@ body {
   align-items: start;
 }
 
+@media (max-width: 680px) {
+  .page-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
 /* Левая часть page-top не должна расширять общий макет */
 .page-top-left {
   min-width: 0;
@@ -227,6 +234,40 @@ body {
 
 .filter-row + .filter-row {
   border-top: 1px solid #3a2a10;
+}
+
+.card-typography {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 8px;
+}
+
+.card-typography-picker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  max-width: 100%;
+  color: #c8a870;
+  font-size: 0.8rem;
+}
+
+.card-typography-picker select {
+  max-width: 100%;
+  min-height: 32px;
+  padding: 4px 8px;
+  color: #f0d7ab;
+  color-scheme: dark;
+  background: #231a0e;
+  border: 1px solid #876337;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.card-typography-picker select:focus-visible {
+  outline: 2px solid #e8c385;
+  outline-offset: 2px;
 }
 
 /* ── Stats sidebar ── */

@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Описания карт · Самураи против Ниндзя</title>
+<base href="../">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/card.css">
+<style>
+.description-review {
+  --paper: #f5f2ea;
+  --ink: #242a26;
+  --sub: #5d675f;
+  --line: #deddd1;
+  --green: #164e43;
+  --accent: #934638;
+  --frame-width: 248px;
+  color-scheme: light;
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+main {
+  width: min(920px, calc(100% - 40px));
+  margin: 0 auto 48px;
+}
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 19px 0 10px;
+}
+h1 {
+  margin-bottom: 5px;
+  font-size: clamp(26px, 3.5vw, 39px);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  font-weight: 650;
+}
+.lead { color: var(--sub); font-size: 15px; }
+.meter { min-width: 165px; font-size: 14px; color: var(--sub); }
+.meter strong { color: var(--green); font-size: 20px; font-variant-numeric: tabular-nums; }
+progress { display: block; width: 100%; height: 7px; margin-top: 6px; accent-color: var(--green); }
+
+button, input, select {
+  min-height: 38px;
+  padding: 6px 11px;
+  border: 1px solid #cccfc4;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+button, select { cursor: pointer; }
+button:hover:not(:disabled), select:hover { border-color: var(--green); }
+button:disabled { opacity: .53; cursor: default; }
+:focus-visible { outline: 2px solid #b75a2d; outline-offset: 3px; }
+[aria-pressed=true] { color: #fff; background: var(--green); border-color: var(--green); }
+a { color: var(--green); text-underline-offset: 3px; }
+
+.bar, .tabs, .controls, .headline, .language, .connection {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #d5d5c9;
+  background: var(--paper);
+}
+.tabs { gap: 1px; }
+.tabs button {
+  min-height: 41px;
+  padding: 7px 10px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: var(--sub);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+.tabs button[aria-pressed=true] { border-color: currentColor; color: var(--accent); }
+.tabs small { margin-left: 5px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.connection { gap: 7px; padding: 4px 0; color: var(--sub); font-size: 13px; }
+.connection button { min-height: 28px; padding: 3px 7px; font-size: 13px; }
+.connection[data-online=true] { color: var(--green); }
+.connection[data-online=false], .problem { color: #9c3729; }
+#offline {
+  margin-bottom: 10px;
+  padding: 9px 12px;
+  border: 1px solid #e8cc9f;
+  border-radius: 6px;
+  background: #fff2da;
+  font-size: 14px;
+}
+.controls { gap: 8px; font-size: 14px; }
+input { flex: 1; min-width: 155px; }
+.language { border: 1px solid #cccfc4; border-radius: 6px; overflow: hidden; background: #fff; }
+.language button { min-height: 36px; border: 0; border-radius: 0; font-weight: 600; }
+.language button:focus-visible { outline-offset: -3px; }
+.headline { justify-content: space-between; gap: 8px; margin: 9px 0; color: var(--sub); font-size: 13px; }
+
+.review-pair {
+  margin-bottom: 18px;
+  border: 1px solid #d6d8cb;
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 2px 6px #352a1910;
+}
+.pair-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+  padding: 8px 18px;
+}
+.pair-name { font-size: 20px; font-weight: 650; line-height: 1.18; }
+.pair-meta, .choice-feedback { color: var(--sub); font-size: 13px; }
+.review-pair[data-state=keep] .choice-feedback,
+.review-pair[data-state=accept] .choice-feedback,
+.review-pair[data-state=applied] .choice-feedback { color: var(--green); }
+.review-pair[data-state=stale] .choice-feedback { color: #83501c; }
+.review-pair .choice-feedback.problem { color: #9c3729; }
+.choice-feedback:empty { display: none; }
+
+.pair-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1px;
+  border-block: 1px solid var(--line);
+  background: var(--line);
+}
+.variant {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 14px 11px;
+  background: #f2efe7;
+}
+.variant[data-variant=after] { background: #eaf0e9; }
+@supports (grid-template-rows: subgrid) {
+  .variant {
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+  }
+}
+.review-pair[data-state=keep] .variant[data-variant=before],
+.review-pair[data-state=accept] .variant[data-variant=after] {
+  background: #e0ede4;
+  box-shadow: inset 0 3px 0 #357662;
+}
+.variant-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  text-align: center;
+}
+.variant-label { font-size: 13px; letter-spacing: .1em; font-weight: 750; text-transform: uppercase; }
+.variant-hint { color: var(--sub); font-size: 12px; }
+.face-slot {
+  position: relative;
+  width: min(100%, var(--frame-width));
+  aspect-ratio: 611 / 978;
+  container-type: inline-size;
+  background: #e8e4d8;
+  border-radius: 5px;
+}
+.face-slot .card-item, .description-review.embed-mode > .card-item { width: 100%; cursor: default; }
+.description-review .card-item:hover:not(.is-zoomed) { transform: none; }
+.description-review .card-item .card { box-shadow: 0 2px 9px #23181131; }
+@supports (zoom: calc(100px / 1px)) {
+  .face-slot .card-item {
+    width: 240px;
+    zoom: calc(100cqw / 240px);
+  }
+}
+.face-open {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  border-radius: 5px;
+  cursor: zoom-in;
+}
+.face-open:hover { box-shadow: inset 0 0 0 2px #171e1855; }
+.variant-action { min-height: 36px; display: flex; align-items: center; }
+.variant-action button { min-height: 34px; font-size: 14px; font-weight: 650; }
+.variant-action [data-choice=accept][aria-pressed=false]:enabled { color: var(--green); border-color: #789c8a; }
+.pair-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 18px;
+  font-size: 13px;
+}
+.pair-footer button { min-height: 32px; padding: 4px 9px; }
+[data-choice=custom][aria-pressed=true] { border-color: #735027; background: #735027; }
+.clear-choice { border-color: transparent; background: transparent; color: var(--sub); }
+.pair-footer a { margin-left: auto; }
+.pair-note, .review-text {
+  padding: 8px 18px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.pair-note { color: #555b53; }
+.pair-note.check, .review-text { color: #684721; background: #fbf2df; }
+.review-text { border-radius: 0 0 9px 9px; overflow-wrap: anywhere; }
+.review-text p { white-space: pre-wrap; }
+.review-text p + p { margin-top: 6px; }
+.review-text:empty, .pair-note:empty { display: none; }
+.preview-custom { margin-top: 5px; min-height: 30px; padding: 3px 8px; }
+.empty { padding: 24px; text-align: center; color: var(--sub); }
+.page-footer { margin-top: 18px; color: var(--sub); font-size: 14px; }
+
+dialog {
+  width: min(590px, 94vw);
+  max-height: 94dvh;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 12px 64px #16201855;
+}
+dialog::backdrop { background: #141d18a8; }
+dialog h2 { margin-bottom: 6px; font-size: 21px; }
+dialog label { display: block; margin-top: 12px; font-weight: 600; }
+dialog p { color: var(--sub); font-size: 14px; }
+dialog .problem { color: #9c3729; }
+textarea {
+  display: block;
+  width: 100%;
+  margin: 5px 0;
+  padding: 8px 10px;
+  border: 1px solid #bcbdaf;
+  border-radius: 6px;
+  background: white;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+.dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.dialog-actions button[type=submit] { background: var(--green); color: #fff; }
+.insert { font-size: 13px; min-height: 30px; }
+#enlarged { width: min(382px, 94vw); text-align: center; }
+#enlarged-face { --frame-width: 310px; margin: 0 auto; }
+
+.description-review.embed-mode { padding: 12px; background: #fff; }
+.description-review.embed-mode > .card-item:not(.card--hidden) { width: 240px; }
+.description-review.embed-mode .card-item .card { box-shadow: none; }
+
+@media (max-width: 650px) {
+  main { width: calc(100% - 20px); }
+  .page-heading { display: block; padding: 16px 4px 9px; }
+  .lead { font-size: 14px; }
+  .meter { display: flex; align-items: center; gap: 6px; margin-top: 7px; }
+  .meter strong { font-size: 16px; }
+  progress { margin: 0 0 0 auto; width: 29%; }
+  .bar { position: static; gap: 2px; }
+  .tabs button { padding: 4px 7px; min-height: 33px; }
+  .connection { width: 100%; justify-content: space-between; }
+  .controls { gap: 5px; }
+  .controls input { flex-basis: 62%; }
+  .controls select { min-width: 0; flex: 1 1 30%; padding-inline: 5px; font-size: 12px; }
+  .language { order: -1; }
+  .headline { margin-bottom: 7px; }
+  .pair-heading { padding: 8px 11px; }
+  .pair-name { font-size: 17px; }
+  .variant { padding: 7px 5px 8px; }
+  .variant-action button { min-height: 38px; padding: 4px 6px; font-size: 13px; }
+  .pair-note, .pair-footer, .review-text { padding: 7px 10px; }
+  dialog { padding: 13px; }
+}
+@media print {
+  .controls, .bar, .headline, button, .pair-footer, dialog, .page-footer { display: none; }
+  body.description-review { background: #fff; }
+  main { width: 100%; }
+  .review-pair { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body class="description-review">
+<main>
+<header class="page-heading">
+  <div>
+    <h1>Описания карт</h1>
+    <p class="lead">Отметьте нужный текст. Короткие версии написаны до уточнения целей.</p>
+  </div>
+  <div class="meter"><strong id="count">—</strong> проверено<progress id="progress" aria-label="Проверено описаний"></progress></div>
+</header>
+<div class="bar">
+  <nav class="tabs" aria-label="Фильтр по решению" id="tabs"></nav>
+  <div class="connection" id="connection"><span id="status" role="status">Загружаю решения…</span><button id="refresh">Обновить</button></div>
+</div>
+<p id="offline" role="alert" hidden>Решения недоступны. Проверьте, что сервер запущен командой <code>node server/server.js</code>, и нажмите «Обновить». Тексты можно читать и без сервера.</p>
+<div class="controls">
+  <input id="q" type="search" aria-label="Поиск по названию, номеру и тексту" placeholder="Название, номер или фраза">
+  <select id="collection" aria-label="Подборка"></select>
+  <select id="group" aria-label="Тип карт"><option value="">Все группы</option></select>
+  <select id="sort" aria-label="Порядок">
+    <option value="pick">Сначала примеры</option>
+    <option value="saved">Больше всего убрано</option>
+    <option value="long">Длинные тексты</option>
+    <option value="deck">По группам</option>
+    <option value="id">По номеру</option>
+  </select>
+  <div class="language" aria-label="Язык карт">
+    <button id="ru" aria-pressed="true" lang="ru">RU</button>
+    <button id="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+</div>
+<div class="headline"><span id="caption" role="status"></span><a href="mechanics/short_text_card_ideas.md">Черновик ↗</a></div>
+<section id="compare" aria-label="Карты до и после правки"></section>
+<div class="empty" id="empty" hidden>По этому запросу карт нет. <button id="reset">Сбросить фильтры</button></div>
+<footer class="page-footer">
+  <p>Решение сохраняется для каждого номера карты на обоих языках. Перенос в колоду выполняется по вашей команде.</p>
+</footer>
+</main>
+<dialog id="editor" aria-labelledby="editor-heading">
+  <form id="edit-form">
+    <h2 id="editor-heading"></h2>
+    <p>Запишите свой текст на русском или поясните, что изменить. Замечание останется отдельно от текста карты.</p>
+    <label for="draft">Ваш текст</label>
+    <textarea id="draft" rows="5" maxlength="2000" placeholder="Можно начать с одного из вариантов ниже" autofocus></textarea>
+    <button class="insert" type="button" id="use-current">Вставить текущий</button>
+    <button class="insert" type="button" id="use-proposal">Вставить предложение</button>
+    <label for="note">Замечание</label>
+    <textarea id="note" rows="3" maxlength="2000" placeholder="Что сохранить, убрать или уточнить"></textarea>
+    <p id="edit-error" role="alert" class="problem"></p>
+    <div class="dialog-actions">
+      <button type="button" id="cancel">Отмена</button>
+      <button type="submit" id="save">Сохранить</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="enlarged" aria-labelledby="enlarged-heading">
+  <form method="dialog">
+    <h2 id="enlarged-heading"></h2>
+    <div id="enlarged-face" class="face-slot"></div>
+    <div class="dialog-actions"><button>Закрыть</button></div>
+  </form>
+</dialog>
+<script src="js/cards.js"></script>
+<script src="mechanics/short_text_proposals.js"></script>
+<script src="tools/vendor/jquery-3.7.1.min.js"></script>
+<script src="tools/vendor/hyphen-1.14.0-ru-en.js"></script>
+<script src="js/app.js"></script>
+<script>
+'use strict';
+const {proposals} = DescriptionReview;
+const groups = {"weapon":"Оружие","trap":"Ловушки","defense":"Защита","intervention":"Вмешательства","stance":"Стойки","modifier":"Модификаторы","aoe":"Групповые действия","effect":"Эффекты","action":"Действия","aura":"Ауры","character":"Персонажи","role":"Роли"};
+const highlights = [123,105,1141,59,1142,94,124,1122,107,81,1208,41];
+const questions = {
+  "56": "Слова «в любой момент» могут разрешать Блок в паузе, когда вмешательства запрещены. В главе «Защита» явно оговорено только исключение для Беззащитности. Оставил время розыгрыша как на карте.",
+  "84": "Бонусы за пары стоят после второго варианта добора. Нужно решить, работают ли они с обоими вариантами. Пока сохранил расположение строк.",
+  "95": "Текущий текст требует карту за атаку на носителя эффекта. В предложении слово «вас» допускает два прочтения.",
+  "99": "В исходнике не назван тот, кто сбрасывает дополнительные карты. Вариант предполагает, что первый снятый эффект тоже лечит. Оба пункта стоит уточнить.",
+  "108": "В текущем тексте получателя очка выбирают. В предложении это не уточнено. Лимит в 8 карт у союзника сохранён.",
+  "123": "В правилах стоит уточнить, что обе карты играют с руки. Васаби действует полностью. Даже у Манасэ Имбирь лечит одну из целей Васаби.",
+  "145": "Вынес TODO из текста для печати. Возможность заменить лечение уроном помечена в правилах как черновик. Цена и лимиты пока не определены."
+};
+const notes = {
+  "4": "Карта берётся для себя или союзника даже при нулевой силе. Условие — успешная атака.",
+  "26": "Только вторая карта случайная. Она сразу уходит другому союзнику.",
+  "43": "Две раны от ловушки, три у Иё. Число уже включает её бонус.",
+  "49": "Три раны заменяют одну. Бонус за ловушку прибавляется отдельно.",
+  "52": "Лимит в 3 карты относится к добору. Усивака отдельно берёт карты за полученные раны.",
+  "59": "Один бонус за каждый добор из колоды. Обмен, набор и эффекты входят в него.",
+  "62": "Лечение доступно только в свой ход.",
+  "70": "Сохранены ограничения по фракции, оружию и всем трём способам ответить на атаку.",
+  "88": "Здесь игрок теряет жизнь. Это важно для способностей, которые срабатывают только на раны.",
+  "91": "Две карты за убийство и два победных очка у ниндзя остаются разными наградами.",
+  "93": "Отравление происходит при наложении. Яд можно снять, пока сам эффект остаётся.",
+  "96": "Это незавершённый черновик. Вариант передаёт только записанное условие.",
+  "105": "У Манасэ действие становится групповым. На карте сказано «союзники», у Перевязки — «вся команда».",
+  "107": "В стойке Капеллана 3 жизни — итог самой Перевязки. Манасэ лечит и себя.",
+  "109": "Союзники могут сбросить до двух карт каждый. Все карты из колоды берёт тот, кто сыграл Саке.",
+  "114": "Проверяйте полное здоровье до лечения. Две карты можно оставить себе только в этой ветке.",
+  "118": "Срок хранения взят из главы «Партия». Очко даёт только карта, оставшаяся в руке к концу игры.",
+  "125": "Условие «на пороге смерти» проверяется у того, кто принимает атаку.",
+  "132": "Кровопийца забирает жизнь и при отравлении также передаёт яд.",
+  "138": "За себя Хандзо получает рану, за союзника тратит жизнь. Это разные события.",
+  "139": "Перестановка и передача ловушки делят один лимит на ход.",
+  "140": "Две строки «раз в свой ход» оставлены намеренно. За ход можно применить обе способности.",
+  "146": "Иммунитет касается потери жизней от яда. Минамото всё ещё может быть отравлена.",
+  "319": "Атакующий забирает сыгранную карту защиты. Удар остаётся отражённым.",
+  "321": "Атакует союзник. Запрет на модификатор касается Сайхая, а оружие союзника можно усилить.",
+  "327": "Эта версия снята. Служебные пометки остаются в исходнике.",
+  "1030": "Снятая версия. В колоде сейчас другая карта с таким же названием, № 1213.",
+  "1122": "В текущем английском тексте пропущен предел в 3 карты. За яд полагается ещё одна карта, даже если лимит уже достигнут.",
+  "1136": "При 2 жизнях из 6 обычная цель получит 4. Для Усиваки 2 жизни уже означают порог смерти, поэтому он лечится полностью.",
+  "1142": "Ограничение «кроме атаки» заменяет перечень примеров. Добор от Стратега происходит до одновременного розыгрыша.",
+  "1200": "Первая карта даёт базовый бонус. Пары считаются только из добавленных карт.",
+  "1201": "Считаются только пары сверх первой защиты. Ограничение в 1 рану сохраняется.",
+  "1208": "Обмен, выравнивание и перенос жизней уже отделены от лечения в правилах, в главе «Персонажи» у Манасэ.",
+  "1211": "Обмен доступен только в свой ход и с согласия второго участника.",
+  "1212": "При трёх живых в команде после первой карты нужно добавить ещё 3 для бонуса +2 и ещё 3 для +3."
+};
+$(function () {
+const params = new URLSearchParams(location.search);
+const get = id => document.getElementById(id);
+const cardsById = new Map(CARDS.map(card => [card.id, card]));
+
+function proposedCard(card) {
+  const proposal = proposals[card.id];
+  return proposal ? { ...card, desc: proposal[0], enDesc: proposal[1] } : card;
+}
+
+if (params.has('embed')) {
+  const card = cardsById.get(Number(params.get('embed')));
+  const language = params.get('lang') === 'en' ? 'en' : 'ru';
+  document.body.classList.add('embed-mode');
+  if (card) {
+    document.body.replaceChildren(CardPreview.build(params.get('draft') === '1' ? proposedCard(card) : card, language));
+    document.fonts.ready.then(() => CardPreview.layout(document.body));
+  } else {
+    document.body.textContent = 'Карта не найдена.';
+  }
+  return;
+}
+
+const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const plain = s => s.replace(/\[NL\]/g,' ').replace(/[{}]/g,'').replace(/-(ИЛИ|OR)-/g,'$1').replace(/\s+/g,' ').trim();
+const norm = s => s.toLowerCase().replace(/ё/g,'е');
+const trash = c => (c.tags || []).includes('trash');
+const eligible = c => !trash(c) && !!c.desc;
+const canAccept = c => !!proposals[c.id] &&
+  (c.desc !== proposals[c.id][0] || c.enDesc !== proposals[c.id][1]);
+const collections = {
+  texts:['Все описания',eligible],
+  edits:['Есть предложение',c=>eligible(c) && canAccept(c)],
+  pick:['Примеры',c=>highlights.includes(c.id)],
+  ask:['Нужна сверка',c=>!!questions[c.id]],
+  none:['Без варианта',c=>eligible(c) && !proposals[c.id]],
+  blank:['Без описания',c=>!trash(c) && !c.desc],
+  trash:['Корзина',trash],
+  all:['Все записи',()=>true]
+};
+const views = {
+  all:'Все', pending:'Без решения', accept:'Взять', keep:'Оставить',
+  custom:'Своё', stale:'Проверить заново', applied:'В колоде'
+};
+const api = (location.protocol==='file:' ? 'http://localhost:8787' : location.origin) + '/api/description-status';
+const writing=new Set(), errors=new Map();
+let reviews={}, online=false, loaded=false, loading=false, editing=null, writeVersion=0;
+let view='all', lang=params.get('lang')==='en'?'en':'ru';
+const nameOf = c => lang === 'en' && c.enTitle ? c.enTitle : c.title;
+const before = c => (lang === 'en' && c.enDesc ? c.enDesc : c.desc) || '';
+const after = c => before(proposedCard(c));
+const lengthOf = (c,read) => plain(read(c)).length;
+const saved = c => lengthOf(c,before) - lengthOf(c,after);
+const priority = c => highlights.includes(c.id) ? highlights.indexOf(c.id) : highlights.length + (canAccept(c)?0:1);
+const order = Object.keys(groups);
+const byGroup = (a,b) => order.indexOf(a.group)-order.indexOf(b.group);
+const sorts = {
+  pick:(a,b)=>priority(a)-priority(b)||byGroup(a,b),
+  long:(a,b)=>lengthOf(b,before)-lengthOf(a,before),
+  saved:(a,b)=>saved(b)-saved(a),
+  deck:byGroup,
+  id:(a,b)=>a.id-b.id
+};
+function state(c){
+  if(!eligible(c) || !loaded) return '';
+  return DescriptionReview.state(c,reviews[c.id]);
+}
+
+function connection(){
+  get('connection').dataset.online=online;
+  get('refresh').disabled=loading||writing.size>0;
+  get('offline').hidden=online || (!loaded && loading);
+  get('status').textContent=writing.size ? 'Сохранение…' : online ?
+    '● Сервер на связи' : loading ? 'Подключение…' : '● Нет связи';
+  document.querySelectorAll('button[data-choice]').forEach(btn=>{
+    btn.disabled=!online||writing.has(Number(btn.closest('.review-pair').dataset.id));
+  });
+}
+
+async function request(options={}){
+  const res=await fetch(api+(options.id?'/'+options.id:''),{
+    cache:'no-store',signal:AbortSignal.timeout(6000),
+    ...(options.body ? {method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(options.body)} : {})
+  });
+  const result=await res.json();
+  if (res.status===409) return {conflict:true,current:result.current};
+  if (!res.ok || !result || typeof result!=='object' || Array.isArray(result)) throw new Error('HTTP '+res.status);
+  return result;
+}
+
+async function loadReviews(){
+  if(loading || writing.size || editing) return;
+  loading=true;
+  const version=writeVersion;
+  connection();
+  try{
+    const next=await request();
+    // A user may have started writing while this GET was in flight.
+    if(editing || version!==writeVersion) return;
+    const updated=!loaded || !online || JSON.stringify(next)!==JSON.stringify(reviews);
+    if(!online)errors.clear();
+    reviews=next;
+    loaded=online=true;
+    if(updated) updateDecisions();
+  } catch {
+    if(version===writeVersion)online=false;
+  } finally {
+    loading=false;
+    connection();
+  }
+}
+
+async function choose(c,status,fields={}){
+  if(writing.has(c.id)) return false;
+  const previous=reviews[c.id];
+  if(status!=='custom' && previous?.status==='custom' &&
+     !confirm('Заменить своё решение? Сохранённый текст и замечание будут удалены.')) return false;
+  writing.add(c.id);
+  writeVersion++;
+  errors.delete(c.id);
+  connection();
+  let success=false;
+  try {
+    const body={status,revision:previous?.revision||null,...DescriptionReview.snapshot(c),...fields};
+    const result=await request({id:c.id,body});
+    if(result.current) reviews[c.id]=result.current;
+    else delete reviews[c.id];
+    online=true;
+    if(result.conflict) errors.set(c.id,'В другой вкладке уже принято решение. Проверьте его и повторите выбор.');
+    else success=true;
+  } catch {
+    errors.set(c.id,'Сохранение не подтверждено. Обновите решения и попробуйте ещё раз.');
+    online=false;
+  } finally {
+    writing.delete(c.id);
+    updateDecisions(c.id);
+    connection();
+  }
+  return success;
+}
+
+const editor=get('editor');
+function openEditor(c){
+  editing=c;
+  const last=reviews[c.id];
+  get('editor-heading').textContent=c.title+' · № '+c.id;
+  get('draft').value=(last?.text||'').replaceAll('[NL]','\n');
+  get('note').value=last?.note||'';
+  get('edit-error').textContent='';
+  get('use-proposal').hidden=!canAccept(c);
+  editor.showModal();
+}
+get('use-current').onclick=()=>{get('draft').value=editing.desc.replaceAll('[NL]','\n')};
+get('use-proposal').onclick=()=>{get('draft').value=proposals[editing.id][0].replaceAll('[NL]','\n')};
+get('cancel').onclick=()=>editor.close();
+editor.oncancel=e=>{if(writing.has(editing?.id))e.preventDefault()};
+editor.onclose=()=>{editing=null};
+get('edit-form').onsubmit=async e=>{
+  e.preventDefault();
+  const text=get('draft').value.trim().replace(/\r?\n/g,'[NL]'), note=get('note').value.trim();
+  if(!text && !note){get('edit-error').textContent='Введите текст или замечание.';return}
+  if(text.length>2000){get('edit-error').textContent='Текст с разметкой длиннее 2 000 знаков.';return}
+  get('edit-error').textContent='Сохранение…';
+  editor.querySelectorAll('button,textarea').forEach(el=>el.disabled=true);
+  const ok=await choose(editing,'custom',{text,note});
+  editor.querySelectorAll('button,textarea').forEach(el=>el.disabled=false);
+  if(ok) editor.close();
+  else get('edit-error').textContent=errors.get(editing.id);
+};
+
+const enlarged = get('enlarged');
+function enlarge(card, language, label) {
+  get('enlarged-heading').textContent = nameOf(card) + ' · ' + label;
+  get('enlarged-face').replaceChildren(CardPreview.build(card, language));
+  enlarged.showModal();
+  CardPreview.layout(enlarged);
+}
+enlarged.addEventListener('close', () => get('enlarged-face').replaceChildren());
+
+function paint(row, card) {
+  if (!eligible(card)) return;
+  const selected = state(card);
+  const record = reviews[card.id];
+  row.dataset.state = selected;
+  row.querySelectorAll('button[data-choice]').forEach(button => {
+    const key = button.dataset.choice;
+    button.disabled = !online || writing.has(card.id);
+    if (key === 'pending') {
+      button.hidden = !record;
+    } else {
+      button.setAttribute('aria-pressed', String(selected === key));
+    }
+  });
+
+  const message = row.querySelector('.choice-feedback');
+  message.classList.toggle('problem', errors.has(card.id));
+  const savedLabels = {
+    keep: 'Оставить текущий текст',
+    accept: 'Взять предложение',
+    custom: record?.text ? 'Свой текст сохранён' : 'Замечание сохранено',
+    stale: 'Тексты изменились',
+    applied: 'Уже в колоде'
+  };
+  message.textContent = errors.get(card.id) || savedLabels[selected] || '';
+
+  const box = row.querySelector('.review-text');
+  box.replaceChildren();
+  function showText(label, value) {
+    const paragraph = document.createElement('p');
+    const heading = document.createElement('strong');
+    heading.textContent = label;
+    paragraph.append(heading, document.createElement('br'), value.replaceAll('[NL]', '\n'));
+    box.append(paragraph);
+  }
+  if (selected === 'stale') {
+    const previous = record.status === 'accept' ? record.proposal : record.original;
+    showText('Предыдущий выбор · ' + views[record.status], previous[lang === 'ru' ? 0 : 1]);
+  }
+  if (record?.text) {
+    showText('Ваш текст · RU', record.text);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'preview-custom';
+    button.textContent = 'Превью своего текста';
+    button.onclick = () => enlarge({ ...card, desc: record.text }, 'ru', 'Свой текст');
+    box.append(button);
+  }
+  if (record?.note) showText('Замечание', record.note);
+}
+
+function variantLabel(version) {
+  if (version === 'before') return lang === 'en' ? 'Before' : 'До';
+  return lang === 'en' ? 'After' : 'После';
+}
+
+function buildPair(card) {
+  const { id } = card;
+  const title = esc(nameOf(card));
+  const row = document.createElement('article');
+  const comment = questions[id] || notes[id];
+  const editable = eligible(card);
+  const hasProposal = canAccept(card);
+  const catalogueUrl = 'app.html?embed=' + id + (lang === 'en' ? '&amp;lang=en' : '');
+  const metadata = esc(groups[card.group]) + ' · № ' + id + (trash(card) ? ' · Корзина' : '');
+  let afterHint = 'Предложение';
+  if (!proposals[id]) afterHint = 'Без предложения';
+  else if (!hasProposal) afterHint = 'Тот же текст';
+  else if (before(card) === after(card)) afterHint = 'Тот же текст на этом языке';
+  row.className = 'review-pair';
+  row.dataset.id = id;
+  row.setAttribute('aria-labelledby', 'pair-name-' + id);
+  row.innerHTML = `
+    <header class="pair-heading">
+      <div>
+        <h2 class="pair-name" id="pair-name-${id}" lang="${lang}">${title}</h2>
+        <p class="pair-meta">${metadata}</p>
+      </div>
+      <p class="choice-feedback" role="status"></p>
+    </header>
+    <div class="pair-grid">
+      <section class="variant" data-variant="before" aria-label="${variantLabel('before')}">
+        <p class="variant-heading"><strong class="variant-label" lang="${lang}">${variantLabel('before')}</strong><span class="variant-hint">Текущий текст</span></p>
+        <div class="face-slot"><button type="button" class="face-open" aria-label="Увеличить · ${title} · ${variantLabel('before')}"></button></div>
+        ${editable ? '<div class="variant-action"><button type="button" data-choice="keep">Оставить текущий</button></div>' : ''}
+      </section>
+      <section class="variant" data-variant="after" aria-label="${variantLabel('after')}">
+        <p class="variant-heading"><strong class="variant-label" lang="${lang}">${variantLabel('after')}</strong><span class="variant-hint">${afterHint}</span></p>
+        <div class="face-slot"><button type="button" class="face-open" aria-label="Увеличить · ${title} · ${variantLabel('after')}"></button></div>
+        ${editable && hasProposal ? '<div class="variant-action"><button type="button" data-choice="accept">Взять предложение</button></div>' : ''}
+      </section>
+    </div>
+    <div class="pair-footer">
+      ${editable ? '<button type="button" data-choice="custom">Свой вариант…</button><button type="button" class="clear-choice" data-choice="pending" hidden>Снять отметку</button>' : ''}
+      <a href="${catalogueUrl}" target="_blank" rel="noopener">В картотеке ↗</a>
+    </div>
+    ${comment ? '<p class="pair-note' + (questions[id] ? ' check' : '') + '">' + (questions[id] ? '<strong>Нужна сверка.</strong> ' : '') + esc(comment) + '</p>' : ''}
+    <div class="review-text"></div>`;
+  row.querySelectorAll('button[data-choice]').forEach(button => {
+    button.onclick = () => {
+      const key = button.dataset.choice;
+      if (key === 'custom') openEditor(card);
+      else if (key === 'pending' || key !== state(card)) choose(card, key);
+    };
+  });
+
+  const original = row.querySelector('[data-variant=before] .face-open');
+  const proposed = row.querySelector('[data-variant=after] .face-open');
+  original.onclick = () => enlarge(card, lang, variantLabel('before'));
+  proposed.onclick = () => enlarge(proposedCard(card), lang, variantLabel('after'));
+  paint(row, card);
+  return row;
+}
+
+const visiblePairs = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (!isIntersecting || !target.isConnected) continue;
+    const card = cardsById.get(Number(target.dataset.id));
+    const original = target.querySelector('[data-variant=before] .face-slot');
+    const proposed = target.querySelector('[data-variant=after] .face-slot');
+    if (!original.querySelector('.card-item')) {
+      original.prepend(CardPreview.build(card, lang));
+      proposed.prepend(CardPreview.build(proposedCard(card), lang));
+      CardPreview.layout(target);
+    }
+    visiblePairs.unobserve(target);
+  }
+}, { rootMargin: '520px 0px' });
+
+let layoutFrame = 0;
+function schedulePreviewLayout() {
+  if (layoutFrame) return;
+  layoutFrame = requestAnimationFrame(() => {
+    layoutFrame = 0;
+    CardPreview.layout(get('compare'));
+    if (enlarged.open) CardPreview.layout(enlarged);
+  });
+}
+document.fonts.addEventListener('loadingdone', schedulePreviewLayout);
+window.addEventListener('resize', schedulePreviewLayout);
+function selection(){
+  const query=norm(get('q').value.trim().replace(/^[№#]\s*/,'')), group=get('group').value;
+  const src=CARDS.filter(c=>{
+    if(group && group!==c.group) return false;
+    if(!query) return true;
+    if(/^\d+$/.test(query)) return String(c.id)===query;
+    return norm([c.title,c.enTitle,c.desc,c.enDesc,...(proposals[c.id]||[]),reviews[c.id]?.text,reviews[c.id]?.note]
+      .filter(Boolean).map(plain).join(' ')).includes(query);
+  });
+  const subset=src.filter(collections[get('collection').value][1]);
+  for(const opt of get('collection').options){
+    const [label,match]=collections[opt.value];
+    opt.textContent=label+' · '+src.filter(match).length;
+  }
+  for(const tab of get('tabs').children){
+    const key=tab.dataset.key;
+    const count=key==='all'?subset.length:subset.filter(c=>state(c)===key).length;
+    tab.setAttribute('aria-pressed',String(key===view));
+    tab.querySelector('small').textContent=key==='all' || loaded ? count : '—';
+    tab.disabled=key!=='all' && !loaded;
+    tab.hidden=['applied','stale'].includes(key) && !count && view!==key;
+  }
+  for(const key of ['ru','en'])get(key).setAttribute('aria-pressed',String(key===lang));
+  const live=CARDS.filter(eligible);
+  const done=live.filter(c=>['accept','keep','custom','applied'].includes(state(c))).length;
+  get('count').textContent=(loaded?done:'—')+' из '+live.length;
+  get('progress').max=live.length;
+  if(loaded)get('progress').value=done;
+  const result=subset.filter(c=>view==='all'||state(c)===view).sort(sorts[get('sort').value]);
+  get('compare').hidden=!result.length;
+  get('empty').hidden=!!result.length;
+  get('caption').textContent='В списке '+result.length+' · '+(
+    get('collection').value==='trash'?'Снятые карты доступны только для просмотра':
+    view==='stale'?'Проверьте изменившиеся тексты и заново выберите вариант':
+    'Нажмите для увеличения');
+  return result;
+}
+function render(cards = selection()) {
+  const list = get('compare');
+  visiblePairs.disconnect();
+  list.replaceChildren(...cards.map(buildPair));
+  Array.from(list.children).forEach(row => visiblePairs.observe(row));
+}
+function updateDecisions(id) {
+  const cards = selection();
+  const rows = get('compare').children;
+  if (rows.length !== cards.length || cards.some((card, i) => Number(rows[i].dataset.id) !== card.id)) {
+    render(cards);
+  } else {
+    cards.forEach((card, i) => {
+      if (!id || card.id === id) paint(rows[i], card);
+    });
+  }
+}
+for(const [key,label] of Object.entries(views)){
+  const tab=document.createElement('button');
+  tab.dataset.key=key;
+  tab.innerHTML=label+'<small></small>';
+  tab.onclick=()=>{view=key;render();window.scrollTo(0,0)};
+  get('tabs').append(tab);
+}
+for(const [key,[label]] of Object.entries(collections))get('collection').add(new Option(label,key));
+for(const [key,label] of Object.entries(groups))get('group').add(new Option(label,key));
+get('q').oninput=()=>{get('collection').value=get('q').value.trim()?'all':'texts';render()};
+get('sort').onchange=render;
+get('group').onchange=()=>{if(get('group').value==='role'){view='all';get('collection').value='all'}render()};
+get('collection').onchange=()=>{view='all';render()};
+get('reset').onclick=()=>{get('q').value='';get('group').value='';get('collection').value='texts';view='all';render()};
+for(const key of ['ru','en'])get(key).onclick=()=>{lang=key;render()};
+if(params.has('card')){
+  get('collection').value='all';
+  get('q').value=params.get('card');
+}
+get('refresh').onclick=loadReviews;
+render();
+loadReviews();
+window.addEventListener('focus',loadReviews);
+setInterval(()=>{if(!document.hidden)loadReviews()},15000);
+});
+</script>
+</body>
+</html>
