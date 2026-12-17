@@ -1053,6 +1053,24 @@ class SimTestCase(unittest.TestCase):
         p0 = sim.find_player(ctx.state, 0)
         self.assertTrue(p0["poisoned"])
 
+    def test_shadow_can_only_be_played_by_a_ninja_other_than_saigo(self):
+        gid = self.new_game(seed=113)
+        state = self.load(gid)
+        uid = self.give(state, 0, cr.SHADOW_STANCE_ID)
+        player = sim.find_player(state, 0)
+        plan = {"steps": [{"do": "stance", "card": uid}]}
+
+        player["faction"] = "ninja"
+        player["character"] = cr.SAIGO_CHARACTER_ID
+        with self.assertRaisesRegex(sim.ValidationError, "Ninja other than Saigo"):
+            sim.validate_plan(CDB, state, 0, plan)
+
+        player["character"] = cr.HANZO_CHARACTER_ID
+        self.assertTrue(sim.validate_plan(CDB, state, 0, plan))
+        player["faction"] = "samurai"
+        with self.assertRaisesRegex(sim.ValidationError, "Ninja other than Saigo"):
+            sim.validate_plan(CDB, state, 0, plan)
+
     def test_effect_step_rejects_shadow_target(self):
         gid = self.new_game(seed=113)
         state = self.load(gid)

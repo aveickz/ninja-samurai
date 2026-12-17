@@ -30,6 +30,17 @@ test('only current and explicitly chosen texts enter the transfer list', () => {
   assert.deepEqual(result.custom, []);
 });
 
+test('applied custom wording tolerates copied card labels and line wrapping', () => {
+  const decision = {
+    ...snapshot(example),
+    status: 'custom',
+    text: 'Вмешательство · Выпад · Нане\u00adсите 2 раны.[NL]На Минамото не действует.'
+  };
+  const applied = { ...example, desc: 'Нанесите 2 раны.[NL]На {Минамото} не действует.' };
+  assert.equal(collect([applied], { 123: decision }).applied.length, 1);
+  assert.equal(collect([{ ...applied, desc: applied.desc.replace('2 раны', '3 раны') }], { 123: decision }).stale.length, 1);
+});
+
 test('description choices survive restart, stay separate from art and reject stale edits', async t => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'card-reviews-'));
   const storage = path.join(temp, 'description-status.json');

@@ -436,6 +436,7 @@ $(function () {
 
   function detectDescLabelKind(text) {
     var lower = text.toLowerCase();
+    if (/^(выпад(?:ом)?|thrust)$/.test(lower.trim())) return 'thrust';
     if (CHARACTER_NAME_RE.test(lower)) return 'character';
     for (var i = 0; i < DESC_LABEL_KINDS.length; i++) {
       var roots = DESC_LABEL_KINDS[i].roots;
@@ -751,7 +752,10 @@ $(function () {
     // Подписи вроде «выпад» рядом с типами — выводятся из пометок в
     // icons[], чтобы текст и бейдж не могли разойтись. Это свойства, а
     // не типы, поэтому отдельный span своим цветом (цвет бейджа).
-    var marks = (card.icons || []).filter(function (icon) { return MARK_LABELS[icon]; });
+    var marks = (card.icons || []).filter(function (icon) {
+      // В условной ветке метка может стоять у самого эффекта.
+      return MARK_LABELS[icon] && !$descContent.find('.card-desc-label-' + icon).length;
+    });
 
     if (blockLabels.length || marks.length) {
       var $target = $descContent.hasClass('card-desc--split')
@@ -1073,6 +1077,12 @@ $(function () {
       build: function (card, lang) {
         LANG = lang === 'en' ? 'en' : 'ru';
         return $('<div>', cardItemAttributes(card)).append(buildCardFace(card))[0];
+      },
+      buildDescription: function (card, lang) {
+        LANG = lang === 'en' ? 'en' : 'ru';
+        return $('<div>', cardItemAttributes(card)).append(
+          $('<div>', { class: 'card' }).append(buildDescWrap(card))
+        )[0];
       },
       layout: function (root) {
         root.querySelectorAll('.card-art').forEach(layoutCardArt);

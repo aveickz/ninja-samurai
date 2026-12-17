@@ -1532,6 +1532,11 @@ def _validate_step(cdb, state, sim, i, step, errors):
         if "stance" not in c["types"]:
             errors.append(f"step {i}: {uid} is not a stance card")
             return
+        if c["id"] == cr.SHADOW_STANCE_ID and (
+            p["faction"] != "ninja" or p["character"] == cr.SAIGO_CHARACTER_ID
+        ):
+            errors.append(f"step {i}: Shadow can only be played by a Ninja other than Saigo")
+            return
         sim.take(uid)
         if sim.stance:
             sim.hand.append(sim.stance)

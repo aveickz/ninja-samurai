@@ -62,7 +62,7 @@ const proposals = {
   44: ["Отразите метательную атаку в атакующего с базовой силой оружия. От рикошета можно защититься.[NL]{Хандзо} может направить его в любого врага.","Reflect a thrown attack back at the attacker at base Weapon power. The target may defend.[NL]{Hanzo} may redirect it to any enemy."],
   1056: ["Отбейте атаку и возьмите карту. -ИЛИ- Перенаправьте атаку на любого соседа. Сила та же. Сосед может защищаться.","Block the attack and draw a card. -OR- Redirect it to either neighbour at the same power. They may defend."],
   56: ["В любой момент защитите себя или другого игрока. Другого — даже под {Беззащитностью}. Эффект остаётся.","Defend any player at any time.[NL]You can protect someone else even under {Defenseless}. The Effect stays."],
-  57: ["Только для {ниндзя}.[NL]Для остальных вы считаетесь мёртвым. Ваша аура действует. В начале своего хода сбросьте Тень.","{Ninja} only.[NL]Others treat you as dead. Your Aura still works. Discard Shadow at the start of your turn."],
+  57: ["Только для {ниндзя}. {Сайго} не может разыграть эту стойку.[NL]Для остальных вы считаетесь мёртвым. Ваша аура действует. В начале своего хода сбросьте Тень.","{Ninja} only. {Saigo} cannot play this Stance.[NL]Others treat you as dead. Your Aura still works. Discard Shadow at the start of your turn."],
   58: ["Сложность атак по вам +1. Ваше оружие берёт сложность на 1 выше.[NL]По цели со сложностью 1 наносите +1 рану.","Attacks against you need +1 complexity. Your Weapon handles 1 more.[NL]Deal +1 wound to complexity 1 targets."],
   59: ["При каждом доборе из колоды берите на 1 карту больше.","Whenever you draw from the deck, draw 1 extra card."],
   60: ["Прямые атаки по вам наносят на 1 рану меньше.[NL]За каждую атаку по вам, которую вы не отбили защитой, берите карту.","Take 1 fewer wound per direct attack.[NL]Draw a card for each attack against you that you don't block with Defense."],
@@ -96,7 +96,7 @@ const proposals = {
   81: ["Все живые игроки лечатся на 1. -ИЛИ- Все живые игроки снимают яд.","All living players heal 1. -OR- All living players clear Poison."],
   82: ["Остальные активные игроки сбрасывают защиту или оружие либо отдают вам карту с руки на свой выбор.","Each other living player discards a Defense or Weapon, or gives you a card of their choice from hand."],
   83: ["Остальные активные игроки сбрасывают стойки и ловушки. {Сайго} сохраняет свои.[NL]Ауру {Ровный строй} сбрасывают все, даже вы и Сайго.","All other living players discard their Stances and Traps. {Saigo} keeps his.[NL]Discard every {Closed Ranks} Aura, including yours and Saigo's."],
-  84: ["Вы берёте 4 карты, остальные активные игроки — по 1. -ИЛИ- Все активные игроки берут по 2 карты.[NL]{В паре с Ядом фугу} отравите всех активных врагов.[NL]{В паре с Травяным сбором} все активные союзники лечатся на 1.","Draw 4 cards. All other living players draw 1 each. -OR- All living players draw 2 each.[NL]{Paired with Fugu Poison}, Poison all living enemies.[NL]{Paired with Herbal Remedy}, all living allies heal 1."],
+  84: ["Возьмите 3 карты. Остальные игроки — по 1.[NL]{Усиление} · При розыгрыше можете сбросить с руки одну из этих карт.[NL]{Яд фугу} — отравите всех врагов.[NL]{Травяной сбор} — все союзники восстанавливают по 1 жизни.","Draw 3 cards. Every other player draws 1.[NL]{Enhance} · When you play this, you may discard one of these cards from your hand.[NL]{Fugu Poison} — poison all enemies.[NL]{Herbal Remedy} — each ally restores 1 life."],
   85: ["Сбросьте все стойки {Тени}, кроме стойки {Сайго}.[NL]Откройте все чужие ловушки. Они остаются в игре. Возьмите за них по карте, максимум 3.","Discard all {Shadow} Stances except {Saigo}'s.[NL]Reveal all Traps in play except yours. They remain active. Draw 1 card per Trap revealed, up to 3."],
   86: ["Сыграйте с {древковым} оружием или Нодати за 1 попытку атаки. Атакуйте всех врагов с базовой силой и ядом оружия. Ловушки не срабатывают. Защита разрешена.","Spend 1 attack attempt and play a {Polearm} or Nodachi. Attack all enemies at base Weapon power, keeping its Poison. Ignore Traps. Defense is allowed."],
   87: ["Вы и живые союзники можете сыграть с руки метательное оружие как вмешательство. Всего до 3 карт на команду.[NL]За каждую нанесите 1 рану выпадом любому врагу.","You and your living allies may play up to 3 thrown Weapons total from hand as Interventions. Deal 1 Thrust wound per Weapon, split among enemies as you choose."],
@@ -167,7 +167,7 @@ const proposals = {
   128: ["С согласия игрока оставьте ему 1 жизнь. До конца хода он считается мёртвым, его аура не действует.","With their consent, leave a player at 1 life. They count as dead and their Aura stops working until turn end."],
   1029: ["Сбросьте оружие атаки и модификатор, если он есть. Атака отменяется, попытка остаётся. -ИЛИ- Сбросьте оружие, которым Хандзо защищает себя. Защита отменяется, рана остаётся. Хандзо не может снова защититься от этой атаки. Союзники могут его защитить.","Discard the attacking Weapon and any Modifier. Cancel the attack without spending an attempt. -OR- Discard the Weapon Hanzo used to defend himself. His Defense fails but the wound stays. He can't defend again against this attack. Allies can still defend him."],
   1030: ["Следующее действие выбранного игрока завершает его ход. Сброс парных карт не считается.","The chosen player's next action ends their turn. Discarding a pair doesn't count."],
-  1031: ["Сбросьте сыгранную карту защиты без эффекта. Цель не может снова защищаться от этой атаки. Союзники могут её защитить.[NL]{В паре с Канабо} с руки нанесите цели 2 раны выпадом. -ИЛИ- Снимите {Щит} с любого игрока.","Cancel and discard a Defense card as it's played. The target can't defend again against this attack. Allies can still defend them.[NL]{Paired with Kanabo} from hand, deal 2 Thrust wounds to the target. -OR- Remove any player's {Shield}."],
+  1031: ["Сбросьте сыгранную карту защиты без эффекта. Цель не может снова защищаться от этой атаки. Союзники могут её защитить.[NL]{В паре с Канабо} с руки нанесите цели 2 раны {выпадом}. -ИЛИ- Снимите {Щит} с любого игрока.","Cancel and discard a Defense card as it's played. The target can't defend again against this attack. Allies can still defend them.[NL]{Paired with Kanabo} from hand, deal 2 {Thrust} wounds to the target. -OR- Remove any player's {Shield}."],
   1141: ["Выбранный игрок берёт 2 карты.[NL]Если у его команды действует {Подпольная сеть}, он может сразу передать одну из них союзнику в закрытую.","A chosen player draws 2 cards.[NL]If their team has {Shadow Network}, they may immediately pass one of those cards face down to a teammate."],
   129: ["Заберите с руки активного игрока 1 случайную карту. {Така} берёт 2.","Take 1 random card from a living player's hand. {Taka} takes 2."],
   130: ["Перенесите яд или любой эффект со стола на любого игрока.","Move Poison or any Effect in play to any player."],
@@ -208,14 +208,22 @@ function snapshot(card) {
   };
 }
 
+// Вставка из превью может принести ярлык, мягкие переносы и разметку выделения.
+function wording(text) {
+  return text.replace(/\u00ad/g, '')
+    .replace(/^(?:(?:Защита|Ловушка|Стойка|Аура|Вмешательство|Выпад)\s*·\s*)+/iu, '')
+    .replace(/\{([^{}]+)\}/g, '$1')
+    .trim();
+}
+
 function state(card, decision) {
   if (!decision) return 'pending';
   if (!card || (card.tags || []).includes('trash')) return 'stale';
   const { original, proposal } = snapshot(card);
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   if (decision.status === 'accept' && same(original, decision.proposal)) return 'applied';
-  if (decision.status === 'custom' && decision.text && original[0] === decision.text &&
-      original[0] !== decision.original[0]) return 'applied';
+  if (decision.status === 'custom' && decision.text && original[0] !== decision.original[0] &&
+      wording(original[0]) === wording(decision.text)) return 'applied';
   if (!same(decision.original, original) || !same(decision.proposal, proposal)) return 'stale';
   return decision.status;
 }
