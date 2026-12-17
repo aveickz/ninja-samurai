@@ -2500,7 +2500,7 @@ const CARDS = [
     tags: ["toPrint"],
     desc: "Выберите себя или союзника. Этот игрок передаёт в закрытую одну карту с руки другому игроку команды. Карту и получателя выбирает отдающий.[NL]Если карту играет {Норио}, выполните эффект дважды; для каждой передачи заново выберите отдающего игрока.",
     enDesc: "Choose yourself or an ally to pass one card from hand face down to another player on your team. The giver chooses the card and recipient.[NL]When {Norio} plays this card, resolve its effect twice, choosing the giver separately for each transfer.",
-    img: "cards/card_125_ruka_pomoshchi.png"
+    img: "cards/card_126_ruka_pomoshchi.png"
   },
   {
     id: 127,
