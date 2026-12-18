@@ -437,9 +437,9 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity2", "dmg2", "charctx"],
-    tags: [],
-    desc: "{Древковое}[NL]Любимое оружие {Таранага}.",
-    enDesc: "{Polearm}[NL]Favourite weapon of {Taranaga}.",
+    tags: ["toPrint"],
+    desc: "Это {древковое} оружие. [NL]Любимое оружие {Таранага}.",
+    enDesc: "This is a {Polearm}. [NL]Favourite weapon of {Taranaga}.",
     img: "cards/card_22_nunti.png"
   },
   {
@@ -451,8 +451,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity2", "dmg1", "charctx"],
     tags: ["toPrint"],
-    desc: "{Древковое} Если атака прошла, цель теряет стойку. {Сайго} её сохраняет.[NL]Любимое оружие {Норио}.",
-    enDesc: "{Polearm} On a hit, the target loses their Stance. {Saigo} keeps his.[NL]{Norio}'s favourite weapon.",
+    desc: "Это {древковое} оружие. [NL]Если атака прошла, цель теряет стойку. {Сайго} её сохраняет.[NL]Любимое оружие {Норио}.",
+    enDesc: "This is a {Polearm}. [NL]On a hit, the target loses their Stance. {Saigo} keeps his.[NL]{Norio}'s favourite weapon.",
     img: "cards/card_24_bo.png"
   },
   {
@@ -503,8 +503,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity_any", "dmg2", "cardctx", "charctx"],
     tags: ["toPrint"],
-    desc: "{Древковое} Бьёт при любой сложности атаки.[NL]При успешной атаке цель теряет стойку {всадника}; у {Сайго} стойку отнять нельзя.",
-    enDesc: "{Polearm} Strikes at any attack complexity.[NL]On a successful attack, the target loses their {Horseman} Stance; {Saigo} keeps his.",
+    desc: "Это {древковое} оружие. [NL]Бьёт при любой сложности атаки.[NL]При успешной атаке цель теряет стойку {всадника}; у {Сайго} стойку отнять нельзя.",
+    enDesc: "This is a {Polearm}. [NL]Strikes at any attack complexity.[NL]On a successful attack, the target loses their {Horseman} Stance; {Saigo} keeps his.",
     img: "cards/card_28_naginata.png"
   },
   {
@@ -517,8 +517,8 @@ const CARDS = [
     icons: ["complexity2", "dmg1"],
     iconsOr: ["ranged", "dmg1"],
     tags: ["toPrint"],
-    desc: "{Древковое} В стойке {всадника} +1 рана.",
-    enDesc: "{Polearm} In {Horseman} stance, +1 wound.",
+    desc: "Это {древковое} оружие. [NL]В стойке {всадника} +1 рана.",
+    enDesc: "This is a {Polearm}. [NL]In {Horseman} stance, +1 wound.",
     img: "cards/card_29_yari.png"
   },
   {
@@ -530,8 +530,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity2", "dmg1"],
     tags: ["toPrint"],
-    desc: "{Древковое} В стойке {всадника} +1 рана.",
-    enDesc: "{Polearm} In {Horseman} stance, +1 wound.",
+    desc: "Это {древковое} оружие. [NL]В стойке {всадника} +1 рана.",
+    enDesc: "This is a {Polearm}. [NL]In {Horseman} stance, +1 wound.",
     img: "cards/card_30_kamayari.png"
   },
   {
@@ -544,8 +544,8 @@ const CARDS = [
     icons: ["complexity2", "dmg1", "poison"],
     iconsOr: ["ranged", "dmg1", "poison"],
     tags: ["poison", "toPrint"],
-    desc: "{Древковое} В стойке {всадника} +1 рана.",
-    enDesc: "{Polearm} In {Horseman} stance, +1 wound.",
+    desc: "Это {древковое} оружие. [NL]В стойке {всадника} +1 рана.",
+    enDesc: "This is a {Polearm}. [NL]In {Horseman} stance, +1 wound.",
     img: "cards/card_31_yari_yad.png"
   },
   {
@@ -741,8 +741,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity2", "dmg2"],
     tags: ["toPrint"],
-    desc: "{Древковое} Если вашу атаку отразили картой Защиты, заберите эту карту в руку. Атака считается отражённой.",
-    enDesc: "{Polearm} If your attack is stopped by a Defense card, take that card into your hand. The attack remains blocked.",
+    desc: "Это {древковое} оружие. [NL]Если вашу атаку отразили картой Защиты, заберите эту карту в руку. Атака считается отражённой.",
+    enDesc: "This is a {Polearm}. [NL]If your attack is stopped by a Defense card, take that card into your hand. The attack remains blocked.",
     img: "cards/card_319_sodegarami.png"
   },
   {

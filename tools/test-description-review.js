@@ -41,6 +41,20 @@ test('applied custom wording tolerates copied card labels and line wrapping', ()
   assert.equal(collect([{ ...applied, desc: applied.desc.replace('2 раны', '3 раны') }], { 123: decision }).stale.length, 1);
 });
 
+test('the expanded Polearm label preserves previous review decisions', () => {
+  const oldText = ['{Древковое}[NL]Любимое оружие {Таранага}.', "{Polearm} Favourite weapon of {Taranaga}."];
+  const card = {
+    id: 23, title: 'Нунти Бо', group: 'weapon',
+    desc: 'Это {древковое} оружие. [NL]Любимое оружие {Таранага}.',
+    enDesc: 'This is a {Polearm}. [NL]Favourite weapon of {Taranaga}.'
+  };
+  const applied = { status: 'accept', original: oldText, proposal: oldText };
+  const kept = { status: 'keep', original: oldText, proposal: null };
+  assert.equal(collect([card], { 23: applied }).applied.length, 1);
+  assert.equal(collect([card], { 23: kept }).keep.length, 1);
+  assert.equal(collect([{ ...card, desc: card.desc.replace('Таранага', 'Норио') }], { 23: applied }).stale.length, 1);
+});
+
 test('description choices survive restart, stay separate from art and reject stale edits', async t => {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'card-reviews-'));
   const storage = path.join(temp, 'description-status.json');

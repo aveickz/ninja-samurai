@@ -655,8 +655,10 @@
       "charctx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "{Polearm}\nFavourite weapon of {Taranaga}.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "This is a {Polearm}. \nFavourite weapon of {Taranaga}.",
     "hp": null,
     "subtitle": null
   },
@@ -677,7 +679,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{Polearm} On a hit, the target loses their Stance. {Saigo} keeps his.\n{Norio}'s favourite weapon.",
+    "text": "This is a {Polearm}. \nOn a hit, the target loses their Stance. {Saigo} keeps his.\n{Norio}'s favourite weapon.",
     "hp": null,
     "subtitle": null
   },
@@ -761,7 +763,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{Polearm} Strikes at any attack complexity.\nOn a successful attack, the target loses their {Horseman} Stance; {Saigo} keeps his.",
+    "text": "This is a {Polearm}. \nStrikes at any attack complexity.\nOn a successful attack, the target loses their {Horseman} Stance; {Saigo} keeps his.",
     "hp": null,
     "subtitle": null
   },
@@ -784,7 +786,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{Polearm} In {Horseman} stance, +1 wound.",
+    "text": "This is a {Polearm}. \nIn {Horseman} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -804,7 +806,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{Polearm} In {Horseman} stance, +1 wound.",
+    "text": "This is a {Polearm}. \nIn {Horseman} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -830,7 +832,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "{Polearm} In {Horseman} stance, +1 wound.",
+    "text": "This is a {Polearm}. \nIn {Horseman} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -1151,7 +1153,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{Polearm} If your attack is stopped by a Defense card, take that card into your hand. The attack remains blocked.",
+    "text": "This is a {Polearm}. \nIf your attack is stopped by a Defense card, take that card into your hand. The attack remains blocked.",
     "hp": null,
     "subtitle": null
   },

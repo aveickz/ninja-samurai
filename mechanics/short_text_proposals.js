@@ -17,13 +17,13 @@ const proposals = {
   18: ["Можно сыграть как защиту.","May be played as Defense."],
   19: ["Если атака прошла, цель сбрасывает случайную карту.","On a hit, the target discards a random card."],
   21: ["Можно сыграть как защиту.","May be played as Defense."],
-  24: ["{Древковое} Если атака прошла, цель теряет стойку. {Сайго} её сохраняет.[NL]Любимое оружие {Норио}.","{Polearm} On a hit, the target loses their Stance. {Saigo} keeps his.[NL]{Norio}'s favourite weapon."],
+  24: ["Это {древковое} оружие. [NL]Если атака прошла, цель теряет стойку. {Сайго} её сохраняет.[NL]Любимое оружие {Норио}.","This is a {Polearm}. [NL]On a hit, the target loses their Stance. {Saigo} keeps his.[NL]{Norio}'s favourite weapon."],
   26: ["Если атака прошла, заберите карту с руки врага.[NL]Если на нём {Кагинава}, можете передать ещё одну случайную карту с его руки другому союзнику в закрытую.[NL]Любимое оружие {Така}.","On a hit, take a card from the enemy's hand. If they have {Kaginawa}, you may pass another random card from their hand face down to another ally.[NL]{Taka}'s favourite weapon."],
   27: ["Если атака прошла, заберите карту с руки врага.","On a hit, take a card from the enemy's hand."],
-  28: ["{Древковое} Берёт любую сложность.[NL]Если атака прошла, цель теряет стойку {всадника}. {Сайго} её сохраняет.","{Polearm} Handles any complexity.[NL]On a hit, the target loses {Horseman} stance. {Saigo} keeps his."],
-  29: ["{Древковое} В стойке {всадника} +1 рана.","{Polearm} In {Horseman} stance, +1 wound."],
-  30: ["{Древковое} В стойке {всадника} +1 рана.","{Polearm} In {Horseman} stance, +1 wound."],
-  31: ["{Древковое} В стойке {всадника} +1 рана.","{Polearm} In {Horseman} stance, +1 wound."],
+  28: ["Это {древковое} оружие. [NL]Берёт любую сложность.[NL]Если атака прошла, цель теряет стойку {всадника}. {Сайго} её сохраняет.","This is a {Polearm}. [NL]Handles any complexity.[NL]On a hit, the target loses {Horseman} stance. {Saigo} keeps his."],
+  29: ["Это {древковое} оружие. [NL]В стойке {всадника} +1 рана.","This is a {Polearm}. [NL]In {Horseman} stance, +1 wound."],
+  30: ["Это {древковое} оружие. [NL]В стойке {всадника} +1 рана.","This is a {Polearm}. [NL]In {Horseman} stance, +1 wound."],
+  31: ["Это {древковое} оружие. [NL]В стойке {всадника} +1 рана.","This is a {Polearm}. [NL]In {Horseman} stance, +1 wound."],
   32: ["Атакуя этим оружием при наличии ловушки — +1 рана.","Attacks with this weapon deal +1 wound if you have a Trap in play."],
   330: ["Атакуя этим оружием при наличии ловушки — +1 рана.","Attacks with this weapon deal +1 wound if you have a Trap in play."],
   33: ["В стойке {лучника} +1 рана.","In {Archer} stance, +1 wound."],
@@ -34,7 +34,7 @@ const proposals = {
   38: ["Как ловушка наносит атакующему 1 рану.[NL]Любимое оружие {Иё}.","As a Trap, it deals 1 wound to the attacker.[NL]{Iyo}'s favourite weapon."],
   39: ["Атака игнорирует защиту и ловушки. Возьмите карту.[NL]{Минамото} наносит 2 раны.","This attack ignores Defense and Traps. Draw a card.[NL]{Minamoto} deals 2 wounds."],
   318: ["Если атаку отбили защитой, Утинэ возвращается в руку по шнуру.","If Defense blocks the attack, Uchine returns to your hand on its cord."],
-  319: ["{Древковое} Если атаку отбили картой защиты, заберите её в руку. Атака остаётся отражённой.","{Polearm} Take the Defense card that blocked this attack into your hand. The attack stays blocked."],
+  319: ["Это {древковое} оружие. [NL]Если атаку отбили картой защиты, заберите её в руку. Атака остаётся отражённой.","This is a {Polearm}. [NL]Take the Defense card that blocked this attack into your hand. The attack stays blocked."],
   321: ["Потратьте попытку атаки. Выбранный {союзник} сразу атакует оружием с руки вне своего хода.[NL]Модификаторы к Сайхаю не применяются.","Spend an attack attempt. A chosen {ally} immediately attacks out of turn with a Weapon from hand.[NL]Saihai can't take Modifiers."],
   322: ["Атаковать могут только {мужские} персонажи. Только первая попытка за ход.","Only {male} characters may attack with it. First attack attempt of the turn only."],
   324: ["Только вторая попытка атаки за ход. Если атаку отразили, попытка не тратится.","Second attack attempt of the turn only. If blocked, the attempt isn't spent."],
@@ -237,7 +237,12 @@ function state(card, decision) {
   if (!decision) return 'pending';
   if (!card || (card.tags || []).includes('trash')) return 'stale';
   const { original, proposal } = snapshot(card);
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // Прежняя метка и полная фраза обозначают один и тот же тип оружия.
+  const comparisonPair = pair => card.group === 'weapon' && Array.isArray(pair)
+    ? [pair[0].replace(/^\{древковое\}(?:\s*\[NL\]|\s+)/iu, 'Это {древковое} оружие. [NL]'),
+       pair[1].replace(/^\{polearm\}(?:\s*\[NL\]|\s+)/iu, 'This is a {Polearm}. [NL]')]
+    : pair;
+  const same = (a, b) => JSON.stringify(comparisonPair(a)) === JSON.stringify(comparisonPair(b));
   if (decision.status === 'accept' && same(original, decision.proposal)) return 'applied';
   if (decision.status === 'custom' && decision.text && original[0] !== decision.original[0] &&
       wording(original[0]) === wording(decision.text)) return 'applied';
