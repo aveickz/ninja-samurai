@@ -541,6 +541,7 @@ def compute_baseline(cdb, state, attacker_seat, target_seat, weapon_uid, mode, m
         elif icon == "poison":
             pass  # handled via poisoned flag below
 
+    printed_complexity = icon_complexity
     notes = []
     if modifier_id == cr.THROW_MODIFIER_ID:
         icon_complexity = "any"
@@ -581,19 +582,23 @@ def compute_baseline(cdb, state, attacker_seat, target_seat, weapon_uid, mode, m
     if weapon_id == cr.KATANA_WEAPON_ID and player_stance_id(state, attacker_seat):
         power += 1
         notes.append("Katana + Stance: +1")
-    if attacker_has_horseman and complexity == 1:
+    if attacker_has_horseman and printed_complexity == 2:
         power += 1
-        notes.append("Horseman vs complexity 1: +1")
+        notes.append("Horseman with a complexity 2 Weapon: +1")
     if thrown and player_stance_id(state, attacker_seat) == cr.ARCHER_STANCE_ID:
         power += 1
         notes.append("Archer, thrown: +1")
     if player_stance_id(state, attacker_seat) == cr.MUSHIN_STANCE_ID and cr.at_death_door(attacker["hp"], attacker["character"]):
         power += 2
         notes.append("Mushin at death's door: +2")
-    if cr.KILLERS_MARK_EFFECT_ID in player_effect_ids(cdb, state, target_seat):
+    target_effects = player_effect_ids(cdb, state, target_seat)
+    if cr.KILLERS_MARK_EFFECT_ID in target_effects:
         power += 1
         notes.append("Killer's Mark on target: +1")
-    if cr.CURSE_EFFECT_ID in player_effect_ids(cdb, state, target_seat):
+    if cr.KABURAYA_EFFECT_ID in target_effects:
+        power += 1
+        notes.append("Kaburaya on target: +1")
+    if cr.CURSE_EFFECT_ID in target_effects:
         power += 2
         notes.append("Curse on target: +2")
 
@@ -1233,7 +1238,11 @@ def build_pending_view(cdb, state):
                 hints.append("The defender defends and holds the Trap: it stays face down.")
         elif target.get("trap"):
             hints.append("The defender has a Trap but it cannot fire against this attack (thrown, or the attack ignores Traps).")
-        if defended:
+        if b["weapon_id"] == cr.TANEGASHIMA_WEAPON_ID:
+            hints.append("Tanegashima: the target's allies cannot help defend against this shot.")
+        if defended and b["weapon_id"] == cr.TANEGASHIMA_WEAPON_ID and not shielded:
+            hints.append("Defended against Tanegashima: the target still takes 1 wound. Apply the Defense card's own effects as usual.")
+        elif defended:
             hints.append("Defended: no wounds and none of the attacker's additional effects; Defense-card effects that punish the attacker do apply.")
         for seat_key, rr in pend["reactions"].items():
             if rr.get("action") == "intervene":
@@ -1336,7 +1345,7 @@ def can_defend(cdb, state, seat):
     return False
 
 
-def eligible_interveners(cdb, state, attacker_seat, target_seat, undefendable=False):
+def eligible_interveners(cdb, state, attacker_seat, target_seat, undefendable=False, allow_ally_defense=True):
     # Oath / Armory / Back to Back all read "any {ally}" of the player being
     # attacked — i.e. the aura must sit on the TARGET's team, not merely on
     # the candidate reactor's own team in isolation.
@@ -1355,7 +1364,7 @@ def eligible_interveners(cdb, state, attacker_seat, target_seat, undefendable=Fa
         if seat in (attacker_seat, target_seat) or not p["alive"]:
             continue
         same_team_as_target = team_of(state, seat) == team_of(state, target_seat)
-        can_help_defend = same_team_as_target and not undefendable
+        can_help_defend = same_team_as_target and not undefendable and allow_ally_defense
         hanzo_can_pay = p["character"] == cr.HANZO_CHARACTER_ID and p["hp"] >= 1
         eligible = False
         for uid in p["hand"]:
@@ -1387,7 +1396,7 @@ def eligible_interveners(cdb, state, attacker_seat, target_seat, undefendable=Fa
     return out
 
 
-def attack_reactors(cdb, state, attacker_seat, target_seat, undefendable=False):
+def attack_reactors(cdb, state, attacker_seat, target_seat, undefendable=False, allow_ally_defense=True):
     """Returns (reactors_all, reactions_prefilled) — §5.3 pruning."""
     reactions = {}
     reactors_all = []
@@ -1395,7 +1404,9 @@ def attack_reactors(cdb, state, attacker_seat, target_seat, undefendable=False):
         reactors_all.append(target_seat)
     else:
         reactions[str(target_seat)] = {"action": "take", "cards": [], "trap": None, "auto": True}
-    for seat in eligible_interveners(cdb, state, attacker_seat, target_seat, undefendable=undefendable):
+    for seat in eligible_interveners(
+        cdb, state, attacker_seat, target_seat, undefendable=undefendable, allow_ally_defense=allow_ally_defense
+    ):
         reactors_all.append(seat)
     return reactors_all, reactions
 
@@ -1646,7 +1657,9 @@ def _validate_step(cdb, state, sim, i, step, errors):
             errors.append(f"step {i}: target {target} is untargetable (Shadow)")
             return
 
-        cost = 2 if mode == "bare" else 1
+        uid = step.get("card")
+        weapon_id = card_id_of(uid) if mode != "bare" and sim.has(uid) else None
+        cost = cr.attack_attempt_cost(mode, weapon_id)
         if sim.attacks_nominal + cost > sim.attacks_max:
             errors.append(f"step {i}: not enough attack attempts left "
                            f"(used {sim.attacks_nominal}, max {sim.attacks_max}, this costs {cost})")
@@ -1678,6 +1691,9 @@ def _validate_step(cdb, state, sim, i, step, errors):
             c = card_of(cdb, uid)
             if "weapon" not in c["types"]:
                 errors.append(f"step {i}: {uid} is not a weapon")
+                return
+            if c["id"] == cr.TRAITORS_DAGGER_WEAPON_ID and p["faction"] != "ninja":
+                errors.append(f"step {i}: only Ninja may attack with Traitor's Dagger")
                 return
             icons = c["icons_or"] if mode == "or" else c["icons"]
             if mode == "or" and not c.get("icons_or"):
@@ -1877,6 +1893,14 @@ def validate_reaction(cdb, state, seat, reaction):
             continue
         if uid not in p["hand"]:
             raise ValidationError([f"card {uid} not in seat {seat}'s hand"])
+    if pend["kind"] == "attack" and pend["baseline"].get("weapon_id") == cr.TANEGASHIMA_WEAPON_ID:
+        target = pend["step"]["target"]
+        if seat != target and team_of(state, seat) == team_of(state, target):
+            reaction_cards = [card_of(cdb, uid) for uid in cards if uid != "trap"]
+            if action == "defend" or any(
+                "defense" in card["types"] and "weapon" not in card["types"] for card in reaction_cards
+            ):
+                raise ValidationError(["The target's allies cannot defend against Tanegashima"])
     if action == "intervene" and pend["kind"] == "attack" and p["character"] == cr.HANZO_CHARACTER_ID:
         target = pend["step"]["target"]
         team = team_of(state, seat)
@@ -2323,16 +2347,21 @@ def _open_attack(ctx, seat, step, step_index):
 
     if mode == "bare":
         weapon_uid = None
+        base_power = 2 if p["character"] == cr.SAIGO_CHARACTER_ID else 1
+        kaburaya = cr.KABURAYA_EFFECT_ID in player_effect_ids(cdb, state, target)
+        notes = ["bare hands"]
+        if kaburaya:
+            notes.append("Kaburaya on target: +1")
         baseline = {
             "weapon": None, "weapon_id": None, "mode": "bare", "modifier": None, "modifier_id": None,
             "handles": 1, "complexity": target_complexity(cdb, state, target),
-            "power": 2 if p["character"] == cr.SAIGO_CHARACTER_ID else 1,
-            "dmg_base": 2 if p["character"] == cr.SAIGO_CHARACTER_ID else 1,
+            "power": base_power + int(kaburaya),
+            "dmg_base": base_power,
             "thrown": False, "poisoned": False,
             "undefendable": any(card_id_of(u) == 101 for u in find_player(state, target).get("effects", [])),
             "ignores_traps": False,
             "trap_may_fire": bool(find_player(state, target)["trap"]),
-            "notes": ["bare hands"],
+            "notes": notes,
         }
     else:
         weapon_uid = step["card"]
@@ -2347,7 +2376,10 @@ def _open_attack(ctx, seat, step, step_index):
     if baseline.get("instant_kill"):
         reactors_all, reactions = [], {}
     else:
-        reactors_all, reactions = attack_reactors(cdb, state, seat, target, undefendable=baseline["undefendable"])
+        reactors_all, reactions = attack_reactors(
+            cdb, state, seat, target, undefendable=baseline["undefendable"],
+            allow_ally_defense=baseline["weapon_id"] != cr.TANEGASHIMA_WEAPON_ID,
+        )
     pending = {
         "id": pid, "kind": "attack", "actor": seat, "step": {**step, "step_index": step_index},
         "batch": [], "resume_index": step_index + 1,
@@ -2638,10 +2670,10 @@ def apply_resolve(ctx, ops, result=None, uses_attack=True, narrative=None, rulin
 
     pend = state.get("pending")
     if pend and pend["kind"] == "attack":
-        is_bare = pend["step"].get("mode") == "bare"
-        if is_bare or uses_attack:
+        mode = pend["step"].get("mode")
+        if mode == "bare" or uses_attack:
             p = find_player(state, pend["actor"])
-            p["attacks_used"] += 2 if is_bare else 1
+            p["attacks_used"] += cr.attack_attempt_cost(mode, pend["baseline"].get("weapon_id"))
 
     for entry in list(state.get("transit", [])):
         move_uid(state, entry["uid"], "discard")

@@ -247,6 +247,77 @@ class SimTestCase(unittest.TestCase):
                 with self.assertRaisesRegex(sim.ValidationError, "no direct attack"):
                     sim.compute_baseline(CDB, state, 0, 1, weapon, "main", attached_modifier)
 
+    def test_traitors_dagger_requires_a_ninja(self):
+        state = self.load(self.new_game(seed=4))
+        dagger = self.give(state, 0, cr.TRAITORS_DAGGER_WEAPON_ID)
+        plan = {"steps": [{"do": "attack", "card": dagger, "target": 1}]}
+        with self.assertRaisesRegex(sim.ValidationError, "only Ninja"):
+            sim.validate_plan(CDB, state, 0, plan)
+
+        sim.find_player(state, 0)["faction"] = "ninja"
+        self.assertTrue(sim.validate_plan(CDB, state, 0, plan))
+        attack = sim.compute_baseline(CDB, state, 0, 1, dagger, "main", None)
+        self.assertTrue(attack["undefendable"])
+        self.assertTrue(attack["ignores_traps"])
+
+    def test_kaburaya_boosts_each_attack_while_on_target(self):
+        state = self.load(self.new_game(seed=4))
+        weapon = self.give(state, 0, NAGINATA)
+        kaburaya = self.give(state, 0, cr.KABURAYA_EFFECT_ID)
+
+        def attack_power():
+            return sim.compute_baseline(CDB, state, 0, 1, weapon, "main", None)["power"]
+
+        base = attack_power()
+        sim.move_uid(state, kaburaya, "effects", seat=1)
+        self.assertEqual(attack_power(), base + 1)
+
+        sim.find_player(state, 0)["character"] = cr.HANZO_CHARACTER_ID
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 0, {"steps": [{"do": "attack", "mode": "bare", "target": 1}]})
+        self.assertEqual(ctx.state["pending"]["baseline"]["power"], 2)
+        self.assertIn(kaburaya, sim.find_player(state, 1)["effects"])
+
+        sim.move_uid(state, kaburaya, "discard")
+        self.assertEqual(attack_power(), base)
+
+    def test_horseman_bonus_uses_printed_weapon_complexity(self):
+        state = self.load(self.new_game(seed=4))
+        stance = self.give(state, 0, cr.HORSEMAN_STANCE_ID)
+        first = self.give(state, 0, BOKKEN)
+        second = self.give(state, 0, cr.TRAITORS_DAGGER_WEAPON_ID)
+        sim.move_uid(state, stance, "stance", seat=0)
+        low = sim.compute_baseline(CDB, state, 0, 1, first, "main", None)
+        high = sim.compute_baseline(CDB, state, 0, 1, second, "main", None)
+        self.assertEqual(low["power"], low["dmg_base"])
+        self.assertEqual(high["power"], high["dmg_base"] + 1)
+        self.assertEqual(high["handles"], 3)
+
+    def test_tanegashima_spends_two_attempts_and_excludes_ally_defense(self):
+        state = self.load(self.new_game(seed=4))
+        gun = self.give(state, 0, cr.TANEGASHIMA_WEAPON_ID)
+        parry = self.give(state, 1, PARRY)
+        block = self.give(state, 3, 56)
+        shooter = sim.find_player(state, 0)
+        plan = {"steps": [{"do": "attack", "card": gun, "target": 1}]}
+
+        shooter["attacks_used"] = sim.player_attacks_max(CDB, state, 0) - 1
+        with self.assertRaisesRegex(sim.ValidationError, "this costs 2"):
+            sim.validate_plan(CDB, state, 0, plan)
+        shooter["attacks_used"] = 0
+
+        ctx = self.ctx(state)
+        sim.start_plan(ctx, 0, plan)
+        with self.assertRaisesRegex(sim.ValidationError, "cannot defend against Tanegashima"):
+            sim.validate_reaction(CDB, ctx.state, 3, {"action": "intervene", "cards": [block]})
+        sim.apply_reaction(ctx, 1, {"action": "defend", "cards": [parry]})
+        hints = sim.build_pending_view(CDB, ctx.state)["referee_hints"]
+        self.assertTrue(any("still takes 1 wound" in hint for hint in hints))
+        for seat in list(ctx.state["pending"]["reactors_pending"]):
+            sim.apply_reaction(ctx, seat, {"action": "pass"})
+        sim.apply_resolve(ctx, [{"op": "damage", "seat": 1, "n": 1, "source": "attack", "by": 0}])
+        self.assertEqual(sim.find_player(ctx.state, 0)["attacks_used"], 2)
+
     def test_validate_rejects_third_attack(self):
         gid = self.new_game(seed=4)
         state = self.load(gid)

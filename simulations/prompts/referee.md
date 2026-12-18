@@ -108,6 +108,10 @@ consequences as further ops.
    bearer's ally deals wounds. If the target survives the attack, deal 1 more
    wound to that target with `source: "other"` and `by` set to the bearer.
    The Archer stance increases only Sentry's retaliation against enemies.
+   On a successful hit, move Kaburaya to the target as an Effect if they are alive
+   and do not already bear Kaburaya. Otherwise discard the fired card. Kaburaya
+   adds 1 wound to each later attack while the Effect remains. The attack
+   baseline includes this bonus for a target who already bears Kaburaya.
 3. **Attack legality.** The bookkeeper already checked complexity with its
    table; if a card text you can see makes the attack illegal after all
    (an aura or effect the table missed), answer with a single `reject` and the
@@ -115,7 +119,9 @@ consequences as further ops.
 4. **Defense.** A Defense card played by the defender blocks the whole attack;
    then none of the attacker's additional effects happen (no discard, no steal,
    no poison), but Defense-card effects that punish the attacker do (Hidden
-   Dagger, Venom Bracers, Stagger, Pickpocket, Seize…). An `undefendable`
+   Dagger, Venom Bracers, Stagger, Pickpocket, Seize…). Tanegashima forbids
+   ally defense. The target can defend and still takes 1 wound from a blocked
+   shot. An `undefendable`
    attack ignores Defense cards and teammates' help. A teammate's Defense card
    played as an intervention reduces the final wounds to 1 (two cards: to 0)
    and its own special effect does not fire. Once per direct attack, Hanzo can
@@ -153,6 +159,8 @@ consequences as further ops.
    conditions. The **key player** (the defender, or whoever's life is at stake)
    gets the most favourable order and reading of all contradictions. Use the
    `consent` flags of other players when the key player needs a volunteer.
+   When Wasabi and Ginger are played together from hand, resolve Wasabi on
+   one chosen player, then heal that same player for 2 with Ginger.
 7. **Thrust** is direct damage: never blocked, never triggers traps, does not
    use an attack attempt; the VP for a kill goes to who played the card.
 8. **Poison**: a poisoned attack poisons the target; a poisoned attack or
@@ -181,8 +189,6 @@ consequences as further ops.
     When Manase plays Bandage, it is a Group Action: heal every living member
     of her team, including Manase herself, for 2 life (3 if Manase is in the
     Chaplain stance). Bandage has no death's-door bonus.
-    When Manase plays Wasabi, apply it to every other living member of her team:
-    clear each ally's poison, heal them for 1 and give them 1 card.
     Apply Manase's usual healing and draw effects for each team member who restores life.
     If Taranaga takes an Aura into his hand with Infiltrator, move the first
     tucked card to his hand and discard any additional tucked cards before

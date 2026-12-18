@@ -75,7 +75,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "While you hold a Stance, deal 1 extra wound.",
+    "text": "In any Stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -95,7 +95,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "While you hold a Stance, deal 1 extra wound.",
+    "text": "In any Stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -115,7 +115,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "While you hold a Stance, deal 1 extra wound.",
+    "text": "In any Stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -135,7 +135,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "While you hold a Stance, deal 1 extra wound.",
+    "text": "In any Stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -155,7 +155,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "While you hold a Stance, deal 1 extra wound.",
+    "text": "In any Stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -217,7 +217,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "On a successful attack, draw a card for yourself or a chosen ally.",
+    "text": "On a hit, draw a card for yourself or an ally of your choice.",
     "hp": null,
     "subtitle": null
   },
@@ -238,7 +238,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "In the {Assassin} stance, deals 1 extra wound.\nA {Ninja}'s strike cannot be defended and ignores Traps.",
+    "text": "Only {Ninja} may attack with it.\nThe attack ignores Defense and Traps.\nIn {Assassin} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -327,7 +327,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "May be played as a Defense card. In the {Ironclad} stance, deals 1 extra wound.",
+    "text": "May be played as Defense.\nIn {Ironclad} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -426,7 +426,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "A nunchaku strike does not use up an attack attempt.",
+    "text": "Costs no attack attempt.",
     "hp": null,
     "subtitle": null
   },
@@ -528,7 +528,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "This weapon may be played as a Defense.",
+    "text": "You may play this as a Defense card.",
     "hp": null,
     "subtitle": null
   },
@@ -674,8 +674,10 @@
       "charctx"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "{Polearm} On a successful attack, the target loses their Stance; {Saigo} keeps his.\nFavourite weapon of {Norio}.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "{Polearm} On a hit, the target loses their Stance. {Saigo} keeps his.\n{Norio}'s favourite weapon.",
     "hp": null,
     "subtitle": null
   },
@@ -734,8 +736,10 @@
       "dmg1"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "On a successful attack, take a card from the enemy's hand.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "On a hit, take a card from the enemy's hand.",
     "hp": null,
     "subtitle": null
   },
@@ -780,7 +784,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
+    "text": "{Polearm} In {Horseman} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -800,7 +804,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
+    "text": "{Polearm} In {Horseman} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -826,7 +830,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
+    "text": "{Polearm} In {Horseman} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -846,7 +850,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{With a Trap in play} deals one wound more.",
+    "text": "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     "hp": null,
     "subtitle": null
   },
@@ -866,7 +870,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{With a Trap in play} deals one wound more.",
+    "text": "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     "hp": null,
     "subtitle": null
   },
@@ -886,7 +890,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{With a Trap in play} deals one wound more.",
+    "text": "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     "hp": null,
     "subtitle": null
   },
@@ -906,7 +910,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "In the {Archer} stance, deals 1 extra wound.",
+    "text": "In {Archer} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -923,8 +927,10 @@
       "dmg3"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "Fires only together with a Modifier.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Requires a Modifier to fire.",
     "hp": null,
     "subtitle": null
   },
@@ -946,7 +952,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "{With a Trap in play} deals one wound more.",
+    "text": "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     "hp": null,
     "subtitle": null
   },
@@ -968,7 +974,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "{With a Trap in play} deals one wound more.",
+    "text": "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     "hp": null,
     "subtitle": null
   },
@@ -1008,8 +1014,10 @@
       "dmg1"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "On a successful attack, this weapon returns to your hand.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "On a hit, return Boomerang to your hand.",
     "hp": null,
     "subtitle": null
   },
@@ -1031,7 +1039,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "In the {Archer} stance, deals 1 extra wound.",
+    "text": "In {Archer} stance, +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -1074,9 +1082,10 @@
     ],
     "icons_or": null,
     "tags": [
-      "poison"
+      "poison",
+      "toPrint"
     ],
-    "text": "This attack ignores Traps and Defense, and you draw a card.\n{Minamoto} deals two wounds with it.",
+    "text": "This attack ignores Defense and Traps. Draw a card.\n{Minamoto} deals 2 wounds.",
     "hp": null,
     "subtitle": null
   },
@@ -1122,7 +1131,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "If your attack is stopped by a Defense, the weapon comes back to your hand along its cord.",
+    "text": "If Defense blocks the attack, Uchine returns to your hand on its cord.",
     "hp": null,
     "subtitle": null
   },
@@ -1264,7 +1273,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "On a successful attack, the Kaburaya passes to the target as an Effect: the next attack against them deals one wound more, then the card is discarded.",
+    "text": "On a hit, place Kaburaya on the target as an Effect.\nEach attack against the bearer deals +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -1351,7 +1360,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{Samurai} deal 1 extra wound.\n{Ninja} shoot without using up an attack attempt.\nIn the {Archer} stance, deals 1 extra wound.",
+    "text": "In {Archer} stance, +1 wound.\n\nA {Samurai} deals +1 wound.\nA {Ninja} spends no attack attempt.",
     "hp": null,
     "subtitle": null
   },
@@ -1371,7 +1380,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Firing uses up two attack attempts.\nIf the attack is stopped by a Defense, the target still takes 1 wound.",
+    "text": "Firing costs 2 attack attempts.\nEven if Defense blocks the shot, the target takes 1 wound.\nThe target's allies can't help defend.",
     "hp": null,
     "subtitle": null
   },
@@ -1487,7 +1496,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "If you survive the attack, restore all your life tokens.",
+    "text": "If you survive the attack, heal to full.",
     "hp": null,
     "subtitle": null
   },
@@ -1504,8 +1513,10 @@
       "effect8"
     ],
     "icons_or": null,
-    "tags": [],
-    "text": "Passes to the attacker as an Effect: they can no longer use weapons for direct attacks.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "The attacker gains this Effect. They can't make direct Weapon attacks.",
     "hp": null,
     "subtitle": null
   },
@@ -1522,7 +1533,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "When it is triggered, any {ally} may play their own Trap in its place as an Intervention — from hand or from the table. Another Bell cannot replace it.",
+    "text": "When triggered, an {ally} may replace Bell with their own Trap from hand or table as an Intervention. Another Bell can't replace it.",
     "hp": null,
     "subtitle": null
   },
@@ -1573,9 +1584,10 @@
     ],
     "icons_or": null,
     "tags": [
-      "poison"
+      "poison",
+      "toPrint"
     ],
-    "text": "The attacker becomes Poisoned.",
+    "text": "Poison the attacker.",
     "hp": null,
     "subtitle": null
   },
@@ -1592,7 +1604,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You also draw a card.",
+    "text": "Draw a card.",
     "hp": null,
     "subtitle": null
   },
@@ -1628,7 +1640,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You also take a random card from the attacker.",
+    "text": "Take a random card from the attacker.",
     "hp": null,
     "subtitle": null
   },
@@ -1645,7 +1657,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The attacker discards a random card.\nIn the {Ironclad} stance, draw a card.",
+    "text": "The attacker discards a random card.\nIn {Ironclad} stance, draw a card.",
     "hp": null,
     "subtitle": null
   },
@@ -1757,7 +1769,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Attacks against you are 1 harder. Your weapon handles 1 more complexity. Attacking complexity 1, you deal 1 extra wound.",
+    "text": "Attacks against you require +1 complexity. Your Weapon handles 1 more. Your attacks with complexity 2 Weapons deal +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -1774,7 +1786,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Whenever you draw cards from the deck — in the draw phase, by exchange or from a card effect — draw one more.",
+    "text": "Whenever you draw from the deck, draw 1 extra card.",
     "hp": null,
     "subtitle": null
   },
@@ -1808,7 +1820,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You may make one more attack attempt per turn.",
+    "text": "+1 attack attempt per turn.",
     "hp": null,
     "subtitle": null
   },
@@ -1883,7 +1895,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "{At full health} draw 2 cards when you make a direct attack.\n{At death's door} your attacks deal 2 extra wounds.",
+    "text": "{At full health}, draw 2 cards per direct attack you make.\n{At death's door}, your attacks deal +2 wounds.",
     "hp": null,
     "subtitle": null
   },
@@ -1900,7 +1912,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Your thrown attacks deal +1 wound.\nOn a successful attack against a player who has a Trap, draw a card.",
+    "text": "Your thrown attacks deal +1 wound.\nOn a hit against a target with a Trap, draw a card.",
     "hp": null,
     "subtitle": null
   },
@@ -1939,7 +1951,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "Your attack now inflicts Poison and deals 1 extra wound.",
+    "text": "Your attack inflicts Poison and deals +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -1956,7 +1968,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Your attack deals 1 extra wound.",
+    "text": "+1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -2009,7 +2021,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "+1 attack power. Your weapon handles 2 more complexity.\n{With a Stance in play} deal 1 more wound.",
+    "text": "+1 attack power. Your Weapon handles 2 more complexity.\n{In a Stance}, deal 1 more wound.",
     "hp": null,
     "subtitle": null
   },
@@ -2100,7 +2112,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Your attack handles any complexity and deals 1 extra wound, but you lose 1 life.\n{At death's door} it cannot be played.",
+    "text": "Lose 1 life. The attack handles any complexity and deals +1 wound.\nYou can't play this {at death's door}.",
     "hp": null,
     "subtitle": null
   },
@@ -2134,7 +2146,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The attack's final power equals your current life.",
+    "text": "Final attack power equals your current life.",
     "hp": null,
     "subtitle": null
   },
@@ -2151,7 +2163,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "A Poisoned target takes 2 extra wounds.",
+    "text": "A Poisoned enemy takes +2 wounds.",
     "hp": null,
     "subtitle": null
   },
@@ -2170,7 +2182,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "This strike does not use up your attack.\n{Samurai} deal 1 extra wound.\n{Ninja} pay the price of a discarded card.",
+    "text": "The attack costs no attempt.\nA {Samurai} deals +1 wound.\nA {Ninja} discards a card.",
     "hp": null,
     "subtitle": null
   },
@@ -2204,7 +2216,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Your weapon attack completely ignores every bonus from the target's Stance, Character and Effects.",
+    "text": "Your Weapon attack ignores bonuses from the target's Stance, Character and Effects.",
     "hp": null,
     "subtitle": null
   },
@@ -2238,7 +2250,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "The attack's final power equals the target's missing life.",
+    "text": "Final attack power equals the target's missing life.",
     "hp": null,
     "subtitle": null
   },
@@ -2257,7 +2269,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "+1 attack power. If this attack kills the enemy, you may take their Stance, Aura and any Effects for yourself.\nThe only way to take {Saigo}'s Stance.",
+    "text": "+1 attack power. If this attack kills an enemy, you may take their Stance, Aura and any Effects into your hand.\nOnly Trophy can take {Saigo}'s Stance.",
     "hp": null,
     "subtitle": null
   },
@@ -2291,7 +2303,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "+1 attack power.\n{If the attack kills} the target character's death effect does not fire.",
+    "text": "+1 attack power.\n{If this attack kills}, the target's death effect doesn't trigger.",
     "hp": null,
     "subtitle": null
   },
@@ -2328,7 +2340,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Every player restores 1 life. -OR- Every player clears Poison.",
+    "text": "All players heal 1. -OR- All players clear their Poison.",
     "hp": null,
     "subtitle": null
   },
@@ -2345,7 +2357,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Each other player discards a Defense or a Weapon, or hands you a card of their choice from their hand.",
+    "text": "Each other player discards a Defense or Weapon, or gives you a card of their choice from hand.",
     "hp": null,
     "subtitle": null
   },
@@ -2365,7 +2377,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Every other player discards their Stance and Trap; {Saigo} keeps his.\nDiscard the {Closed Ranks} Aura from the table, regardless of its owner, including you or Saigo.",
+    "text": "All other players discard their Stances and Traps. Discard the {Closed Ranks} Aura from the table.\n{Saigo} keeps his Stance.",
     "hp": null,
     "subtitle": null
   },
@@ -2619,7 +2631,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Each ally may lay one card face up. The allies then share out the cards laid by common consent. If {Taranaga} plays it, allies may lay two each.",
+    "text": "Allies may reveal 1 card each from hand, or up to 2 each if {Taranaga} plays this.\nThey divide the cards by mutual consent.",
     "hp": null,
     "subtitle": null
   },
@@ -2636,7 +2648,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Redistribute life among your allies however you see fit.",
+    "text": "Redistribute life among your allies as you choose.",
     "hp": null,
     "subtitle": null
   },
@@ -2766,7 +2778,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Place Kaginawa on yourself or a chosen player. Attacks against the target are always complexity 1 — Armor and other complexity increases do not help.",
+    "text": "Attacks against you always have complexity 1.",
     "hp": null,
     "subtitle": null
   },
@@ -2818,7 +2830,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Place this Effect on yourself or a chosen player. The target's attacks may only take complexity 1, and the target cannot use thrown weapons.",
+    "text": "Your attacks handle only complexity 1. You can't use thrown Weapons.",
     "hp": null,
     "subtitle": null
   },
@@ -2855,7 +2867,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Place Weakness on yourself or a chosen player. The target's attacks cannot deal more than one wound.",
+    "text": "Your attacks deal at most 1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -2872,7 +2884,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Place Defenseless on yourself or a chosen player. The target cannot defend against attacks.",
+    "text": "You can't defend against attacks yourself, and your allies can't help defend you.",
     "hp": null,
     "subtitle": null
   },
@@ -2908,7 +2920,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Place Exhaustion on yourself or a chosen player. The target may make one fewer direct attack per turn.",
+    "text": "You can make 1 fewer direct attack per turn.",
     "hp": null,
     "subtitle": null
   },
@@ -2943,7 +2955,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Place the Curse on yourself or a chosen player. The target takes 2 extra wounds from any kind of damage. The Curse passes to the player who kills them.",
+    "text": "Take 2 extra wounds whenever you take damage.\nThe Curse passes to your killer.",
     "hp": null,
     "subtitle": null
   },
@@ -2960,7 +2972,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Attacks against you or a player of your choice are 1 harder.",
+    "text": "Attacks against you require +1 complexity.",
     "hp": null,
     "subtitle": null
   },
@@ -2979,7 +2991,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Attacks against you or a player of your choice are two harder.\n{Ninja} cannot use this armor.",
+    "text": "Attacks against you require +2 complexity.\n{Ninja} can't wear this Armor.",
     "hp": null,
     "subtitle": null
   },
@@ -3008,14 +3020,12 @@
     ],
     "group": "action",
     "qty": 3,
-    "icons": [
-      "charctx"
-    ],
+    "icons": [],
     "icons_or": null,
     "tags": [
       "toPrint"
     ],
-    "text": "A player clears Poison, heals 1 and draws a card.\nFor {Manase}, this is a Group Action affecting all her allies.",
+    "text": "A player of your choice clears Poison, heals 1 and draws a card.",
     "hp": null,
     "subtitle": null
   },
@@ -3222,7 +3232,7 @@
       "poison",
       "toPrint"
     ],
-    "text": "Poisons another player of your choice; {Minamoto} may poison herself. If Minamoto is poisoned by this card, she draws two cards.",
+    "text": "Poison another player. {Minamoto} may poison herself instead and draw 2 cards.",
     "hp": null,
     "subtitle": null
   },
@@ -3241,7 +3251,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You and another player of your choice swap life totals.\nA {Samurai} must discard a card to take this action.",
+    "text": "Swap life totals with another player of your choice.\nA {Samurai} discards 1 card to do so.",
     "hp": null,
     "subtitle": null
   },
@@ -3255,8 +3265,10 @@
     "qty": 2,
     "icons": [],
     "icons_or": null,
-    "tags": [],
-    "text": "Either play this card to draw four new cards, or keep it to score a victory point.",
+    "tags": [
+      "toPrint"
+    ],
+    "text": "Draw 4 cards. -OR- Score 1 VP if in hand at game end.",
     "hp": null,
     "subtitle": null
   },
@@ -3310,7 +3322,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card and discard as many cards as you need, restoring 1 life to yourself for each.",
+    "text": "You may discard any number of cards. Heal yourself for 1 per card.",
     "hp": null,
     "subtitle": null
   },
@@ -3344,7 +3356,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Draw 1 card for each life you are missing.",
+    "text": "Draw 1 card per missing life.",
     "hp": null,
     "subtitle": null
   },
@@ -3378,7 +3390,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Take random cards from the hand of another player of your choice — one for each life they are missing.",
+    "text": "Take a random card from another player's hand for each life they're missing.",
     "hp": null,
     "subtitle": null
   },
@@ -3435,7 +3447,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Another player of your choice lays their whole hand face up. You and each of your {allies} take one of those cards.",
+    "text": "Another player reveals their whole hand. You and each of your {allies} take 1 card from it.",
     "hp": null,
     "subtitle": null
   },
@@ -3522,7 +3534,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Choose a Poisoned player, including yourself if Poisoned. Restore all their life and clear their Poison.",
+    "text": "Heal a Poisoned player to full and clear their Poison. You may choose yourself if Poisoned.",
     "hp": null,
     "subtitle": null
   },
@@ -3561,7 +3573,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Heal a player for 1.\n{Paired with Wasabi}, heal for 2.",
+    "text": "Heal a player for 1.\n{Paired with Wasabi}, heal its target for 2.",
     "hp": null,
     "subtitle": null
   },
@@ -3580,7 +3592,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Play this card to deal one wound to yourself or a chosen player. You may play it paired with a {Yari} from your hand — then it deals two wounds.",
+    "text": "Deal 1 wound to another player.\n{Paired with Yari} from hand, deal 2 wounds instead.",
     "hp": null,
     "subtitle": null
   },
@@ -3751,7 +3763,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Take one random card from the hand of another player of your choice. {Taka} takes two.",
+    "text": "Take 1 random card from another player's hand. {Taka} takes 2.",
     "hp": null,
     "subtitle": null
   },
@@ -3768,7 +3780,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Choose a Poison or any Effect on the table and move it onto yourself or a chosen player.",
+    "text": "Move Poison or any Effect in play to yourself or a player of your choice.",
     "hp": null,
     "subtitle": null
   },
@@ -3803,7 +3815,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Take one life from another player of your choice and add it to your own.\n{If you are Poisoned}, you also pass the Poison to that player.",
+    "text": "Take 1 life from another player and add it to your own.\n{If Poisoned}, also pass them your Poison.",
     "hp": null,
     "subtitle": null
   },
@@ -3838,7 +3850,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You and a willing {ally} of your choice discard all your cards — hand and table — and you kill the chosen enemy.",
+    "text": "You and a willing {ally} discard all your cards from hand and table. You then kill an enemy of your choice.",
     "hp": null,
     "subtitle": null
   },
@@ -3855,7 +3867,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "You swap your entire hand, face down, with another player of your choice.",
+    "text": "Swap your entire hand face down with another player of your choice.",
     "hp": null,
     "subtitle": null
   },
@@ -3906,7 +3918,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Draw a card for every wound you take. Death's door for you: 1 or 2 life.\n{After your death} enemies take 1 wound.",
+    "text": "Draw 1 card per wound you take. You're {at death's door} with 1 or 2 life.\n{After your death}, each enemy takes 1 wound.",
     "hp": 5,
     "subtitle": null
   },
@@ -4097,7 +4109,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Attacks against your team are 1 harder.",
+    "text": "Attack complexity vs your team +1.",
     "hp": null,
     "subtitle": null
   },
@@ -4151,7 +4163,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "In the draw phase, each {ally} draws one extra card.",
+    "text": "Each {ally} draws 1 extra card in the draw phase.",
     "hp": null,
     "subtitle": null
   },
@@ -4183,7 +4195,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Any {ally} may consent to take a direct weapon attack aimed at another ally onto themselves (as with Feat of Valor), but takes one wound more.",
+    "text": "A willing {ally} can take a direct Weapon attack for another ally, as with {Feat of Valor}. They take +1 wound.",
     "hp": null,
     "subtitle": null
   },
@@ -4200,7 +4212,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Any healing of {allies} restores 1 extra life. Swapping, equalising or moving life does not count as healing.",
+    "text": "Healing an {ally} restores 1 extra life.",
     "hp": null,
     "subtitle": null
   },
@@ -4249,7 +4261,7 @@
     "tags": [
       "toPrint"
     ],
-    "text": "Once on their turn, any {ally} may swap cards face down with a chosen teammate by mutual consent.",
+    "text": "Once on their turn, an {ally} may swap cards face down with a willing teammate.",
     "hp": null,
     "subtitle": null
   },

@@ -151,6 +151,7 @@ def wakizashi_on_katana_bonus(modifier_id, weapon_id) -> int:
 ARCHER_STANCE_ID = 1166        # +1 power on thrown attacks
 MUSHIN_STANCE_ID = 1165        # {at death's door} +2 power
 KILLERS_MARK_EFFECT_ID = 91    # +1 power to any attack against the effect's holder
+KABURAYA_EFFECT_ID = 325      # weapon remains as an Effect giving +1 to attacks against its bearer
 CURSE_EFFECT_ID = 4104         # +2 to any damage against the effect's holder
 ASSASSIN_STANCE_ID = 63        # discard 1 to poison this attack; discard 2 to make it undefendable against an
                              # already Poisoned enemy or one with Killer's Mark. Each paid ability applies to
@@ -161,9 +162,14 @@ ASSASSIN_STANCE_ID = 63        # discard 1 to poison this attack; discard 2 to m
 # Undefendable / ignores-traps sources
 # ---------------------------------------------------------------------------
 
-TRAITORS_DAGGER_WEAPON_ID = 5   # by a ninja attacker: undefendable + ignores traps
+TRAITORS_DAGGER_WEAPON_ID = 5   # Ninja only, undefendable and ignores traps
+TANEGASHIMA_WEAPON_ID = 336     # costs two attack attempts and prevents ally defense
 POISON_DART_WEAPON_ID = 39      # always: undefendable (ignores Defense) + ignores traps; draws a card
 SHADOW_STRIKE_MODIFIER_ID = 67  # always: undefendable + ignores traps
+
+
+def attack_attempt_cost(mode, weapon_id=None) -> int:
+    return 2 if mode == "bare" or weapon_id == TANEGASHIMA_WEAPON_ID else 1
 
 
 def attack_is_undefendable(weapon_id, modifier_id, attacker_faction, attacker_character_id) -> bool:

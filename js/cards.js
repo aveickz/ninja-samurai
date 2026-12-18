@@ -71,8 +71,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg2"],
     tags: ["toPrint"],
-    desc: "При наличии стойки вы наносите на 1 рану больше.",
-    enDesc: "While you hold a Stance, deal 1 extra wound.",
+    desc: "В любой стойке +1 рана.",
+    enDesc: "In any Stance, +1 wound.",
     img: "cards/card_1_katana_kuro.png"
   },
   {
@@ -84,8 +84,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg2"],
     tags: ["toPrint"],
-    desc: "При наличии стойки вы наносите на 1 рану больше.",
-    enDesc: "While you hold a Stance, deal 1 extra wound.",
+    desc: "В любой стойке +1 рана.",
+    enDesc: "In any Stance, +1 wound.",
     img: "cards/card_332_katana_aka.png"
   },
   {
@@ -97,8 +97,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg2"],
     tags: ["toPrint"],
-    desc: "При наличии стойки вы наносите на 1 рану больше.",
-    enDesc: "While you hold a Stance, deal 1 extra wound.",
+    desc: "В любой стойке +1 рана.",
+    enDesc: "In any Stance, +1 wound.",
     img: "cards/card_333_katana_sakura.png"
   },
   {
@@ -110,8 +110,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg2"],
     tags: ["toPrint"],
-    desc: "При наличии стойки вы наносите на 1 рану больше.",
-    enDesc: "While you hold a Stance, deal 1 extra wound.",
+    desc: "В любой стойке +1 рана.",
+    enDesc: "In any Stance, +1 wound.",
     img: "cards/card_334_katana_siro.png"
   },
   {
@@ -123,8 +123,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg2"],
     tags: ["toPrint"],
-    desc: "При наличии стойки вы наносите на 1 рану больше.",
-    enDesc: "While you hold a Stance, deal 1 extra wound.",
+    desc: "В любой стойке +1 рана.",
+    enDesc: "In any Stance, +1 wound.",
     img: "cards/card_335_katana_kawa.png"
   },
   {
@@ -162,8 +162,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg0"],
     tags: ["toPrint"],
-    desc: "Вы берёте карту из колоды для себя или выбранного союзника в случае успешной атаки.",
-    enDesc: "On a successful attack, draw a card for yourself or a chosen ally.",
+    desc: "Если атака прошла, возьмите карту для себя или выбранного союзника.",
+    enDesc: "On a hit, draw a card for yourself or an ally of your choice.",
     img: "cards/card_4_bokken.png"
   },
   {
@@ -175,8 +175,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity2", "dmg1", "rolectx"],
     tags: ["toPrint"],
-    desc: "В стойке {ассасина} наносит на одну рану больше.[NL]От удара {ниндзи} нельзя защититься, и он игнорирует ловушки.",
-    enDesc: "In the {Assassin} stance, deals 1 extra wound.[NL]A {Ninja}'s strike cannot be defended and ignores Traps.",
+    desc: "Атаковать им могут только {ниндзя}.[NL]Атака игнорирует защиту и ловушки.[NL]В стойке {ассасина} +1 рана.",
+    enDesc: "Only {Ninja} may attack with it.[NL]The attack ignores Defense and Traps.[NL]In {Assassin} stance, +1 wound.",
     img: "cards/card_5_kinzhal_predatelya.png"
   },
   {
@@ -229,8 +229,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg1", "defense"],
     tags: ["toPrint"],
-    desc: "Можно использовать как карту Защиты. В стойке {латника} наносит на одну рану больше.",
-    enDesc: "May be played as a Defense card. In the {Ironclad} stance, deals 1 extra wound.",
+    desc: "Можно сыграть как защиту.[NL]В стойке {латника} +1 рана.",
+    enDesc: "May be played as Defense.[NL]In {Ironclad} stance, +1 wound.",
     img: "cards/card_9_shipastyy_shchit.png"
   },
   {
@@ -294,8 +294,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg2"],
     tags: ["toPrint"],
-    desc: "Удар нунчаками не тратит попытку атаки.",
-    enDesc: "A nunchaku strike does not use up an attack attempt.",
+    desc: "Атака не тратит попытку.",
+    enDesc: "Costs no attack attempt.",
     img: "cards/card_14_nunchaki.png"
   },
   {
@@ -359,8 +359,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity1", "dmg2", "defense"],
     tags: ["toPrint"],
-    desc: "Это оружие можно использовать как Защиту.",
-    enDesc: "This weapon may be played as a Defense.",
+    desc: "Можно сыграть как карту защиты.",
+    enDesc: "You may play this as a Defense card.",
     img: "cards/card_18_say.png"
   },
   {
@@ -450,9 +450,9 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity2", "dmg1", "charctx"],
-    tags: [],
-    desc: "{Древковое} Атакуемый игрок теряет стойку в случае успешной атаки; у {Сайго} стойку отнять нельзя.[NL]Любимое оружие {Норио}.",
-    enDesc: "{Polearm} On a successful attack, the target loses their Stance; {Saigo} keeps his.[NL]Favourite weapon of {Norio}.",
+    tags: ["toPrint"],
+    desc: "{Древковое} Если атака прошла, цель теряет стойку. {Сайго} её сохраняет.[NL]Любимое оружие {Норио}.",
+    enDesc: "{Polearm} On a hit, the target loses their Stance. {Saigo} keeps his.[NL]{Norio}'s favourite weapon.",
     img: "cards/card_24_bo.png"
   },
   {
@@ -489,9 +489,9 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["complexity2", "dmg1"],
-    tags: [],
-    desc: "В случае успешной атаки вы забираете карту из руки врага.",
-    enDesc: "On a successful attack, take a card from the enemy's hand.",
+    tags: ["toPrint"],
+    desc: "Если атака прошла, заберите карту с руки врага.",
+    enDesc: "On a hit, take a card from the enemy's hand.",
     img: "cards/card_27_manriki.png"
   },
   {
@@ -517,8 +517,8 @@ const CARDS = [
     icons: ["complexity2", "dmg1"],
     iconsOr: ["ranged", "dmg1"],
     tags: ["toPrint"],
-    desc: "{Древковое} В стойке {всадника} наносит на одну рану больше.",
-    enDesc: "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
+    desc: "{Древковое} В стойке {всадника} +1 рана.",
+    enDesc: "{Polearm} In {Horseman} stance, +1 wound.",
     img: "cards/card_29_yari.png"
   },
   {
@@ -530,8 +530,8 @@ const CARDS = [
     group: "weapon",
     icons: ["complexity2", "dmg1"],
     tags: ["toPrint"],
-    desc: "{Древковое} В стойке {всадника} наносит на одну рану больше.",
-    enDesc: "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
+    desc: "{Древковое} В стойке {всадника} +1 рана.",
+    enDesc: "{Polearm} In {Horseman} stance, +1 wound.",
     img: "cards/card_30_kamayari.png"
   },
   {
@@ -544,8 +544,8 @@ const CARDS = [
     icons: ["complexity2", "dmg1", "poison"],
     iconsOr: ["ranged", "dmg1", "poison"],
     tags: ["poison", "toPrint"],
-    desc: "{Древковое} В стойке {всадника} наносит на одну рану больше.",
-    enDesc: "{Polearm} In the {Horseman} stance, deals 1 extra wound.",
+    desc: "{Древковое} В стойке {всадника} +1 рана.",
+    enDesc: "{Polearm} In {Horseman} stance, +1 wound.",
     img: "cards/card_31_yari_yad.png"
   },
   {
@@ -557,8 +557,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg1"],
     tags: ["toPrint"],
-    desc: "{При наличии ловушки} наносит на одну рану больше.",
-    enDesc: "{With a Trap in play} deals one wound more.",
+    desc: "Атакуя этим оружием при наличии ловушки — +1 рана.",
+    enDesc: "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     img: "cards/card_32_syuriken_roppo.png"
   },
   {
@@ -570,8 +570,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg1"],
     tags: ["toPrint"],
-    desc: "{При наличии ловушки} наносит на одну рану больше.",
-    enDesc: "{With a Trap in play} deals one wound more.",
+    desc: "Атакуя этим оружием при наличии ловушки — +1 рана.",
+    enDesc: "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     img: "cards/card_330_syuriken_mandzi.png"
   },
   {
@@ -583,8 +583,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg1"],
     tags: ["toPrint"],
-    desc: "{При наличии ловушки} наносит на одну рану больше.",
-    enDesc: "{With a Trap in play} deals one wound more.",
+    desc: "Атакуя этим оружием при наличии ловушки — +1 рана.",
+    enDesc: "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     img: "cards/card_337_syuriken.png"
   },
   {
@@ -596,8 +596,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg2"],
     tags: ["toPrint"],
-    desc: "В стойке {лучника} наносит на одну рану больше.",
-    enDesc: "In the {Archer} stance, deals 1 extra wound.",
+    desc: "В стойке {лучника} +1 рана.",
+    enDesc: "In {Archer} stance, +1 wound.",
     img: "cards/card_33_dayku.png"
   },
   {
@@ -608,9 +608,9 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["ranged", "dmg3"],
-    tags: [],
-    desc: "Стреляет только вместе с модификатором.",
-    enDesc: "Fires only together with a Modifier.",
+    tags: ["toPrint"],
+    desc: "Стреляет только с модификатором.",
+    enDesc: "Requires a Modifier to fire.",
     img: "cards/card_teppo_umi.png"
   },
   {
@@ -622,8 +622,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg1", "poison"],
     tags: ["poison", "toPrint"],
-    desc: "{При наличии ловушки} наносит на одну рану больше.",
-    enDesc: "{With a Trap in play} deals one wound more.",
+    desc: "Атакуя этим оружием при наличии ловушки — +1 рана.",
+    enDesc: "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     img: "cards/card_34_syuriken_dzyumondzi.png"
   },
   {
@@ -635,8 +635,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg1", "poison"],
     tags: ["poison", "toPrint"],
-    desc: "{При наличии ловушки} наносит на одну рану больше.",
-    enDesc: "{With a Trap in play} deals one wound more.",
+    desc: "Атакуя этим оружием при наличии ловушки — +1 рана.",
+    enDesc: "Attacks with this weapon deal +1 wound if you have a Trap in play.",
     img: "cards/card_331_syuriken_sampo.png"
   },
   {
@@ -661,9 +661,9 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["ranged", "dmg1"],
-    tags: [],
-    desc: "В случае успешной атаки это оружие возвращается вам в руку.",
-    enDesc: "On a successful attack, this weapon returns to your hand.",
+    tags: ["toPrint"],
+    desc: "Если атака прошла, верните Бумеранг в руку.",
+    enDesc: "On a hit, return Boomerang to your hand.",
     img: "cards/card_37_bumerang.png"
   },
   {
@@ -675,8 +675,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg2", "poison"],
     tags: ["poison", "toPrint"],
-    desc: "В стойке {лучника} наносит на одну рану больше.",
-    enDesc: "In the {Archer} stance, deals 1 extra wound.",
+    desc: "В стойке {лучника} +1 рана.",
+    enDesc: "In {Archer} stance, +1 wound.",
     img: "cards/card_37_dayku_yad.png"
   },
   {
@@ -700,9 +700,9 @@ const CARDS = [
     qty: 2,
     group: "weapon",
     icons: ["ranged", "dmg0", "poison", "charctx"],
-    tags: ["poison"],
-    desc: "Атака игнорирует ловушки и защиту, и вы берёте карту из колоды.[NL]{Минамото} наносит им две раны.",
-    enDesc: "This attack ignores Traps and Defense, and you draw a card.[NL]{Minamoto} deals two wounds with it.",
+    tags: ["poison", "toPrint"],
+    desc: "Атака игнорирует защиту и ловушки. Возьмите карту.[NL]{Минамото} наносит 2 раны.",
+    enDesc: "This attack ignores Defense and Traps. Draw a card.[NL]{Minamoto} deals 2 wounds.",
     img: "cards/card_39_drotik_s_yadom.png"
   },
   {
@@ -728,8 +728,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg1"],
     tags: ["toPrint"],
-    desc: "Если вашу атаку отразили защитой, оружие возвращается вам в руку по шнуру.",
-    enDesc: "If your attack is stopped by a Defense, the weapon comes back to your hand along its cord.",
+    desc: "Если атаку отбили защитой, Утинэ возвращается в руку по шнуру.",
+    enDesc: "If Defense blocks the attack, Uchine returns to your hand on its cord.",
     img: "cards/card_318_utine.png"
   },
   {
@@ -819,8 +819,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg1", "effect8"],
     tags: ["toPrint"],
-    desc: "В случае успешной атаки Кабурая переходит на цель эффектом: следующая атака по ней наносит на одну рану больше, после чего карта уходит в сброс.",
-    enDesc: "On a successful attack, the Kaburaya passes to the target as an Effect: the next attack against them deals one wound more, then the card is discarded.",
+    desc: "Если атака прошла, положите Кабураю на цель как эффект.[NL]Каждая атака по носителю эффекта наносит +1 рану.",
+    enDesc: "On a hit, place Kaburaya on the target as an Effect.[NL]Each attack against the bearer deals +1 wound.",
     img: "cards/card_325_kaburaya.png"
   },
   {
@@ -871,8 +871,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg1", "rolectx"],
     tags: ["toPrint"],
-    desc: "{Самураи} наносят на одну рану больше.[NL]{Ниндзя} стреляют, не тратя попытку атаки.[NL]В стойке {лучника} наносит на одну рану больше.",
-    enDesc: "{Samurai} deal 1 extra wound.[NL]{Ninja} shoot without using up an attack attempt.[NL]In the {Archer} stance, deals 1 extra wound.",
+    desc: "В стойке {лучника} +1 рана.[NL][NL]{Самурай} наносит +1 рану.[NL]{Ниндзя} не тратит попытку атаки.",
+    enDesc: "In {Archer} stance, +1 wound.[NL][NL]A {Samurai} deals +1 wound.[NL]A {Ninja} spends no attack attempt.",
     img: "cards/card_329_hankyu.png"
   },
   {
@@ -884,8 +884,8 @@ const CARDS = [
     group: "weapon",
     icons: ["ranged", "dmg4"],
     tags: ["toPrint"],
-    desc: "Выстрел тратит две попытки атаки.[NL]Если атаку отразили защитой, цель всё равно получает 1 рану.",
-    enDesc: "Firing uses up two attack attempts.[NL]If the attack is stopped by a Defense, the target still takes 1 wound.",
+    desc: "Выстрел тратит 2 попытки атаки.[NL]Даже если выстрел отбили защитой, цель получает 1 рану.[NL]Союзники не могут помочь с защитой.",
+    enDesc: "Firing costs 2 attack attempts.[NL]Even if Defense blocks the shot, the target takes 1 wound.[NL]The target's allies can't help defend.",
     img: "cards/card_336_tanegashima.png"
   },
 
@@ -964,8 +964,8 @@ const CARDS = [
     group: "trap",
     icons: [],
     tags: ["toPrint"],
-    desc: "Если вы пережили атаку, восстановите себе все жетоны жизни.",
-    enDesc: "If you survive the attack, restore all your life tokens.",
+    desc: "Если пережили атаку, восстановите все жизни.",
+    enDesc: "If you survive the attack, heal to full.",
     img: "cards/card_phoenix_breath.png"
   },
   {
@@ -976,9 +976,9 @@ const CARDS = [
     qty: 2,
     group: "trap",
     icons: ["effect8"],
-    tags: [],
-    desc: "Переходит эффектом на атакующего, и он лишается возможности использовать оружие для прямых атак.",
-    enDesc: "Passes to the attacker as an Effect: they can no longer use weapons for direct attacks.",
+    tags: ["toPrint"],
+    desc: "Атакующий получает этот эффект. Он не может атаковать оружием напрямую.",
+    enDesc: "The attacker gains this Effect. They can't make direct Weapon attacks.",
     img: "cards/card_glass_wounds.png"
   },
   {
@@ -990,8 +990,8 @@ const CARDS = [
     group: "trap",
     icons: [],
     tags: ["toPrint"],
-    desc: "При срабатывании любой {союзник} может сыграть вместо неё свою ловушку с руки или со стола как вмешательство. Другой Колокольчик подставить нельзя.",
-    enDesc: "When it is triggered, any {ally} may play their own Trap in its place as an Intervention — from hand or from the table. Another Bell cannot replace it.",
+    desc: "При срабатывании {союзник} может заменить Колокольчик своей ловушкой с руки или со стола как вмешательство. Другой Колокольчик не подходит.",
+    enDesc: "When triggered, an {ally} may replace Bell with their own Trap from hand or table as an Intervention. Another Bell can't replace it.",
     img: "cards/card_1050_tripwire.png"
   },
 
@@ -1030,9 +1030,9 @@ const CARDS = [
     qty: 2,
     group: "defense",
     icons: ["poison"],
-    tags: ["poison"],
-    desc: "Атакующий получает отравление ядом.",
-    enDesc: "The attacker becomes Poisoned.",
+    tags: ["poison", "toPrint"],
+    desc: "Отравите атакующего.",
+    enDesc: "Poison the attacker.",
     img: "cards/card_50_yadovitye_naruchi.png"
   },
   {
@@ -1044,8 +1044,8 @@ const CARDS = [
     group: "defense",
     icons: [],
     tags: ["toPrint"],
-    desc: "Вы также берёте карту из колоды.",
-    enDesc: "You also draw a card.",
+    desc: "Возьмите карту.",
+    enDesc: "Draw a card.",
     img: "cards/card_52_idealnyy_moment.png"
   },
   {
@@ -1070,8 +1070,8 @@ const CARDS = [
     group: "defense",
     icons: [],
     tags: ["toPrint"],
-    desc: "Вы также забираете у атакующего случайную карту.",
-    enDesc: "You also take a random card from the attacker.",
+    desc: "Заберите у атакующего случайную карту.",
+    enDesc: "Take a random card from the attacker.",
     img: "cards/card_51_karmannik.png"
   },
   {
@@ -1083,8 +1083,8 @@ const CARDS = [
     group: "defense",
     icons: [],
     tags: ["toPrint"],
-    desc: "Атакующий сбрасывает случайную карту.[NL]В стойке {латника} вы берёте 1 карту из колоды.",
-    enDesc: "The attacker discards a random card.[NL]In the {Ironclad} stance, draw a card.",
+    desc: "Атакующий сбрасывает случайную карту.[NL]В стойке {латника} возьмите карту.",
+    enDesc: "The attacker discards a random card.[NL]In {Ironclad} stance, draw a card.",
     img: "cards/card_54_oshelomlenie.png"
   },
   {
@@ -1163,8 +1163,8 @@ const CARDS = [
     group: "stance",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сложность атак по вам увеличивается на 1. Ваше оружие берёт сложность на 1 больше. Атакуя сложность 1, вы наносите на 1 рану больше.",
-    enDesc: "Attacks against you are 1 harder. Your weapon handles 1 more complexity. Attacking complexity 1, you deal 1 extra wound.",
+    desc: "Сложность атак по вам +1. Ваше оружие берёт сложность на 1 выше. Ваши атаки оружием со сложностью 2 наносят +1 рану.",
+    enDesc: "Attacks against you require +1 complexity. Your Weapon handles 1 more. Your attacks with complexity 2 Weapons deal +1 wound.",
     img: "cards/card_58_vsadnik.png"
   },
   {
@@ -1176,8 +1176,8 @@ const CARDS = [
     group: "stance",
     icons: [],
     tags: ["toPrint"],
-    desc: "Всякий раз, когда вы берёте карты из колоды — в фазе набора, обменом или по эффекту карты, — берите на одну больше.",
-    enDesc: "Whenever you draw cards from the deck — in the draw phase, by exchange or from a card effect — draw one more.",
+    desc: "При каждом доборе из колоды берите на 1 карту больше.",
+    enDesc: "Whenever you draw from the deck, draw 1 extra card.",
     img: "cards/card_59_lotos.png"
   },
   {
@@ -1202,8 +1202,8 @@ const CARDS = [
     group: "stance",
     icons: [],
     tags: ["toPrint"],
-    desc: "За ход вы можете провести на одну попытку атаки больше.",
-    enDesc: "You may make one more attack attempt per turn.",
+    desc: "+1 попытка атаки за ход.",
+    enDesc: "+1 attack attempt per turn.",
     img: "cards/card_61_master_boya.png"
   },
   {
@@ -1254,8 +1254,8 @@ const CARDS = [
     group: "stance",
     icons: ["hpctx"],
     tags: ["toPrint"],
-    desc: "{При полном здоровье} совершая прямые атаки вы берёте 2 карты из колоды.[NL]{На пороге смерти} ваши атаки наносят дополнительно 2 раны.",
-    enDesc: "{At full health} draw 2 cards when you make a direct attack.[NL]{At death's door} your attacks deal 2 extra wounds.",
+    desc: "{При полном здоровье} за каждую свою прямую атаку берите 2 карты.[NL]{На пороге смерти} ваши атаки наносят +2 раны.",
+    enDesc: "{At full health}, draw 2 cards per direct attack you make.[NL]{At death's door}, your attacks deal +2 wounds.",
     img: "cards/card_1165_musin.png",
   },
   {
@@ -1266,8 +1266,8 @@ const CARDS = [
     qty: 2,
     group: "stance",
     tags: ["toPrint"],
-    desc: "Ваши метательные атаки наносят +1 рану.[NL]Совершив успешную атаку по игроку с ловушкой, вы берёте 1 карту из колоды.",
-    enDesc: "Your thrown attacks deal +1 wound.[NL]On a successful attack against a player who has a Trap, draw a card.",
+    desc: "Метательные атаки наносят +1 рану.[NL]Если атака по цели с ловушкой прошла, возьмите карту.",
+    enDesc: "Your thrown attacks deal +1 wound.[NL]On a hit against a target with a Trap, draw a card.",
     img: "cards/card_archer.png",
   },
   {
@@ -1293,8 +1293,8 @@ const CARDS = [
     group: "modifier",
     icons: ["poison"],
     tags: ["poison", "toPrint"],
-    desc: "Ваша атака теперь накладывает отравление и наносит на 1 рану больше.",
-    enDesc: "Your attack now inflicts Poison and deals 1 extra wound.",
+    desc: "Ваша атака отравляет и наносит +1 рану.",
+    enDesc: "Your attack inflicts Poison and deals +1 wound.",
     img: "cards/card_64_flakon_yada.png"
   },
   {
@@ -1306,8 +1306,8 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "Ваша атака наносит на одну рану больше.",
-    enDesc: "Your attack deals 1 extra wound.",
+    desc: "+1 рана.",
+    enDesc: "+1 wound.",
     img: "cards/card_65_tochilo.png"
   },
   {
@@ -1349,8 +1349,8 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "+1 к силе атаки. Ваше оружие берёт сложность на 2 больше.[NL]{При наличии стойки} наносите ещё на 1 рану больше.",
-    enDesc: "+1 attack power. Your weapon handles 2 more complexity.[NL]{With a Stance in play} deal 1 more wound.",
+    desc: "+1 к силе атаки. Оружие берёт сложность на 2 выше.[NL]{Если вы в стойке}, ещё +1 рана.",
+    enDesc: "+1 attack power. Your Weapon handles 2 more complexity.[NL]{In a Stance}, deal 1 more wound.",
     img: "cards/card_68_vypad.png"
   },
   {
@@ -1414,8 +1414,8 @@ const CARDS = [
     group: "modifier",
     icons: ["hpctx"],
     tags: ["toPrint"],
-    desc: "Ваша атака берёт любую сложность и наносит на одну рану больше, но вы теряете один жетон жизни.[NL]{На пороге вашей смерти} применить нельзя.",
-    enDesc: "Your attack handles any complexity and deals 1 extra wound, but you lose 1 life.[NL]{At death's door} it cannot be played.",
+    desc: "Потеряйте 1 жизнь. Атака берёт любую сложность и наносит +1 рану.[NL]{На пороге смерти} сыграть нельзя.",
+    enDesc: "Lose 1 life. The attack handles any complexity and deals +1 wound.[NL]You can't play this {at death's door}.",
     img: "cards/card_73_povyazka_kamikadze.png"
   },
   {
@@ -1440,8 +1440,8 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "Итоговая сила атаки становится равна вашему количеству жетонов жизни.",
-    enDesc: "The attack's final power equals your current life.",
+    desc: "Итоговая сила атаки равна числу ваших жизней.",
+    enDesc: "Final attack power equals your current life.",
     img: "cards/card_74_sokrushitelnyy_udar.png"
   },
   {
@@ -1453,8 +1453,8 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "Отравленный противник получит на две раны больше.",
-    enDesc: "A Poisoned target takes 2 extra wounds.",
+    desc: "Отравленный враг получает +2 раны.",
+    enDesc: "A Poisoned enemy takes +2 wounds.",
     img: "cards/card_76_kipyashchiy_yad.png"
   },
   {
@@ -1466,8 +1466,8 @@ const CARDS = [
     group: "modifier",
     icons: ["rolectx"],
     tags: ["toPrint"],
-    desc: "Вы не тратите свою попытку атаки в данном ударе.[NL]{Самураи} наносят дополнительно 1 рану.[NL]{Ниндзя} штрафуются сбросом карты.",
-    enDesc: "This strike does not use up your attack.[NL]{Samurai} deal 1 extra wound.[NL]{Ninja} pay the price of a discarded card.",
+    desc: "Атака не тратит попытку.[NL]{Самурай} наносит +1 рану.[NL]{Ниндзя} сбрасывает карту.",
+    enDesc: "The attack costs no attempt.[NL]A {Samurai} deals +1 wound.[NL]A {Ninja} discards a card.",
     img: "cards/card_77_dlan_syoguna.png"
   },
   {
@@ -1492,8 +1492,8 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "Ваша атака оружием полностью игнорирует все бонусы от стойки, персонажа и эффектов цели.",
-    enDesc: "Your weapon attack completely ignores every bonus from the target's Stance, Character and Effects.",
+    desc: "Атака оружием игнорирует бонусы стойки, персонажа и эффектов цели.",
+    enDesc: "Your Weapon attack ignores bonuses from the target's Stance, Character and Effects.",
     img: "cards/card_80_pronzitelnyy_udar.png"
   },
   {
@@ -1505,7 +1505,7 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сила атаки увеличивается на 2.",
+    desc: "+2 к силе атаки.",
     enDesc: "+2 attack power.",
     img: "cards/card_79_kriticheskiy_udar.png"
   },
@@ -1518,8 +1518,8 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "Финальная сила атаки равна количеству недостающих жетонов жизни цели.",
-    enDesc: "The attack's final power equals the target's missing life.",
+    desc: "Итоговая сила атаки равна числу недостающих жизней цели.",
+    enDesc: "Final attack power equals the target's missing life.",
     img: "cards/card_1081_finalnyi_udar.png"
   },
   {
@@ -1531,8 +1531,8 @@ const CARDS = [
     group: "modifier",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "+1 к силе атаки. При убийстве врага этой атакой вы можете забрать себе его стойку, ауру и любые эффекты.[NL]Единственный способ отнять стойку у {Сайго}.",
-    enDesc: "+1 attack power. If this attack kills the enemy, you may take their Stance, Aura and any Effects for yourself.[NL]The only way to take {Saigo}'s Stance.",
+    desc: "+1 к силе атаки. Убив врага этой атакой, можете забрать его стойку, ауру и любые эффекты в руку.[NL]Только так можно отнять стойку у {Сайго}.",
+    enDesc: "+1 attack power. If this attack kills an enemy, you may take their Stance, Aura and any Effects into your hand.[NL]Only Trophy can take {Saigo}'s Stance.",
     img: "cards/card_1083_kubitori.png"
   },
   {
@@ -1557,8 +1557,8 @@ const CARDS = [
     group: "modifier",
     icons: [],
     tags: ["toPrint"],
-    desc: "+1 к силе атаки.[NL]{Если атака убивает} посмертный эффект персонажа цели не срабатывает.",
-    enDesc: "+1 attack power.[NL]{If the attack kills} the target character's death effect does not fire.",
+    desc: "+1 к силе атаки.[NL]{Если атака убивает}, посмертный эффект цели не срабатывает.",
+    enDesc: "+1 attack power.[NL]{If this attack kills}, the target's death effect doesn't trigger.",
     img: "cards/card_1085_podavlenie.png"
   },
   {
@@ -1584,8 +1584,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "Все игроки восстанавливают 1 жетон жизни. -ИЛИ- Все игроки снимают с себя яд.",
-    enDesc: "Every player restores 1 life. -OR- Every player clears Poison.",
+    desc: "Все игроки лечатся на 1. -ИЛИ- Все игроки снимают с себя яд.",
+    enDesc: "All players heal 1. -OR- All players clear their Poison.",
     img: "cards/card_81_onsen.png"
   },
   {
@@ -1597,8 +1597,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "Остальные игроки скидывают карту защиты или оружия, либо отдают вам карту из руки на свой выбор.",
-    enDesc: "Each other player discards a Defense or a Weapon, or hands you a card of their choice from their hand.",
+    desc: "Остальные игроки сбрасывают защиту или оружие либо отдают вам карту с руки на свой выбор.",
+    enDesc: "Each other player discards a Defense or Weapon, or gives you a card of their choice from hand.",
     img: "cards/card_82_mirotvortsy.png"
   },
   {
@@ -1610,8 +1610,8 @@ const CARDS = [
     group: "aoe",
     icons: ["cardctx", "charctx"],
     tags: ["toPrint"],
-    desc: "Все остальные игроки сбрасывают свои стойки и ловушки; {Сайго} сохраняет их.[NL]Аура {Ровный строй} сбрасывается со стола у любого владельца, включая вас и Сайго.",
-    enDesc: "Every other player discards their Stance and Trap; {Saigo} keeps his.[NL]Discard the {Closed Ranks} Aura from the table, regardless of its owner, including you or Saigo.",
+    desc: "Остальные игроки сбрасывают стойки и ловушки. Сбросьте ауру {Ровный строй} со стола.[NL]{Сайго} не теряет свою стойку.",
+    enDesc: "All other players discard their Stances and Traps. Discard the {Closed Ranks} Aura from the table.[NL]{Saigo} keeps his Stance.",
     img: "cards/card_83_potasovka.png"
   },
   {
@@ -1779,8 +1779,8 @@ const CARDS = [
     group: "aoe",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Каждый союзник может выложить одну карту в открытую. Выложенные карты союзники разбирают по общему согласию. Сыгравший её {Таранага} позволяет выложить по две.",
-    enDesc: "Each ally may lay one card face up. The allies then share out the cards laid by common consent. If {Taranaga} plays it, allies may lay two each.",
+    desc: "Союзники могут выложить в открытую по 1 карте с руки. Если играет {Таранага}, можно по 2. Карты делят по общему согласию.",
+    enDesc: "Allies may reveal 1 card each from hand, or up to 2 each if {Taranaga} plays this.[NL]They divide the cards by mutual consent.",
     img: "cards/card_forum.png"
   },
   {
@@ -1792,8 +1792,8 @@ const CARDS = [
     group: "aoe",
     icons: [],
     tags: ["toPrint"],
-    desc: "На ваше усмотрение вы перераспределяете жетоны жизни между союзниками.",
-    enDesc: "Redistribute life among your allies however you see fit.",
+    desc: "Перераспределите жизни между союзниками как угодно.",
+    enDesc: "Redistribute life among your allies as you choose.",
     img: "cards/card_1138_krovnoe_rodstvo.png"
   },
   {
@@ -1884,8 +1884,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Наложите Кагинаву на себя или выбранного игрока. Сложность атак по цели всегда равна 1 — Доспех и другие повышения сложности не спасают.",
-    enDesc: "Place Kaginawa on yourself or a chosen player. Attacks against the target are always complexity 1 — Armor and other complexity increases do not help.",
+    desc: "Сложность атак по вам всегда 1.",
+    enDesc: "Attacks against you always have complexity 1.",
     img: "cards/card_93_kaginava.png"
   },
   {
@@ -1923,8 +1923,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Наложите эффект на себя или выбранного игрока. Атаки цели могут брать только сложность 1, и цель не может использовать метательное оружие.",
-    enDesc: "Place this Effect on yourself or a chosen player. The target's attacks may only take complexity 1, and the target cannot use thrown weapons.",
+    desc: "Ваши атаки берут только сложность 1. Метательное оружие вам недоступно.",
+    enDesc: "Your attacks handle only complexity 1. You can't use thrown Weapons.",
     img: "cards/card_97_pyl_v_glaza.png"
   },
   {
@@ -1949,8 +1949,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Наложите Слабость на себя или выбранного игрока. Атаки цели не могут нанести больше одной раны.",
-    enDesc: "Place Weakness on yourself or a chosen player. The target's attacks cannot deal more than one wound.",
+    desc: "Ваши атаки наносят не больше 1 раны.",
+    enDesc: "Your attacks deal at most 1 wound.",
     img: "cards/card_100_slabost.png"
   },
   {
@@ -1962,8 +1962,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Наложите Беззащитность на себя или выбранного игрока. Цель не может защищаться от атак.",
-    enDesc: "Place Defenseless on yourself or a chosen player. The target cannot defend against attacks.",
+    desc: "Вы не можете защищаться от атак напрямую, и ваши союзники тоже не могут помочь.",
+    enDesc: "You can't defend against attacks yourself, and your allies can't help defend you.",
     img: "cards/card_101_bezzashchitnost.png"
   },
   {
@@ -1988,8 +1988,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Наложите Бессилие на себя или выбранного игрока. За ход цель может сделать на одну прямую атаку меньше.",
-    enDesc: "Place Exhaustion on yourself or a chosen player. The target may make one fewer direct attack per turn.",
+    desc: "У вас на 1 прямую атаку меньше за ход.",
+    enDesc: "You can make 1 fewer direct attack per turn.",
     img: "cards/card_103_bessilie.png"
   },
   {
@@ -2014,8 +2014,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Наложите Проклятье на себя или выбранного игрока. Получая любой вид урона, цель получает на 2 раны больше. Проклятье переходит на убившего её игрока.",
-    enDesc: "Place the Curse on yourself or a chosen player. The target takes 2 extra wounds from any kind of damage. The Curse passes to the player who kills them.",
+    desc: "При любом уроне вы получаете +2 раны.[NL]Проклятье переходит к вашему убийце.",
+    enDesc: "Take 2 extra wounds whenever you take damage.[NL]The Curse passes to your killer.",
     img: "cards/card_4104_curse.png"
   },
   {
@@ -2027,8 +2027,8 @@ const CARDS = [
     group: "effect",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сложность атак по вам или выбранному игроку увеличивается на 1.",
-    enDesc: "Attacks against you or a player of your choice are 1 harder.",
+    desc: "Сложность атак по вам +1.",
+    enDesc: "Attacks against you require +1 complexity.",
     img: "cards/card_5104_lyogkie_dospehi.png"
   },
   {
@@ -2040,8 +2040,8 @@ const CARDS = [
     group: "effect",
     icons: ["rolectx"],
     tags: ["toPrint"],
-    desc: "Сложность атак по вам или выбранному игроку увеличивается на два.[NL]{Ниндзя} не умеют пользоваться этим доспехом.",
-    enDesc: "Attacks against you or a player of your choice are two harder.[NL]{Ninja} cannot use this armor.",
+    desc: "Сложность атак по вам +2.[NL]{Ниндзя} не могут носить этот доспех.",
+    enDesc: "Attacks against you require +2 complexity.[NL]{Ninja} can't wear this Armor.",
     img: "cards/card_armor.png"
   },
   {
@@ -2066,10 +2066,10 @@ const CARDS = [
     types: ["action"],
     qty: 3,
     group: "action",
-    icons: ["charctx"],
+    icons: [],
     tags: ["toPrint"],
-    desc: "Выбранный игрок снимает яд, лечится на 1 и берёт карту.[NL]У {Манасэ} это групповое действие для всех её союзников.",
-    enDesc: "A player clears Poison, heals 1 and draws a card.[NL]For {Manase}, this is a Group Action affecting all her allies.",
+    desc: "Выбранный игрок снимает яд, лечится на 1 и берёт карту.",
+    enDesc: "A player of your choice clears Poison, heals 1 and draws a card.",
     img: "cards/card_104_vasabi.png"
   },
   {
@@ -2211,8 +2211,8 @@ const CARDS = [
     group: "action",
     icons: ["poison", "charctx"],
     tags: ["poison", "toPrint"],
-    desc: "Отравляет другого выбранного игрока; {Минамото} может отравить и себя. Отравленная этой картой Минамото берёт две карты из колоды.",
-    enDesc: "Poisons another player of your choice; {Minamoto} may poison herself. If Minamoto is poisoned by this card, she draws two cards.",
+    desc: "Отравите другого игрока. {Минамото} может отравить себя и взять за это 2 карты.",
+    enDesc: "Poison another player. {Minamoto} may poison herself instead and draw 2 cards.",
     img: "cards/card_116_yad_fugu.png"
   },
   {
@@ -2224,8 +2224,8 @@ const CARDS = [
     group: "action",
     icons: ["rolectx"],
     tags: ["toPrint"],
-    desc: "Вы меняетесь с другим выбранным игроком количеством жетонов жизни.[NL]{Самурай} должен сбросить одну карту для совершения действия.",
-    enDesc: "You and another player of your choice swap life totals.[NL]A {Samurai} must discard a card to take this action.",
+    desc: "Обменяйтесь жизнями с другим выбранным игроком.[NL]{Самурай} сбрасывает за это 1 карту.",
+    enDesc: "Swap life totals with another player of your choice.[NL]A {Samurai} discards 1 card to do so.",
     img: "cards/card_115_obmen_dush.png"
   },
   {
@@ -2236,9 +2236,9 @@ const CARDS = [
     qty: 2,
     group: "action",
     icons: [],
-    tags: [],
-    desc: "Либо сыграйте эту карту, чтобы взять 4 новых из колоды, либо оставьте, чтобы получить победное очко.",
-    enDesc: "Either play this card to draw four new cards, or keep it to score a victory point.",
+    tags: ["toPrint"],
+    desc: "Сыграйте и возьмите 4 карты. -ИЛИ- Оставьте в руке до конца партии за 1 победное очко.",
+    enDesc: "Draw 4 cards. -OR- Score 1 VP if in hand at game end.",
     img: "cards/card_117_dayme.png"
   },
   {
@@ -2276,8 +2276,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сыграв эту карту, можете сбросить любое необходимое количество карт, восстановив себе за каждую 1 жизнь.",
-    enDesc: "Play this card and discard as many cards as you need, restoring 1 life to yourself for each.",
+    desc: "Можете сбросить любое число карт. За каждую восстановите себе 1 жизнь.",
+    enDesc: "You may discard any number of cards. Heal yourself for 1 per card.",
     img: "cards/card_kampo.png"
   },
   {
@@ -2302,8 +2302,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Возьмите по 1 карте из колоды за каждый недостающий жетон жизни.",
-    enDesc: "Draw 1 card for each life you are missing.",
+    desc: "Возьмите по карте за каждую недостающую жизнь.",
+    enDesc: "Draw 1 card per missing life.",
     img: "cards/card_1127_kokyu.png"
   },
   {
@@ -2328,8 +2328,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Заберите у другого выбранного игрока случайные карты с руки — по одной за каждый его недостающий жетон жизни.",
-    enDesc: "Take random cards from the hand of another player of your choice — one for each life they are missing.",
+    desc: "Заберите у другого игрока с руки по 1 случайной карте за каждую недостающую ему жизнь.",
+    enDesc: "Take a random card from another player's hand for each life they're missing.",
     img: "cards/card_1129_oihagi.png"
   },
   {
@@ -2367,8 +2367,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Другой выбранный игрок выкладывает все карты с руки в открытую. Вы и каждый ваш {союзник} забираете по одной из них себе.",
-    enDesc: "Another player of your choice lays their whole hand face up. You and each of your {allies} take one of those cards.",
+    desc: "Другой игрок открывает всю руку. Вы и каждый ваш {союзник} забираете из неё по карте.",
+    enDesc: "Another player reveals their whole hand. You and each of your {allies} take 1 card from it.",
     img: "cards/card_loot_corpse.png"
   },
   {
@@ -2433,8 +2433,8 @@ const CARDS = [
     group: "intervention",
     icons: [],
     tags: ["toPrint"],
-    desc: "Выберите отравленного игрока, в том числе себя, если вы отравлены. Восстановите ему все жетоны жизни и снимите само отравление.",
-    enDesc: "Choose a Poisoned player, including yourself if Poisoned. Restore all their life and clear their Poison.",
+    desc: "Полностью вылечите отравленного игрока и снимите с него яд. Можете выбрать себя, если отравлены.",
+    enDesc: "Heal a Poisoned player to full and clear their Poison. You may choose yourself if Poisoned.",
     img: "cards/card_120_istselenie.png"
   },
   {
@@ -2459,8 +2459,8 @@ const CARDS = [
     group: "intervention",
     icons: ["cardctx"],
     tags: ["toPrint"],
-    desc: "Лечит игрока на 1.[NL]{В паре с Васаби} — на 2.",
-    enDesc: "Heal a player for 1.[NL]{Paired with Wasabi}, heal for 2.",
+    desc: "Лечит игрока на 1.[NL]{В паре с Васаби} лечит его цель на 2.",
+    enDesc: "Heal a player for 1.[NL]{Paired with Wasabi}, heal its target for 2.",
     img: "cards/card_122_imbir.png"
   },
   {
@@ -2472,8 +2472,8 @@ const CARDS = [
     group: "intervention",
     icons: ["thrust"],
     tags: ["toPrint"],
-    desc: "Сыграйте эту карту, чтобы нанести одну рану себе или выбранному игроку. Можете сыграть её в паре с {Яри} с руки — тогда ран две.",
-    enDesc: "Play this card to deal one wound to yourself or a chosen player. You may play it paired with a {Yari} from your hand — then it deals two wounds.",
+    desc: "Нанесите другому игроку 1 рану.[NL]{В паре с Яри} с руки — 2 раны.",
+    enDesc: "Deal 1 wound to another player.[NL]{Paired with Yari} from hand, deal 2 wounds instead.",
     img: "cards/card_124_udar_drakona.png"
   },
   {
@@ -2591,8 +2591,8 @@ const CARDS = [
     group: "action",
     icons: ["charctx"],
     tags: ["toPrint"],
-    desc: "Заберите одну случайную карту с руки другого выбранного игрока. {Така} забирает две.",
-    enDesc: "Take one random card from the hand of another player of your choice. {Taka} takes two.",
+    desc: "Заберите у другого игрока с руки 1 случайную карту. {Така} забирает 2.",
+    enDesc: "Take 1 random card from another player's hand. {Taka} takes 2.",
     img: "cards/card_128_vorovstvo.png"
   },
   {
@@ -2604,8 +2604,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Можете выбрать отравление или любой эффект на столе и переложить его на себя или выбранного игрока.",
-    enDesc: "Choose a Poison or any Effect on the table and move it onto yourself or a chosen player.",
+    desc: "Перенесите яд или любой эффект со стола на себя или выбранного игрока.",
+    enDesc: "Move Poison or any Effect in play to yourself or a player of your choice.",
     img: "cards/card_130_kukla_vudu.png"
   },
   {
@@ -2630,8 +2630,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Забираете у другого выбранного игрока жетон жизни и добавляете его себе.[NL]{Если вы отравлены}, то передаёте игроку отравление.",
-    enDesc: "Take one life from another player of your choice and add it to your own.[NL]{If you are Poisoned}, you also pass the Poison to that player.",
+    desc: "Заберите себе 1 жизнь у другого игрока.[NL]{Если вы отравлены}, передайте ему свой яд.",
+    enDesc: "Take 1 life from another player and add it to your own.[NL]{If Poisoned}, also pass them your Poison.",
     img: "cards/card_131_sifon_zhizni.png"
   },
   {
@@ -2656,8 +2656,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "С согласия выбранного {союзника} вы оба сбрасываете все свои карты с руки и со стола. Затем вы убиваете выбранного врага.",
-    enDesc: "You and a willing {ally} of your choice discard all your cards — hand and table — and you kill the chosen enemy.",
+    desc: "Вы и согласный {союзник} сбрасываете все свои карты с руки и со стола. Затем вы убиваете выбранного врага.",
+    enDesc: "You and a willing {ally} discard all your cards from hand and table. You then kill an enemy of your choice.",
     img: "cards/card_kamikadze.png"
   },
   {
@@ -2669,8 +2669,8 @@ const CARDS = [
     group: "action",
     icons: [],
     tags: ["toPrint"],
-    desc: "Вы меняетесь полностью картами в руке в закрытую с другим выбранным игроком.",
-    enDesc: "You swap your entire hand, face down, with another player of your choice.",
+    desc: "Обменяйтесь всей рукой с другим выбранным игроком в закрытую.",
+    enDesc: "Swap your entire hand face down with another player of your choice.",
     img: "cards/card_va_bank.png"
   },
   {
@@ -2712,8 +2712,8 @@ const CARDS = [
     group: "character",
     icons: [],
     tags: ["toPrint"],
-    desc: "За каждую полученную рану берите карту. Порог смерти для вас: 1 или 2 жетона.[NL]{После вашей смерти} враги получают 1 рану.",
-    enDesc: "Draw a card for every wound you take. Death's door for you: 1 or 2 life.[NL]{After your death} enemies take 1 wound.",
+    desc: "За каждую полученную рану берите карту. Ваш порог смерти — 1 или 2 жизни.[NL]{После вашей смерти} враги получают по 1 ране.",
+    enDesc: "Draw 1 card per wound you take. You're {at death's door} with 1 or 2 life.[NL]{After your death}, each enemy takes 1 wound.",
     img: "cards/card_135_usivaka.png"
   },
   {
@@ -2886,8 +2886,8 @@ const CARDS = [
     group: "aura",
     icons: [],
     tags: ["toPrint"],
-    desc: "Сложность атак по вашей команде увеличивается на 1.",
-    enDesc: "Attacks against your team are 1 harder.",
+    desc: "Сложность атак по вашей команде +1.",
+    enDesc: "Attack complexity vs your team +1.",
     img: "cards/card_1202_rovny_stroy.png"
   },
   {
@@ -2925,8 +2925,8 @@ const CARDS = [
     group: "aura",
     icons: [],
     tags: ["toPrint"],
-    desc: "В фазе набора каждый {союзник} берёт +1 карту из колоды.",
-    enDesc: "In the draw phase, each {ally} draws one extra card.",
+    desc: "В фазе набора каждый {союзник} берёт на 1 карту больше.",
+    enDesc: "Each {ally} draws 1 extra card in the draw phase.",
     img: "cards/card_camp.png"
   },
   {
@@ -2951,8 +2951,8 @@ const CARDS = [
     group: "aura",
     icons: [],
     tags: ["toPrint"],
-    desc: "Любой {союзник} может по согласию принять прямую атаку оружия по другому союзнику на себя (как Подвиг), но получает на 1 рану больше.",
-    enDesc: "Any {ally} may consent to take a direct weapon attack aimed at another ally onto themselves (as with Feat of Valor), but takes one wound more.",
+    desc: "Согласный {союзник} может принять прямую атаку оружием за другого союзника, как при {Подвиге}. Принявший получает +1 рану.",
+    enDesc: "A willing {ally} can take a direct Weapon attack for another ally, as with {Feat of Valor}. They take +1 wound.",
     img: "cards/card_war_duty.png"
   },
   {
@@ -2964,8 +2964,8 @@ const CARDS = [
     group: "aura",
     icons: [],
     tags: ["toPrint"],
-    desc: "Любое лечение {союзников} восстанавливает на 1 жетон жизни больше. Обмен, выравнивание и перенос жетонов лечением не считаются.",
-    enDesc: "Any healing of {allies} restores 1 extra life. Swapping, equalising or moving life does not count as healing.",
+    desc: "Когда лечат {союзника}, он восстанавливает на 1 жизнь больше.",
+    enDesc: "Healing an {ally} restores 1 extra life.",
     img: "cards/card_hospital.png"
   },
   {
@@ -3004,8 +3004,8 @@ const CARDS = [
     group: "aura",
     icons: [],
     tags: ["toPrint"],
-    desc: "Раз в свой ход любой {союзник} может с согласия выбранного соратника обменяться с ним картами в закрытую.",
-    enDesc: "Once on their turn, any {ally} may swap cards face down with a chosen teammate by mutual consent.",
+    desc: "Раз в свой ход {союзник} может по согласию обменяться картами с товарищем в закрытую.",
+    enDesc: "Once on their turn, an {ally} may swap cards face down with a willing teammate.",
     img: "cards/card_1211_podpolnaya_set.png"
   },
   {
